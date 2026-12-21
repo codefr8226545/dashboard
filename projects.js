@@ -12,9 +12,9 @@ window.PORTFOLIO_PROJECTS = [
     category: "Anti-cheat",
     icon: "⬡",
     status: "En développement",
-    description: "Anti-cheat Minecraft conçu autour de contrôles de comportement, d'une architecture de détection retravaillée et d'un objectif fort de réduction des faux positifs.",
-    details: "Aegis Zenith Dyson est un projet d'anti-cheat pour serveurs Minecraft. Le travail porte sur la structure des checks, l'analyse des mouvements et des actions en jeu, les alertes, les sanctions configurables et l'amélioration de la fiabilité des détections. Le projet vise une intégration adaptée aux serveurs Paper.",
-    tags: ["Java", "Paper", "Minecraft", "Détection"],
+    description: "Anti-cheat serveur Minecraft Paper 26.3 : 73 checks configurés en 5 familles, moteur central EvidenceEngine, profils de sévérité et outils staff.",
+    details: "Aegis Zenith Dyson 4.0.1 sépare l'observation d'un comportement de la confirmation d'une preuve. Les checks remontent des candidats ; ViolationManager et EvidenceEngine vérifient le contexte, les confirmations et la cohérence avant les alertes ou blocages autorisés. Le catalogue documenté compte 73 checks : 27 mouvement, 21 combat, 11 construction, 13 actions et 1 monde. Le projet comprend cinq profils de sévérité, des commandes de diagnostic et de modération, une journalisation CSV, une persistance renforcée des données et une migration des anciennes installations Aegis. La version source cible Java 25 et Paper 26.3. Les 56 scénarios du laboratoire sont un plan théorique ; compilation complète et tests Paper en jeu ne sont pas déclarés comme exécutés dans l'archive consultée.",
+    tags: ["Java 25", "Paper 26.3", "73 checks", "EvidenceEngine", "Anti-Xray"],
     links: { discord: "", github: "", website: "https://codefr8226545.github.io/dashboard/aegis/" }
   },
   {
@@ -111,9 +111,9 @@ window.PORTFOLIO_PROJECTS = [
     category: "Organisation",
     icon: "▣",
     status: "Responsable",
-    description: "Organisation au sein de laquelle Nyrvek occupe un rôle de responsable. Présentation et liens à compléter.",
-    details: "Cette fiche peut être adaptée avec la description publique de SOLEA PIXEL, les projets suivis et le lien communautaire correspondant.",
-    tags: ["Responsable", "Organisation", "Équipe"],
-    links: { discord: "", github: "", website: "" }
+    description: "Univers SOLEA PIXEL autour d'un launcher Minecraft : accueil, catalogue, Discover, téléchargements, FAQ et espace de découverte Modrinth.",
+    details: "Je suis responsable au sein de SOLEA PIXEL. Le site officiel présente SOLEA PIXEL Launcher, son univers, un catalogue et une section Discover, ainsi que des pages de téléchargement, FAQ et informations légales. La section Discover renvoie vers l'espace SOLEA PIXEL sur Modrinth. Découvre les informations et les rubriques du projet directement sur son site officiel.",
+    tags: ["Responsable", "Minecraft Launcher", "Catalogue", "Discover", "Modrinth"],
+    links: { discord: "", github: "", website: "https://soleapixel.com/#hub" }
   }
 ];

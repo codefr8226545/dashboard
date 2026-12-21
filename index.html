@@ -396,6 +396,28 @@
       body::before,.gradient-text,.profile-photo-wrap,.profile-orbit,.profile-floating-chip,.discord-banner { animation:none !important; }
       .project-catalogue .project,.discord-profile,.discord-avatar-frame { transition:none !important; }
     }
+
+    /* Engagements, organisations et liens publics */
+    .engagement-section { position:relative; }
+    .engagement-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .engagement-card { position:relative; display:flex; flex-direction:column; min-height:270px; padding:24px; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg,rgba(23,22,36,.88),rgba(12,13,22,.86)); transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+    .engagement-card::before { content:""; position:absolute; width:210px; height:210px; right:-120px; top:-140px; border-radius:50%; background:rgba(139,92,246,.16); filter:blur(35px); transition:.4s; pointer-events:none; }
+    .engagement-card:hover { transform:translateY(-6px); border-color:rgba(167,139,250,.4); box-shadow:0 24px 55px rgba(0,0,0,.24); }
+    .engagement-card:hover::before { background:rgba(103,232,249,.2); transform:scale(1.25); }
+    .engagement-featured { border-color:rgba(167,139,250,.29); background:radial-gradient(ellipse at 100% 0,rgba(124,58,237,.15),transparent 52%),linear-gradient(145deg,rgba(27,25,44,.95),rgba(12,13,22,.88)); }
+    .engagement-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .engagement-icon { display:grid; place-items:center; width:43px; height:43px; border-radius:12px; color:#d5c7ff; background:rgba(139,92,246,.15); border:1px solid rgba(167,139,250,.2); font-size:19px; }
+    .engagement-role { color:#b6a2ff; font:9px "DM Mono",monospace; letter-spacing:.14em; }
+    .engagement-card h3 { margin:21px 0 8px; font-size:21px; letter-spacing:-.6px; position:relative; }
+    .engagement-card p { margin:0; color:var(--muted); font-size:12px; line-height:1.8; position:relative; flex:1; }
+    .engagement-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:17px; position:relative; }
+    .engagement-tags span { padding:5px 8px; border-radius:6px; background:rgba(255,255,255,.045); color:#b8b4c8; font:9px "DM Mono",monospace; }
+    .engagement-link { display:inline-flex; align-self:flex-start; margin-top:20px; color:#c4b5fd; font:11px "DM Mono",monospace; transition:color .2s,transform .2s; }
+    .engagement-link:hover { color:white; transform:translateX(4px); }
+    .engagement-note { display:inline-flex; align-self:flex-start; margin-top:20px; color:#89869a; font:10px "DM Mono",monospace; }
+    .engagement-footnote { margin:17px 0 0; color:#777589; font:10px "DM Mono",monospace; line-height:1.7; }
+    .profile-status-quote { font-size:clamp(12px,1.3vw,15px); line-height:1.65; }
+    @media(max-width:700px) { .engagement-grid { grid-template-columns:1fr; } .engagement-card { min-height:0; } }
   </style>
 </head>
 <body>
@@ -406,7 +428,7 @@
       <a class="brand" href="#accueil" aria-label="Neiliv, accueil"><span class="brand-mark">N.</span><span>Nyrvek<span>.dev</span></span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
-        <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#apropos">Profil</a><a href="aegis/">Aegis Dyson ↗</a><a class="nav-cta" href="#contact">Me contacter ↗</a>
+        <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#engagements">Engagements</a><a href="#apropos">Profil</a><a href="aegis/">Aegis Dyson ↗</a><a class="nav-cta" href="#contact">Me contacter ↗</a>
       </nav>
     </div>
   </header>
@@ -417,7 +439,7 @@
         <div class="reveal">
           <div class="eyebrow"><span class="pulse"></span> Portfolio développeur · 2026</div>
           <h1>Je donne vie à des idées <span class="gradient-text">numériques.</span></h1>
-          <p class="hero-copy">Je suis <strong>Nyrvek</strong> (<strong>neiliv1509</strong>), développeur orienté software engineering et backend development. Je conçois des projets techniques, des outils et des expériences numériques, avec un intérêt particulier pour Java, Rust et C++.</p>
+          <p class="hero-copy">Je suis <strong>Nyrvek</strong> (<strong>neiliv1509</strong>). Je m'intéresse au software engineering et au backend development, avec un attrait particulier pour Java, Rust et C++. Je construis des plugins et outils Minecraft, des applications et des interfaces, en accordant de l'importance à l'architecture, à la lisibilité et à l'expérience utilisateur.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projets">Découvrir mes projets <span>↘</span></a>
             <a class="btn btn-ghost" href="https://github.com/codefr8226545" target="_blank" rel="noreferrer">Voir mon GitHub <span>↗</span></a>
@@ -502,7 +524,48 @@
       </div>
     </section>
 
-    <section id="apropos" class="profile-section">
+        <section class="engagement-section" id="engagements">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">✳ Projets & engagements</div>
+          <h2>Des communautés,<br><span class="gradient-text">des univers à construire.</span></h2>
+          <p class="section-desc">En parallèle du développement logiciel, je participe à plusieurs projets et univers communautaires. Voici les rôles affichés dans ma bio et les espaces publics associés.</p>
+        </div>
+        <div class="engagement-grid">
+          <article class="engagement-card engagement-featured reveal">
+            <div class="engagement-top"><span class="engagement-icon">▣</span><span class="engagement-role">RESPONSABLE</span></div>
+            <h3>SOLEA PIXEL</h3>
+            <p>Un univers autour d'un launcher Minecraft. Le site officiel présente le launcher, un catalogue, une section Discover, les téléchargements, une FAQ et les informations du projet. Il propose également un accès à son espace Modrinth.</p>
+            <div class="engagement-tags"><span>Minecraft Launcher</span><span>Catalogue</span><span>Communauté</span></div>
+            <a class="engagement-link" href="https://soleapixel.com/#hub" target="_blank" rel="noreferrer">Découvrir SOLEA PIXEL ↗</a>
+          </article>
+          <article class="engagement-card reveal">
+            <div class="engagement-top"><span class="engagement-icon">◇</span><span class="engagement-role">OWNER</span></div>
+            <h3>ZenixOSMP</h3>
+            <p>Projet de serveur Minecraft : identité du serveur, expérience de jeu, plugins personnalisés, administration et outils communautaires.</p>
+            <div class="engagement-tags"><span>Minecraft</span><span>Paper</span><span>Administration</span></div>
+            <span class="engagement-note">Projet communautaire</span>
+          </article>
+          <article class="engagement-card reveal">
+            <div class="engagement-top"><span class="engagement-icon">✧</span><span class="engagement-role">CO-FOUNDER</span></div>
+            <h3>Valdoream</h3>
+            <p>Un projet que je co-fonde. Cette section pourra accueillir sa présentation publique, ses actualités et ses liens dès qu'ils seront publiés.</p>
+            <div class="engagement-tags"><span>Co-fondation</span><span>Projet</span></div>
+            <span class="engagement-note">Présentation à compléter</span>
+          </article>
+          <article class="engagement-card reveal">
+            <div class="engagement-top"><span class="engagement-icon">✦</span><span class="engagement-role">FOUNDER</span></div>
+            <h3>Xeode</h3>
+            <p>Mon projet fondateur. Un espace dédié à la création et au développement d'idées, avec une identité indépendante.</p>
+            <div class="engagement-tags"><span>Founder</span><span>Création</span></div>
+            <span class="engagement-note">Projet en évolution</span>
+          </article>
+        </div>
+        <p class="engagement-footnote">Les descriptions de rôle reprennent les intitulés de ma bio. Les liens externes ne sont ajoutés que lorsqu'une adresse publique est disponible.</p>
+      </div>
+    </section>
+
+<section id="apropos" class="profile-section">
       <div class="wrap">
         <div class="section-head reveal">
           <div class="kicker">✳ Profil complet · Nyrvek</div>
@@ -529,7 +592,7 @@
               </div>
               <span class="profile-account-mark">N.</span>
             </div>
-            <blockquote class="profile-status-quote">« Il n'y a aucune honte à espérer un monde… »</blockquote>
+            <blockquote class="profile-status-quote">« Il n'y a aucune honte à espérer un monde meilleur, même quand celui-ci nous donne toutes les raisons d'en douter. »</blockquote>
             <div class="profile-bio-block">
               <span class="bio-label">BIO · PROFIL</span>
               <div class="bio-roles">
@@ -545,7 +608,7 @@
                 <span>▸ Software Engineering</span>
                 <span>▸ Backend Development</span>
               </div>
-              <p class="bio-motto">[ No shame in seeking a better world. ]</p>
+              <p class="bio-motto">« Il n'y a aucune honte à espérer un monde meilleur, même quand celui-ci nous donne toutes les raisons d'en douter. »</p>
             </div>
             <div class="profile-actions">
               <button class="btn btn-discord" id="copyDiscordProfile" type="button">▣ Copier @neiliv1509</button>
@@ -582,7 +645,7 @@
               <div class="discord-profile-copy">
                 <div class="discord-name-line"><h3>Nyrvek</h3><span class="discord-tag">PROFILE</span></div>
                 <span class="discord-handle">@neiliv1509</span>
-                <p>« Il n'y a aucune honte à espérer un monde… »</p>
+                <p>« Il n'y a aucune honte à espérer un monde meilleur, même quand celui-ci nous donne toutes les raisons d'en douter. »</p>
                 <div class="discord-badges">
                   <span>Java</span><span>Rust</span><span>C++</span><span>Software Engineering</span><span>Backend Development</span>
                 </div>
@@ -723,11 +786,11 @@
         ["GitHub", links.github, "⌘"],
         ["Site", links.website, "↗"]
       ];
-      return '<div class="project-links">' + defs.map(([label, raw, icon]) => {
-        const url = safeExternalUrl(raw);
-        if (!url) return '<span class="project-link empty">' + icon + ' ' + label + ' · à ajouter</span>';
-        return '<a class="project-link" href="' + escapeHTML(url) + '" target="_blank" rel="noreferrer">' + icon + ' ' + label + ' ↗</a>';
-      }).join("") + '</div>';
+      const available = defs.map(([label, raw, icon]) => ({label, url:safeExternalUrl(raw), icon})).filter(item => item.url);
+      if (!available.length) return '<div class="project-links"><span class="project-link empty">Liens à venir</span></div>';
+      return '<div class="project-links">' + available.map(item =>
+        '<a class="project-link" href="' + escapeHTML(item.url) + '" target="_blank" rel="noreferrer">' + item.icon + ' ' + item.label + ' ↗</a>'
+      ).join("") + '</div>';
     }
     function projectCard(project, index) {
       const tags = Array.isArray(project.tags) ? project.tags : [];

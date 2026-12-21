@@ -6,11 +6,13 @@ Portfolio personnel de développeur, réalisé en HTML, CSS et JavaScript, publi
 
 - **Nom affiché :** Nyrvek
 - **Discord :** `neiliv1509`
-- **Devise :** “No shame in seeking a better world.”
+- **Devise :** “Il n'y a aucune honte à espérer un monde meilleur, même quand celui-ci nous donne toutes les raisons d'en douter.”
 - **Owner :** ZenixOSMP
 - **Responsable :** SOLEA PIXEL
 - **Co-Founder :** Valdoream
 - **Founder :** Xeode
+
+SOLEA PIXEL : [site officiel du launcher](https://soleapixel.com/#hub). Le site présente le launcher Minecraft, le catalogue, Discover, les téléchargements et la FAQ.
 
 ## Domaines
 
@@ -54,7 +56,16 @@ La photo issue de la capture fournie est enregistrée dans `assets/discord-avata
 
 ## Aegis Zenith Dyson
 
-La page de présentation dédiée à **Aegis Zenith Dyson 4.0.1** est publiée à l'adresse : https://codefr8226545.github.io/dashboard/aegis/ . Elle présente la vision, les familles de checks, l'architecture et l'état réel de validation du projet.
+La page dédiée à **Aegis Zenith Dyson 4.0.1** est publiée à l'adresse : https://codefr8226545.github.io/dashboard/aegis/ .
+
+La documentation issue de l'ancien site présente notamment :
+- 73 checks configurés dans cinq familles : mouvement (27), combat (21), construction (11), actions (13) et monde (1).
+- Le pipeline CheckModule → ViolationManager / EvidenceEngine → journalisation CSV / blocage temporaire → revue staff.
+- Cinq profils de sévérité, L1 à L5, avec L3 équilibré par défaut.
+- Les commandes de diagnostic et de modération `/aegis`.
+- Les journaux, la persistance, la migration et les précisions Anti-Xray.
+
+La source consultée cible Java 25 et Paper 26.3. Les 56 scénarios du laboratoire sont théoriques ; la compilation Maven/Java 25 et les tests Paper 26.3 en jeu ne sont pas marqués comme exécutés dans le statut de cette archive.
 
 ## Publication
 
