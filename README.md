@@ -52,6 +52,10 @@ Laisse une valeur vide (`""`) pour masquer un lien qui n'est pas encore disponib
 
 La photo issue de la capture fournie est enregistrée dans `assets/discord-avatar.webp` et utilisée dans la carte de profil Discord.
 
+## Aegis Zenith Dyson
+
+La page de présentation dédiée à **Aegis Zenith Dyson 4.0.1** est publiée à l'adresse : https://codefr8226545.github.io/dashboard/aegis/ . Elle présente la vision, les familles de checks, l'architecture et l'état réel de validation du projet.
+
 ## Publication
 
 Site : https://codefr8226545.github.io/dashboard/

@@ -15,7 +15,7 @@ window.PORTFOLIO_PROJECTS = [
     description: "Anti-cheat Minecraft conçu autour de contrôles de comportement, d'une architecture de détection retravaillée et d'un objectif fort de réduction des faux positifs.",
     details: "Aegis Zenith Dyson est un projet d'anti-cheat pour serveurs Minecraft. Le travail porte sur la structure des checks, l'analyse des mouvements et des actions en jeu, les alertes, les sanctions configurables et l'amélioration de la fiabilité des détections. Le projet vise une intégration adaptée aux serveurs Paper.",
     tags: ["Java", "Paper", "Minecraft", "Détection"],
-    links: { discord: "", github: "", website: "" }
+    links: { discord: "", github: "", website: "https://codefr8226545.github.io/dashboard/aegis/" }
   },
   {
     id: "xeode",
