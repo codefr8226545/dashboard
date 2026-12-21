@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090f">
-  <meta name="description" content="Portfolio de Neiliv — développeur passionné par Java, Minecraft et la création de projets numériques.">
-  <meta property="og:title" content="Neiliv — Développeur">
+  <meta name="description" content="Portfolio de Nyrvek — software engineering, développement backend et création de projets numériques.">
+  <meta property="og:title" content="Nyrvek — Software Developer">
   <meta property="og:description" content="Je conçois des plugins, des outils et des expériences numériques.">
   <meta property="og:type" content="website">
-  <title>Neiliv — Développeur & créateur</title>
+  <title>Nyrvek — Développeur & créateur</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -155,6 +155,19 @@
     .about-box p { max-width: 700px; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
     .avatar { width: 82px; height: 82px; padding: 3px; border-radius: 22px; background: linear-gradient(135deg, #c4b5fd, #67e8f9); box-shadow: 0 0 32px rgba(139,92,246,.23); }
     .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 19px; background: #1a1928; }
+    .role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 23px; }
+    .role-item { display: flex; flex-direction: column; gap: 4px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.025); }
+    .role-item span { color: #a78bfa; font: 9px "DM Mono", monospace; letter-spacing: .12em; }
+    .role-item strong { color: #e6e2f1; font-size: 13px; font-weight: 600; }
+    .profile-quote { color: #c4b5fd !important; font: 12px "DM Mono", monospace !important; letter-spacing: .02em; }
+    .discord-card { display: flex; align-items: center; gap: 15px; width: fit-content; max-width: 100%; margin: 0 auto 13px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: rgba(8,8,15,.55); text-align: left; }
+    .discord-mark { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 12px; color: white; font-size: 20px; font-weight: 700; background: linear-gradient(140deg, #7189f8, #5865f2); }
+    .discord-details { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .discord-details strong { font-size: 14px; }
+    .discord-details span { color: #c4b5fd; font: 11px "DM Mono", monospace; }
+    .discord-details small { color: var(--muted); font-size: 10px; }
+    .discord-card .btn { padding: 9px 11px; white-space: nowrap; cursor: pointer; }
+    .copy-feedback { min-height: 18px; margin: 0 auto 12px !important; color: #86efac !important; font: 10px "DM Mono", monospace; }
     .contact { text-align: center; padding: 105px 0 120px; }
     .contact-inner { max-width: 760px; margin: 0 auto; padding: 55px 25px; position: relative; overflow: hidden; border: 1px solid rgba(167,139,250,.23); border-radius: 20px; background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,.2), transparent 58%), rgba(18,18,29,.76); }
     .contact-inner h2 { margin-top: 15px; }
@@ -187,6 +200,9 @@
       .projects-grid { grid-template-columns: 1fr; }
       .project { min-height: auto; }
       .about-box { grid-template-columns: 1fr; padding: 25px; }
+      .role-grid { grid-template-columns: 1fr 1fr; }
+      .discord-card { width: 100%; gap: 10px; padding: 11px; }
+      .discord-card .btn { font-size: 10px; padding: 9px; }
       .avatar { grid-row: 1; }
       .tag-one { right: -3px; top: 35px; }
       .tag-two { left: -4px; bottom: 33px; }
@@ -204,7 +220,7 @@
 <body>
   <header class="topbar" id="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#accueil" aria-label="Neiliv, accueil"><span class="brand-mark">N.</span><span>neiliv<span>.dev</span></span></a>
+      <a class="brand" href="#accueil" aria-label="Neiliv, accueil"><span class="brand-mark">N.</span><span>Nyrvek<span>.dev</span></span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
         <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#apropos">À propos</a><a class="nav-cta" href="#contact">Me contacter ↗</a>
@@ -218,7 +234,7 @@
         <div class="reveal">
           <div class="eyebrow"><span class="pulse"></span> Portfolio développeur · 2026</div>
           <h1>Je donne vie à des idées <span class="gradient-text">numériques.</span></h1>
-          <p class="hero-copy">Je suis <strong>Neiliv</strong>, développeur passionné par la programmation, l'univers Minecraft et la création d'outils. J'aime transformer une idée en un projet concret, soigné et utile.</p>
+          <p class="hero-copy">Je suis <strong>Nyrvek</strong> (<strong>neiliv1509</strong>), développeur orienté software engineering et backend development. Je conçois des projets techniques, des outils et des expériences numériques, avec un intérêt particulier pour Java, Rust et C++.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projets">Découvrir mes projets <span>↘</span></a>
             <a class="btn btn-ghost" href="https://github.com/codefr8226545" target="_blank" rel="noreferrer">Voir mon GitHub <span>↗</span></a>
@@ -290,8 +306,8 @@
           </article>
           <article class="project reveal">
             <div class="project-top"><div class="project-icon">✧</div><span class="status">Univers Minecraft</span></div>
-            <h3>Zenix · Xeode</h3>
-            <p>Des expériences de jeu personnalisées autour des serveurs Minecraft : mécaniques, systèmes d'objets, progression et identité visuelle.</p>
+            <h3>XEOde</h3>
+            <p>Un projet que je fonde et développe. XEOde possède sa propre identité et constitue un nouvel espace pour concrétiser mes idées et construire des expériences numériques.</p>
             <div class="tags"><span>Minecraft</span><span>Plugins</span><span>Game design</span></div>
           </article>
         </div>
@@ -306,7 +322,7 @@
           <p class="section-desc">Je privilégie la compréhension des systèmes, la lisibilité du code et l'amélioration progressive des projets.</p>
         </div>
         <div class="skills-panel reveal">
-          <div class="skill-group"><h3>Développement</h3><div class="skill-list"><span>Java</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div></div>
+          <div class="skill-group"><h3>Langages de développement</h3><div class="skill-list"><span>Java</span><span>Rust</span><span>C++</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div></div>
           <div class="skill-group"><h3>Écosystème Minecraft</h3><div class="skill-list"><span>Paper API</span><span>Spigot</span><span>Fabric</span><span>Plugin development</span></div></div>
           <div class="skill-group"><h3>Outils & frameworks</h3><div class="skill-list"><span>Git / GitHub</span><span>Maven</span><span>Gradle</span><span>FastAPI</span><span>SQL</span><span>VS Code</span></div></div>
         </div>
@@ -317,11 +333,18 @@
       <div class="wrap">
         <div class="about-box reveal">
           <div>
-            <div class="kicker">✳ À propos</div>
-            <h2>Apprendre. Construire.<br><span class="gradient-text">Aller plus loin.</span></h2>
-            <p>Je m'intéresse particulièrement aux projets techniques qui demandent de la réflexion : architecture logicielle, systèmes de jeu, optimisation et interfaces. Chaque projet est une occasion d'apprendre, de tester des idées et de progresser.</p>
+            <div class="kicker">✳ Profil · Nyrvek</div>
+            <h2>Construire des systèmes.<br><span class="gradient-text">Faire avancer des projets.</span></h2>
+            <p>Je m'intéresse à l'ingénierie logicielle et au développement backend : concevoir des bases solides, structurer le code et transformer des idées en projets concrets. Je développe principalement autour de Java, Rust et C++.</p>
+            <div class="role-grid">
+              <div class="role-item"><span>OWNER</span><strong>ZenixOSMP</strong></div>
+              <div class="role-item"><span>RESPONSABLE</span><strong>SOLEA PIXEL</strong></div>
+              <div class="role-item"><span>CO-FOUNDER</span><strong>Valdoream</strong></div>
+              <div class="role-item"><span>FOUNDER</span><strong>XEOde</strong></div>
+            </div>
+            <p class="profile-quote">“No shame in seeking a better world.”</p>
           </div>
-          <div class="avatar"><img src="https://avatars.githubusercontent.com/u/242951841?v=4" alt="Avatar GitHub de Neiliv" loading="lazy"></div>
+          <div class="avatar"><img src="https://avatars.githubusercontent.com/u/242951841?v=4" alt="Avatar GitHub de Nyrvek" loading="lazy"></div>
         </div>
       </div>
     </section>
@@ -331,7 +354,17 @@
         <div class="contact-inner reveal">
           <div class="kicker">✳ Restons connectés</div>
           <h2>Une idée en tête ?<br><span class="gradient-text">Découvrons-la.</span></h2>
-          <p>Retrouve mes dépôts, mes expérimentations et l'évolution de mes projets sur GitHub.</p>
+          <p>Retrouve mes dépôts, mes expérimentations et l'évolution de mes projets sur GitHub ou contacte-moi sur Discord.</p>
+          <div class="discord-card">
+            <div class="discord-mark">D</div>
+            <div class="discord-details">
+              <strong>Nyrvek</strong>
+              <span id="discordUsername">neiliv1509</span>
+              <small>[ No shame in seeking a better world. ]</small>
+            </div>
+            <button class="btn btn-ghost" id="copyDiscord" type="button">Copier le pseudo</button>
+          </div>
+          <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
           <a class="btn btn-primary" href="https://github.com/codefr8226545" target="_blank" rel="noreferrer">Accéder à mon GitHub <span>↗</span></a>
         </div>
       </div>
@@ -350,6 +383,30 @@
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navLinks");
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const copyDiscord = document.getElementById("copyDiscord");
+    const discordUsername = document.getElementById("discordUsername").textContent.trim();
+    const copyFeedback = document.getElementById("copyFeedback");
+    copyDiscord.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(discordUsername);
+        } else {
+          const field = document.createElement("textarea");
+          field.value = discordUsername;
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) throw new Error("Copy failed");
+        }
+        copyFeedback.textContent = "Pseudo Discord copié : " + discordUsername;
+      } catch {
+        copyFeedback.textContent = "Copie impossible. Pseudo : " + discordUsername;
+      }
+    });
 
     window.addEventListener("scroll", () => {
       topbar.classList.toggle("scrolled", window.scrollY > 24);
