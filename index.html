@@ -716,6 +716,89 @@
       }
     }
 
+
+    /* Décoration Discord animée : anneaux, contour lumineux et texture de bannière. */
+    .discord-profile { position:relative; isolation:isolate; }
+    .discord-profile::before {
+      content:""; position:absolute; inset:0; z-index:5; padding:1px;
+      border-radius:inherit; pointer-events:none;
+      background:conic-gradient(from 0deg,transparent 0deg,rgba(103,232,249,.9) 72deg,rgba(129,140,248,.95) 142deg,transparent 218deg,transparent 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      animation:discordCardOrbit 8s linear infinite;
+    }
+    .discord-banner { position:relative; overflow:hidden; isolation:isolate; }
+    .discord-banner::before {
+      content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.42;
+      background:
+        radial-gradient(circle at 18% 72%,rgba(103,232,249,.48) 0 1px,transparent 2px),
+        radial-gradient(circle at 78% 25%,rgba(196,181,253,.55) 0 1px,transparent 2px),
+        linear-gradient(rgba(196,181,253,.10) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(196,181,253,.10) 1px,transparent 1px);
+      background-size:46px 38px,58px 48px,34px 34px,34px 34px;
+      mask-image:linear-gradient(90deg,transparent,#000 20%,#000 82%,transparent);
+      animation:discordBannerTexture 18s linear infinite;
+    }
+    .discord-banner > * { position:relative; z-index:1; }
+    .discord-banner-mark { text-shadow:0 0 28px rgba(196,181,253,.3); animation:discordMarkPulse 4s ease-in-out infinite; }
+    .discord-banner::after { z-index:2; }
+    .discord-avatar-frame { z-index:2; isolation:isolate; }
+    .discord-avatar-frame::before {
+      content:""; position:absolute; inset:-8px; z-index:2; border-radius:32px; padding:1.5px; pointer-events:none;
+      background:conic-gradient(from 0deg,transparent 0deg,rgba(103,232,249,.95) 58deg,rgba(129,140,248,.9) 112deg,rgba(196,181,253,.85) 158deg,transparent 220deg,transparent 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      filter:drop-shadow(0 0 8px rgba(129,140,248,.45));
+      animation:discordAvatarOrbit 5.5s linear infinite;
+    }
+    .discord-avatar-frame::after {
+      content:""; position:absolute; inset:-13px; z-index:1; border:1px dashed rgba(196,181,253,.38);
+      border-radius:36px; pointer-events:none; animation:discordAvatarOrbitReverse 17s linear infinite;
+    }
+    .profile-photo-wrap { isolation:isolate; }
+    .profile-photo-wrap::before {
+      content:""; position:absolute; inset:-13px; z-index:-1; border-radius:42px; padding:1.5px; pointer-events:none;
+      background:conic-gradient(from 0deg,transparent 0deg,rgba(103,232,249,.8) 55deg,rgba(167,139,250,.9) 125deg,transparent 205deg,transparent 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      animation:profileDecorationOrbit 12s linear infinite;
+    }
+    .profile-photo-wrap::after {
+      content:""; position:absolute; inset:-7px; z-index:-1; border:1px dashed rgba(196,181,253,.28);
+      border-radius:36px; pointer-events:none; animation:profileDecorationOrbitReverse 24s linear infinite;
+    }
+    .discord-badges span { position:relative; transition:transform .28s ease,border-color .28s,background .28s; }
+    .discord-badges span:nth-child(odd) { animation:discordBadgeFloat 5s ease-in-out infinite; }
+    .discord-badges span:nth-child(even) { animation:discordBadgeFloat 5s ease-in-out -2.5s infinite reverse; }
+    .discord-badges span:hover { transform:translateY(-3px); border-color:rgba(129,140,248,.5); background:rgba(88,101,242,.12); }
+    @keyframes discordCardOrbit { to { transform:rotate(360deg); } }
+    @keyframes discordAvatarOrbit { to { transform:rotate(360deg); } }
+    @keyframes discordAvatarOrbitReverse { to { transform:rotate(-360deg); } }
+    @keyframes profileDecorationOrbit { to { transform:rotate(360deg); } }
+    @keyframes profileDecorationOrbitReverse { to { transform:rotate(-360deg); } }
+    @keyframes discordBannerTexture { from { background-position:0 0,0 0,0 0,0 0; } to { background-position:92px 76px,-116px 96px,34px 34px,34px 34px; } }
+    @keyframes discordMarkPulse { 0%,100% { opacity:.45; transform:translateY(0) scale(1); } 50% { opacity:.85; transform:translateY(-3px) scale(1.05); } }
+    @keyframes discordBadgeFloat { 0%,100% { translate:0 0; } 50% { translate:0 -3px; } }
+
+    /* Le tilt suit le pointeur même si d'autres règles :hover définissent déjà transform. */
+    .tilt-card[data-tilt-ready="true"] {
+      transition:transform .075s linear,box-shadow .22s ease,border-color .22s ease;
+      transform-style:preserve-3d;
+      will-change:transform;
+    }
+    .tilt-card[data-tilting="true"] {
+      box-shadow:0 28px 75px rgba(0,0,0,.36),0 0 38px rgba(124,58,237,.13);
+    }
+    .tilt-card[data-tilt-ready="true"] > * { transform-style:preserve-3d; }
+    @media (prefers-reduced-motion:reduce) {
+      .discord-profile::before,.discord-banner::before,.discord-banner-mark,
+      .discord-avatar-frame::before,.discord-avatar-frame::after,
+      .profile-photo-wrap::before,.profile-photo-wrap::after,
+      .discord-badges span { animation:none !important; }
+      /* L'inclinaison interactive reste instantanée, sans inertie. */
+      .tilt-card[data-tilt-ready="true"] { transition:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1047,49 +1130,73 @@
     }
     observeReveals(document);
 
-    // Shared 3D tilt with a hard angle cap: no surface can rotate beyond 6 degrees.
+    // Suivi 3D global : écoute au niveau du document pour couvrir aussi les cartes
+    // rendues plus tard par le catalogue, les éléments enfants et les pointeurs secondaires.
     const MAX_TILT_DEGREES = 6;
-    const canUsePointerTilt = !reducedMotion && window.matchMedia("(pointer:fine)").matches;
     const tiltSelector = ".project-catalogue .project,.engagement-card,.skills-panel,.about-box,.discord-profile,.contact-inner,.code-card,.profile-roles-strip > div,.role-item";
+    let activeTiltPanel = null;
+
+    function findTiltPanel(target) {
+      const element = target instanceof Element ? target : target && target.parentElement;
+      return element ? element.closest(tiltSelector) : null;
+    }
     function clampTilt(value) {
       return Math.max(-MAX_TILT_DEGREES, Math.min(MAX_TILT_DEGREES, value));
     }
-    function applyTilt(panel, x, y) {
-      const rotateX = clampTilt((.5 - y) * MAX_TILT_DEGREES * 2);
-      const rotateY = clampTilt((x - .5) * MAX_TILT_DEGREES * 2);
-      panel.style.setProperty("--tilt-x", rotateX.toFixed(2) + "deg");
-      panel.style.setProperty("--tilt-y", rotateY.toFixed(2) + "deg");
-      panel.style.setProperty("--tilt-lift", "-4px");
-      panel.style.setProperty("--tilt-glow-x", (x * 100).toFixed(1) + "%");
-      panel.style.setProperty("--tilt-glow-y", (y * 100).toFixed(1) + "%");
-      panel.dataset.tilting = "true";
-    }
     function resetTilt(panel) {
       if (!panel) return;
+      panel.style.removeProperty("transform");
       panel.style.setProperty("--tilt-x", "0deg");
       panel.style.setProperty("--tilt-y", "0deg");
       panel.style.setProperty("--tilt-lift", "0px");
       panel.dataset.tilting = "false";
     }
-    function registerTilt(root) {
-      if (!canUsePointerTilt) return;
-      (root || document).querySelectorAll(tiltSelector).forEach(panel => {
-        if (panel.dataset.tiltReady === "true") return;
-        panel.dataset.tiltReady = "true";
-        panel.classList.add("tilt-card");
-        panel.addEventListener("pointermove", event => {
-          if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-          const rect = panel.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-          const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-          applyTilt(panel, x, y);
-        }, {passive:true});
-        panel.addEventListener("pointerleave", () => resetTilt(panel));
-         panel.addEventListener("pointercancel", () => resetTilt(panel));
-      });
+    function applyTilt(panel, event) {
+      const rect = panel.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+      const rotateX = clampTilt((.5 - y) * MAX_TILT_DEGREES * 2);
+      const rotateY = clampTilt((x - .5) * MAX_TILT_DEGREES * 2);
+
+      panel.classList.add("tilt-card");
+      panel.dataset.tiltReady = "true";
+      panel.dataset.tilting = "true";
+      panel.style.setProperty("--tilt-x", rotateX.toFixed(2) + "deg");
+      panel.style.setProperty("--tilt-y", rotateY.toFixed(2) + "deg");
+      panel.style.setProperty("--tilt-lift", "-4px");
+
+      // Inline transform évite qu'une ancienne règle :hover ou une animation de carte
+      // remplace l'inclinaison calculée à partir de la position réelle du curseur.
+      panel.style.setProperty(
+        "transform",
+        "perspective(1100px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) translateY(-4px)"
+      );
     }
-    registerTilt(document);
+
+    document.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+
+      const panel = findTiltPanel(event.target);
+      if (activeTiltPanel !== panel) {
+        resetTilt(activeTiltPanel);
+        activeTiltPanel = panel;
+      }
+      if (panel) applyTilt(panel, event);
+    }, {passive:true, capture:true});
+
+    document.addEventListener("pointerout", event => {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      const panel = findTiltPanel(event.target);
+      if (!panel || panel !== activeTiltPanel) return;
+
+      const nextPanel = findTiltPanel(event.relatedTarget);
+      if (nextPanel === panel || (event.relatedTarget instanceof Node && panel.contains(event.relatedTarget))) return;
+
+      resetTilt(panel);
+      activeTiltPanel = null;
+    }, true);
 
     function safeExternalUrl(value) {
       try {
@@ -1160,7 +1267,7 @@
       projectGrid.querySelectorAll(".project").forEach((card, cardIndex) => {
         card.style.setProperty("--project-order", String(cardIndex));
       });
-      registerTilt(projectGrid);
+      // Le suivi global du pointeur prend aussi en charge les cartes recréées.
       projectGrid.querySelectorAll("[data-details]").forEach(button => {
         button.addEventListener("click", () => openProjectDetails(Number(button.dataset.details)));
       });
