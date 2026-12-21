@@ -491,6 +491,23 @@
     .engagement-grid { perspective:1400px; }
     .engagement-card { --card-lift:0px; --card-rx:0deg; --card-ry:0deg; transform:perspective(1100px) rotateX(var(--card-rx)) rotateY(var(--card-ry)) translateY(var(--card-lift)); transform-style:preserve-3d; will-change:transform; transition:transform .32s var(--motion-soft),border-color .35s,box-shadow .4s,background .35s; }
     .engagement-card:hover { --card-lift:-8px; }
+    .engagement-card:hover {
+      --card-lift:-8px;
+      transform:perspective(1100px) rotateX(var(--card-rx)) rotateY(var(--card-ry)) translateY(-8px);
+    }
+    .skills-panel,.about-box,.discord-profile,.contact-inner {
+      --card-rx:0deg; --card-ry:0deg;
+      transform:perspective(1300px) rotateX(var(--card-rx)) rotateY(var(--card-ry));
+      transform-style:preserve-3d;
+      will-change:transform;
+    }
+    .skills-panel:hover { transform:perspective(1300px) rotateX(var(--card-rx)) rotateY(var(--card-ry)) translateY(-3px); }
+    .about-box:hover { transform:perspective(1300px) rotateX(var(--card-rx)) rotateY(var(--card-ry)) translateY(-4px); }
+    .discord-profile:hover { transform:perspective(1300px) rotateX(var(--card-rx)) rotateY(var(--card-ry)) translateY(-8px) scale(1.008); }
+    .contact-inner:hover { transform:perspective(1300px) rotateX(var(--card-rx)) rotateY(var(--card-ry)) translateY(-4px); }
+    .engagement-card:focus-within { border-color:rgba(167,139,250,.55); box-shadow:0 20px 55px rgba(0,0,0,.26),0 0 30px rgba(124,58,237,.1); }
+    .engagement-card:focus-within .engagement-icon { transform:translateY(-3px) rotate(-8deg) scale(1.06); }
+
     .engagement-card::before { transition:transform .65s var(--motion-soft),background .45s,opacity .4s; }
     .engagement-card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; background:linear-gradient(115deg,transparent 20%,rgba(196,181,253,.09) 48%,transparent 72%); transform:translateX(-115%); }
     .engagement-card:hover::after { opacity:1; animation:cardSheen 1s var(--motion-soft) forwards; }
