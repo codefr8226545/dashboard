@@ -215,9 +215,105 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+
+    /* Catalogue de projets */
+    .project-toolbar { display:flex; flex-direction:column; gap:18px; margin:0 0 25px; }
+    .project-search-wrap { display:flex; align-items:center; gap:12px; min-height:52px; max-width:540px; padding:0 15px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.035); transition:border-color .25s, box-shadow .25s; }
+    .project-search-wrap:focus-within { border-color:rgba(167,139,250,.55); box-shadow:0 0 0 4px rgba(139,92,246,.08); }
+    .project-search-wrap input { flex:1; min-width:0; border:0; outline:0; color:var(--text); background:transparent; font:13px "Space Grotesk",sans-serif; }
+    .project-search-wrap input::placeholder { color:#777589; }
+    .search-icon { color:#b6a2ff; font-size:24px; }
+    .project-search-wrap kbd { color:#777589; border:1px solid var(--line); border-radius:5px; padding:3px 6px; font:10px "DM Mono",monospace; }
+    .project-filters { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-chip { cursor:pointer; padding:8px 13px; border:1px solid var(--line); border-radius:99px; color:#aaa7bb; background:rgba(255,255,255,.025); font:11px "DM Mono",monospace; transition:.22s ease; }
+    .filter-chip:hover { color:white; border-color:rgba(167,139,250,.4); transform:translateY(-2px); }
+    .filter-chip.active { color:#f4efff; border-color:rgba(167,139,250,.5); background:rgba(124,58,237,.18); box-shadow:0 0 24px rgba(124,58,237,.09); }
+    .project-catalog-meta { display:flex; align-items:center; justify-content:space-between; gap:15px; margin:0 0 16px; color:#777589; font:10px "DM Mono",monospace; text-transform:uppercase; letter-spacing:.08em; }
+    .project-catalog-meta a { color:#c4b5fd; text-transform:none; letter-spacing:0; }
+    .project-catalog-meta a:hover { color:white; }
+    .project-catalogue { perspective:1100px; }
+    .project-catalogue .project { display:flex; flex-direction:column; min-height:305px; transform-style:preserve-3d; will-change:transform; }
+    .project-catalogue .project h3 { margin-top:19px; }
+    .project-catalogue .project p { flex:1; }
+    .project-category { display:inline-flex; align-items:center; gap:7px; color:#c4b5fd; font:9px "DM Mono",monospace; text-transform:uppercase; letter-spacing:.1em; }
+    .project-links { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:19px; padding-top:14px; border-top:1px solid var(--line); position:relative; }
+    .project-link { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; border:1px solid var(--line); border-radius:7px; color:#d5d1e4; background:rgba(255,255,255,.025); font:10px "DM Mono",monospace; transition:.2s ease; }
+    .project-link:hover { color:white; border-color:rgba(167,139,250,.5); background:rgba(124,58,237,.13); transform:translateY(-2px); }
+    .project-link.empty { color:#6f6c80; border-style:dashed; cursor:default; }
+    .project-details-btn { margin-top:15px; align-self:flex-start; border:0; padding:0; color:#c4b5fd; background:none; cursor:pointer; font:11px "DM Mono",monospace; }
+    .project-details-btn:hover { color:white; }
+    .project-editor-note { display:flex; align-items:center; gap:16px; margin-top:25px; padding:19px 21px; border:1px solid rgba(167,139,250,.19); border-radius:13px; background:linear-gradient(100deg,rgba(124,58,237,.09),rgba(103,232,249,.035)); }
+    .editor-note-icon { flex:0 0 40px; width:40px; height:40px; display:grid; place-items:center; border-radius:11px; color:#d7c7ff; background:rgba(139,92,246,.18); font-size:19px; }
+    .project-editor-note strong { display:block; color:#e7e3f2; font-size:13px; }
+    .project-editor-note p { margin:4px 0 0; color:var(--muted); font-size:11px; line-height:1.6; }
+    .project-editor-note code { color:#c4b5fd; font:10px "DM Mono",monospace; }
+    .project-editor-note > a { flex:0 0 auto; margin-left:auto; color:#c4b5fd; font:11px "DM Mono",monospace; }
+    .project-editor-note > a:hover { color:white; }
+    .project-empty { grid-column:1/-1; padding:38px; border:1px dashed var(--line); border-radius:14px; text-align:center; color:var(--muted); }
+    .project-dialog { width:min(620px,calc(100% - 30px)); max-height:min(80vh,760px); overflow:auto; padding:0; border:1px solid rgba(167,139,250,.3); border-radius:18px; color:var(--text); background:#11111c; box-shadow:0 35px 100px rgba(0,0,0,.65); }
+    .project-dialog::backdrop { background:rgba(3,3,8,.78); backdrop-filter:blur(8px); }
+    .dialog-top { display:flex; align-items:center; justify-content:space-between; padding:20px 23px; border-bottom:1px solid var(--line); }
+    .dialog-close { width:32px; height:32px; border:1px solid var(--line); border-radius:9px; color:#d7d2e7; background:rgba(255,255,255,.04); cursor:pointer; font-size:21px; }
+    .dialog-content { padding:24px; }
+    .dialog-content h3 { margin:12px 0 10px; font-size:27px; letter-spacing:-1px; }
+    .dialog-content p { color:var(--muted); font-size:14px; line-height:1.8; }
+    .dialog-content .tags { margin-top:18px; }
+    .dialog-content .project-links { margin-top:22px; }
+    /* Carte de profil Discord */
+    .discord-profile { max-width:660px; margin:25px auto 10px; overflow:hidden; border:1px solid rgba(129,140,248,.25); border-radius:17px; background:linear-gradient(145deg,#191a29,#10111a); box-shadow:0 22px 65px rgba(0,0,0,.28),0 0 45px rgba(88,101,242,.08); text-align:left; }
+    .discord-banner { height:105px; display:flex; align-items:flex-start; justify-content:space-between; padding:16px 19px; background:radial-gradient(ellipse at 18% 120%,rgba(103,232,249,.2),transparent 42%),radial-gradient(ellipse at 88% 0%,rgba(129,140,248,.38),transparent 48%),linear-gradient(120deg,#25243a,#171827 60%,#1f263a); border-bottom:1px solid rgba(255,255,255,.08); }
+    .discord-banner-label { color:#d8d6ed; font:9px "DM Mono",monospace; letter-spacing:.15em; }
+    .discord-banner-mark { color:rgba(255,255,255,.16); font-size:30px; font-weight:700; line-height:1; }
+    .discord-profile-main { display:flex; gap:19px; padding:0 22px 18px; }
+    .discord-avatar-frame { flex:0 0 112px; width:112px; height:112px; margin-top:-48px; position:relative; padding:4px; border-radius:27px; background:#151522; border:1px solid rgba(196,181,253,.28); box-shadow:0 9px 28px rgba(0,0,0,.45); }
+    .discord-avatar-frame img { display:block; width:100%; height:100%; object-fit:cover; border-radius:22px; }
+    .discord-presence { position:absolute; right:-3px; bottom:0; width:21px; height:21px; border:4px solid #151522; border-radius:50%; background:#43b581; }
+    .discord-profile-copy { min-width:0; padding-top:13px; }
+    .discord-name-line { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .discord-name-line h3 { margin:0; font-size:22px; letter-spacing:-.7px; }
+    .discord-tag { padding:4px 7px; border:1px solid rgba(129,140,248,.25); border-radius:5px; color:#bfc5ff; background:rgba(88,101,242,.12); font:8px "DM Mono",monospace; letter-spacing:.12em; }
+    .discord-handle { display:block; margin-top:2px; color:#a6a4b8; font:11px "DM Mono",monospace; }
+    .discord-profile-copy p { margin:10px 0 11px; color:#d8d5e5; font-size:12px; }
+    .discord-badges { display:flex; flex-wrap:wrap; gap:6px; }
+    .discord-badges span { padding:5px 7px; border:1px solid rgba(255,255,255,.08); border-radius:6px; color:#bcb9cb; background:rgba(255,255,255,.035); font-size:9px; }
+    .discord-profile-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 20px; border-top:1px solid rgba(255,255,255,.07); background:rgba(5,5,12,.25); }
+    .discord-profile-hint { display:flex; align-items:center; gap:8px; color:#9794aa; font:10px "DM Mono",monospace; }
+    .discord-mini-dot { width:7px; height:7px; border-radius:50%; background:#43b581; box-shadow:0 0 12px rgba(67,181,129,.55); }
+    .btn-discord { padding:10px 13px; color:white; border:1px solid rgba(129,140,248,.35); background:linear-gradient(110deg,#5865f2,#4752c4); cursor:pointer; }
+    .btn-discord:hover { box-shadow:0 9px 25px rgba(88,101,242,.28); }
+    /* Animations complémentaires */
+    .scroll-progress { position:fixed; z-index:40; inset:0 auto auto 0; height:3px; width:0; background:linear-gradient(90deg,#7c3aed,#c4b5fd,#67e8f9); box-shadow:0 0 14px rgba(167,139,250,.6); }
+    .cursor-glow { position:fixed; z-index:-1; pointer-events:none; width:420px; height:420px; left:0; top:0; border-radius:50%; opacity:.22; background:radial-gradient(circle,rgba(124,58,237,.22),transparent 68%); transform:translate(-50%,-50%); transition:opacity .25s; }
+    .back-to-top { position:fixed; z-index:25; right:24px; bottom:24px; width:44px; height:44px; display:grid; place-items:center; border:1px solid rgba(167,139,250,.3); border-radius:13px; color:#e7e2f5; background:rgba(17,17,28,.8); backdrop-filter:blur(12px); box-shadow:0 10px 35px rgba(0,0,0,.3); cursor:pointer; opacity:0; pointer-events:none; transform:translateY(12px); transition:.25s ease; }
+    .back-to-top.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
+    .back-to-top:hover { border-color:rgba(167,139,250,.7); transform:translateY(-4px); }
+    .project { --tilt-x:0deg; --tilt-y:0deg; }
+    .project-catalogue .project:hover { box-shadow:0 24px 60px rgba(0,0,0,.25),0 0 30px rgba(124,58,237,.08); }
+    @media (pointer:fine) { .cursor-glow { display:block; } }
+    @media (pointer:coarse) { .cursor-glow { display:none; } }
+    @media (max-width:650px) {
+      .project-catalog-meta { align-items:flex-start; flex-direction:column; }
+      .project-editor-note { align-items:flex-start; flex-wrap:wrap; }
+      .project-editor-note > a { margin-left:56px; }
+      .project-catalogue .project { min-height:0; }
+      .discord-profile-main { gap:13px; padding:0 14px 15px; }
+      .discord-avatar-frame { flex-basis:86px; width:86px; height:86px; margin-top:-35px; border-radius:22px; }
+      .discord-avatar-frame img { border-radius:17px; }
+      .discord-profile-copy { padding-top:9px; }
+      .discord-name-line h3 { font-size:19px; }
+      .discord-profile-copy p { font-size:11px; }
+      .discord-badges { gap:4px; }
+      .discord-badges span { font-size:8px; padding:4px 6px; }
+      .discord-profile-footer { padding:11px 13px; }
+      .discord-profile-hint { font-size:8px; }
+      .btn-discord { padding:9px 10px; font-size:10px; }
+      .back-to-top { right:15px; bottom:15px; }
+    }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <header class="topbar" id="topbar">
     <div class="wrap nav">
       <a class="brand" href="#accueil" aria-label="Neiliv, accueil"><span class="brand-mark">N.</span><span>Nyrvek<span>.dev</span></span></a>
@@ -248,7 +344,7 @@
             <div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>developer.java</span><span>•••</span></div>
             <div class="code">
               <div><span class="purple">public class</span> <span class="cyan">Developer</span> {</div>
-              <div class="indent"><span class="purple">private final</span> String name = <span class="green">"Neiliv"</span>;</div>
+              <div class="indent"><span class="purple">private final</span> String name = <span class="green">"Nyrvek"</span>;</div>
               <div class="indent"><span class="purple">private final</span> String focus = <span class="green">"Build"</span>;</div>
               <br>
               <div class="indent"><span class="purple">void</span> create() {</div>
@@ -273,44 +369,34 @@
           <h2>Des projets, des idées,<br><span class="gradient-text">du concret.</span></h2>
           <p class="section-desc">Un aperçu des univers que j'explore : plugins Minecraft, outils de développement et applications. Les projets évoluent au fil des expérimentations.</p>
         </div>
-        <div class="projects-grid">
-          <article class="project reveal">
-            <div class="project-top"><div class="project-icon">⬡</div><span class="status">En développement</span></div>
-            <h3>Aegis Zenith · Dyson</h3>
-            <p>Un projet d'anti-cheat Minecraft axé sur l'analyse des comportements, la détection et la réduction des faux positifs, avec une architecture de checks repensée.</p>
-            <div class="tags"><span>Java 25</span><span>Paper</span><span>Anti-cheat</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-top"><div class="project-icon">◇</div><span class="status">En développement</span></div>
-            <h3>Zenix Client</h3>
-            <p>Un client moddé Minecraft avec une interface moderne, des fonctionnalités pratiques et une expérience pensée pour être claire et agréable.</p>
-            <div class="tags"><span>Java</span><span>Fabric</span><span>Minecraft</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-top"><div class="project-icon">✳</div><span class="status">Projet plugin</span></div>
-            <h3>ZenixInferno</h3>
-            <p>Un plugin serveur orienté effets de feu et propagation, avec des paramètres configurables et un travail d'optimisation des performances.</p>
-            <div class="tags"><span>Java</span><span>Paper API</span><span>Gameplay</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-top"><div class="project-icon">⌘</div><span class="status">Projet plugin</span></div>
-            <h3>AdminAbuseEvent</h3>
-            <p>Un système d'événements pour serveur Minecraft : événements configurables, effets, interactions et outils d'administration.</p>
-            <div class="tags"><span>Java</span><span>Spigot / Paper</span><span>Configuration</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-top"><div class="project-icon">▦</div><span class="status">Concept applicatif</span></div>
-            <h3>Gestion Pro</h3>
-            <p>Une application de gestion scolaire inspirée des outils de suivi éducatif, avec plusieurs rôles et une interface adaptée au quotidien.</p>
-            <div class="tags"><span>Python</span><span>FastAPI</span><span>SQL</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-top"><div class="project-icon">✧</div><span class="status">Univers Minecraft</span></div>
-            <h3>XEOde</h3>
-            <p>Un projet que je fonde et développe. XEOde possède sa propre identité et constitue un nouvel espace pour concrétiser mes idées et construire des expériences numériques.</p>
-            <div class="tags"><span>Minecraft</span><span>Plugins</span><span>Game design</span></div>
-          </article>
+                <div class="project-toolbar reveal">
+          <div class="project-search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="projectSearch" type="search" placeholder="Rechercher un projet..." aria-label="Rechercher un projet">
+            <kbd>⌘ K</kbd>
+          </div>
+          <div id="projectFilters" class="project-filters" aria-label="Filtrer les projets"></div>
         </div>
+        <div class="project-catalog-meta">
+          <span id="projectCount">Chargement des projets…</span>
+          <a href="https://github.com/codefr8226545/dashboard/edit/main/projects.js" target="_blank" rel="noreferrer">＋ Ajouter / modifier un projet <span>↗</span></a>
+        </div>
+        <div id="projectsGrid" class="projects-grid project-catalogue" aria-live="polite"></div>
+        <div class="project-editor-note reveal" id="project-editor-note">
+          <div class="editor-note-icon">⌘</div>
+          <div>
+            <strong>Ton espace projets est personnalisable</strong>
+            <p>Ouvre <code>projects.js</code> pour ajouter un projet, écrire sa description et renseigner ses liens Discord, GitHub ou son site. Les cartes se mettent ensuite à jour automatiquement.</p>
+          </div>
+          <a href="https://github.com/codefr8226545/dashboard/edit/main/projects.js" target="_blank" rel="noreferrer" aria-label="Modifier projects.js">Modifier <span>↗</span></a>
+        </div>
+        <dialog id="projectDialog" class="project-dialog">
+          <div class="dialog-top">
+            <span class="kicker">✳ FICHE PROJET</span>
+            <button type="button" class="dialog-close" id="closeProjectDialog" aria-label="Fermer">×</button>
+          </div>
+          <div id="projectDialogContent"></div>
+        </dialog>
       </div>
     </section>
 
@@ -340,11 +426,11 @@
               <div class="role-item"><span>OWNER</span><strong>ZenixOSMP</strong></div>
               <div class="role-item"><span>RESPONSABLE</span><strong>SOLEA PIXEL</strong></div>
               <div class="role-item"><span>CO-FOUNDER</span><strong>Valdoream</strong></div>
-              <div class="role-item"><span>FOUNDER</span><strong>XEOde</strong></div>
+              <div class="role-item"><span>FOUNDER</span><strong>Xeode</strong></div>
             </div>
             <p class="profile-quote">“No shame in seeking a better world.”</p>
           </div>
-          <div class="avatar"><img src="https://avatars.githubusercontent.com/u/242951841?v=4" alt="Avatar GitHub de Nyrvek" loading="lazy"></div>
+          <div class="avatar"><img src="assets/discord-avatar.webp" alt="Photo de profil Discord de Nyrvek" loading="lazy"></div>
         </div>
       </div>
     </section>
@@ -355,14 +441,29 @@
           <div class="kicker">✳ Restons connectés</div>
           <h2>Une idée en tête ?<br><span class="gradient-text">Découvrons-la.</span></h2>
           <p>Retrouve mes dépôts, mes expérimentations et l'évolution de mes projets sur GitHub ou contacte-moi sur Discord.</p>
-          <div class="discord-card">
-            <div class="discord-mark">D</div>
-            <div class="discord-details">
-              <strong>Nyrvek</strong>
-              <span id="discordUsername">neiliv1509</span>
-              <small>[ No shame in seeking a better world. ]</small>
+          <div class="discord-profile">
+            <div class="discord-banner">
+              <span class="discord-banner-label">DISCORD PROFILE</span>
+              <span class="discord-banner-mark">N.</span>
             </div>
-            <button class="btn btn-ghost" id="copyDiscord" type="button">Copier le pseudo</button>
+            <div class="discord-profile-main">
+              <div class="discord-avatar-frame">
+                <img src="assets/discord-avatar.webp" alt="Photo de profil Discord de Nyrvek" loading="lazy">
+                <span class="discord-presence" aria-label="Indicateur de présence affiché sur la photo"></span>
+              </div>
+              <div class="discord-profile-copy">
+                <div class="discord-name-line"><h3>Nyrvek</h3><span class="discord-tag">PROFILE</span></div>
+                <span class="discord-handle">@neiliv1509</span>
+                <p>No shame in seeking a better world.</p>
+                <div class="discord-badges">
+                  <span>🖥️ Tech</span><span>⚔️ Gaming</span><span>🎮 Minecraft</span><span>✦ Creator</span>
+                </div>
+              </div>
+            </div>
+            <div class="discord-profile-footer">
+              <span class="discord-profile-hint"><span class="discord-mini-dot"></span> Retrouve-moi sur Discord</span>
+              <button class="btn btn-discord" id="copyDiscord" type="button"><span>▣</span> Copier le pseudo</button>
+            </div>
           </div>
           <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
           <a class="btn btn-primary" href="https://github.com/codefr8226545" target="_blank" rel="noreferrer">Accéder à mon GitHub <span>↗</span></a>
@@ -371,21 +472,26 @@
     </section>
   </main>
 
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Retour en haut">↑</button>
   <footer>
     <div class="wrap footer-row">
-      <span>© <span id="year"></span> NEILIV · Conçu avec curiosité.</span>
+      <span>© <span id="year"></span> NYRVEK · Conçu avec curiosité.</span>
       <div class="footer-links"><a href="#accueil">Retour en haut ↑</a><a href="https://github.com/codefr8226545" target="_blank" rel="noreferrer">GitHub ↗</a></div>
     </div>
   </footer>
 
+  <script src="projects.js"></script>
   <script>
     const topbar = document.getElementById("topbar");
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navLinks");
+    const progress = document.getElementById("scrollProgress");
+    const backToTop = document.getElementById("backToTop");
+    const cursorGlow = document.getElementById("cursorGlow");
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    const discordUsername = "neiliv1509";
     const copyDiscord = document.getElementById("copyDiscord");
-    const discordUsername = document.getElementById("discordUsername").textContent.trim();
     const copyFeedback = document.getElementById("copyFeedback");
     copyDiscord.addEventListener("click", async () => {
       try {
@@ -408,10 +514,6 @@
       }
     });
 
-    window.addEventListener("scroll", () => {
-      topbar.classList.toggle("scrolled", window.scrollY > 24);
-    }, { passive: true });
-
     menuBtn.addEventListener("click", () => {
       const open = navLinks.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(open));
@@ -423,15 +525,180 @@
       menuBtn.textContent = "Menu";
     }));
 
-    const observer = new IntersectionObserver(entries => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }, { threshold: 0.1 });
+    function observeReveals(root) {
+      (root || document).querySelectorAll(".reveal:not(.visible)").forEach((el, index) => {
+        el.style.transitionDelay = Math.min(index % 4, 3) * 65 + "ms";
+        revealObserver.observe(el);
+      });
+    }
+    observeReveals(document);
+
+    function safeExternalUrl(value) {
+      try {
+        const url = new URL(String(value || "").trim());
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+    function escapeHTML(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      }[char]));
+    }
+    const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+    const projectGrid = document.getElementById("projectsGrid");
+    const filterBox = document.getElementById("projectFilters");
+    const searchBox = document.getElementById("projectSearch");
+    const projectCount = document.getElementById("projectCount");
+    const dialog = document.getElementById("projectDialog");
+    const dialogContent = document.getElementById("projectDialogContent");
+    let activeCategory = "Tous";
+
+    function projectLinks(project) {
+      const links = project.links || {};
+      const defs = [
+        ["Discord", links.discord, "◉"],
+        ["GitHub", links.github, "⌘"],
+        ["Site", links.website, "↗"]
+      ];
+      return '<div class="project-links">' + defs.map(([label, raw, icon]) => {
+        const url = safeExternalUrl(raw);
+        if (!url) return '<span class="project-link empty">' + icon + ' ' + label + ' · à ajouter</span>';
+        return '<a class="project-link" href="' + escapeHTML(url) + '" target="_blank" rel="noreferrer">' + icon + ' ' + label + ' ↗</a>';
+      }).join("") + '</div>';
+    }
+    function projectCard(project, index) {
+      const tags = Array.isArray(project.tags) ? project.tags : [];
+      const status = escapeHTML(project.status || "Projet");
+      return '<article class="project reveal" data-project-id="' + escapeHTML(project.id || index) + '">' +
+        '<div class="project-top"><div class="project-icon">' + escapeHTML(project.icon || "✧") + '</div><span class="status">' + status + '</span></div>' +
+        '<span class="project-category">' + escapeHTML(project.category || "Projet") + '</span>' +
+        '<h3>' + escapeHTML(project.name || "Projet sans nom") + '</h3>' +
+        '<p>' + escapeHTML(project.description || "") + '</p>' +
+        '<div class="tags">' + tags.map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div>' +
+        projectLinks(project) +
+        '<button class="project-details-btn" type="button" data-details="' + index + '">Explorer le projet ↗</button>' +
+        '</article>';
+    }
+    function buildFilters() {
+      const categories = ["Tous", ...new Set(projects.map(project => project.category).filter(Boolean))];
+      filterBox.innerHTML = categories.map(category =>
+        '<button type="button" class="filter-chip' + (category === activeCategory ? ' active' : '') + '" data-category="' + escapeHTML(category) + '">' + escapeHTML(category) + '</button>'
+      ).join("");
+    }
+    function renderProjects() {
+      const query = searchBox.value.trim().toLocaleLowerCase("fr");
+      const filtered = projects.map((project, index) => ({ project, index })).filter(({ project }) => {
+        const matchesCategory = activeCategory === "Tous" || project.category === activeCategory;
+        const searchable = [project.name, project.description, project.details, project.category, ...(project.tags || [])].join(" ").toLocaleLowerCase("fr");
+        return matchesCategory && searchable.includes(query);
+      });
+      projectCount.textContent = filtered.length + " projet" + (filtered.length > 1 ? "s" : "") + " affiché" + (filtered.length > 1 ? "s" : "");
+      projectGrid.innerHTML = filtered.length
+        ? filtered.map(({ project, index }) => projectCard(project, index)).join("")
+        : '<div class="project-empty">Aucun projet ne correspond à cette recherche.</div>';
+      observeReveals(projectGrid);
+      projectGrid.querySelectorAll(".project").forEach(card => {
+        card.addEventListener("pointermove", event => {
+          if (reducedMotion || event.pointerType !== "mouse") return;
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          card.style.transform = "perspective(1000px) rotateX(" + ((0.5 - y) * 4) + "deg) rotateY(" + ((x - 0.5) * 5) + "deg) translateY(-5px)";
+          card.style.setProperty("--glow-x", (x * 100) + "%");
+          card.style.setProperty("--glow-y", (y * 100) + "%");
+        });
+        card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      });
+      projectGrid.querySelectorAll("[data-details]").forEach(button => {
+        button.addEventListener("click", () => openProjectDetails(Number(button.dataset.details)));
+      });
+    }
+    function openProjectDetails(index) {
+      const project = projects[index];
+      if (!project) return;
+      const tags = Array.isArray(project.tags) ? project.tags : [];
+      dialogContent.innerHTML = '<div class="dialog-content">' +
+        '<span class="project-category">' + escapeHTML(project.category || "Projet") + '</span>' +
+        '<h3>' + escapeHTML(project.name || "Projet") + '</h3>' +
+        '<p>' + escapeHTML(project.details || project.description || "") + '</p>' +
+        '<div class="tags">' + tags.map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div>' +
+        projectLinks(project) + '</div>';
+      if (typeof dialog.showModal === "function") dialog.showModal();
+    }
+    buildFilters();
+    renderProjects();
+    filterBox.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      buildFilters();
+      renderProjects();
+    });
+    searchBox.addEventListener("input", renderProjects);
+    searchBox.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchBox.focus();
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchBox.focus();
+      }
+      if (event.key === "Escape" && dialog.open) dialog.close();
+    });
+    document.getElementById("closeProjectDialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    let scrollTicking = false;
+    window.addEventListener("scroll", () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const amount = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+        progress.style.width = amount + "%";
+        topbar.classList.toggle("scrolled", window.scrollY > 24);
+        backToTop.classList.toggle("visible", window.scrollY > 550);
+        scrollTicking = false;
+      });
+    }, { passive: true });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
+
+    if (cursorGlow && window.matchMedia("(pointer:fine)").matches && !reducedMotion) {
+      window.addEventListener("pointermove", event => {
+        cursorGlow.style.left = event.clientX + "px";
+        cursorGlow.style.top = event.clientY + "px";
+      }, { passive: true });
+    }
+    const heroVisual = document.querySelector(".visual");
+    if (heroVisual && window.matchMedia("(pointer:fine)").matches && !reducedMotion) {
+      heroVisual.addEventListener("pointermove", event => {
+        const rect = heroVisual.getBoundingClientRect();
+        const dx = (event.clientX - rect.left) / rect.width - .5;
+        const dy = (event.clientY - rect.top) / rect.height - .5;
+        heroVisual.style.setProperty("--parallax-x", (dx * 10) + "px");
+        heroVisual.style.setProperty("--parallax-y", (dy * 10) + "px");
+      });
+      heroVisual.addEventListener("pointerleave", () => {
+        heroVisual.style.setProperty("--parallax-x", "0px");
+        heroVisual.style.setProperty("--parallax-y", "0px");
+      });
+    }
   </script>
 </body>
 </html>
