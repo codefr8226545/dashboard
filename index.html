@@ -603,6 +603,54 @@
       .engagement-card:hover,.project:hover,.discord-profile:hover,.about-box:hover,.skills-panel:hover,.contact-inner:hover,.btn:hover { transform:none !important; }
     }
 
+
+    /* Catalogue: every card gets its own entrance animation after entering view */
+    .project-catalogue .project.visible {
+      animation: projectCardEnter .86s var(--motion-soft, cubic-bezier(.16,1,.3,1)) both;
+      animation-delay: calc(var(--project-order, 0) * 85ms);
+      transition-delay: 0s !important;
+    }
+    .project-catalogue .project.visible .project-top,
+    .project-catalogue .project.visible .project-category,
+    .project-catalogue .project.visible h3,
+    .project-catalogue .project.visible p,
+    .project-catalogue .project.visible .tags,
+    .project-catalogue .project.visible .project-links,
+    .project-catalogue .project.visible .project-details-btn {
+      animation: projectContentEnter .55s var(--motion-soft, cubic-bezier(.16,1,.3,1)) both;
+    }
+    .project-catalogue .project.visible .project-top { animation-delay: calc(var(--project-order, 0) * 85ms + 70ms); }
+    .project-catalogue .project.visible .project-category { animation-delay: calc(var(--project-order, 0) * 85ms + 120ms); }
+    .project-catalogue .project.visible h3 { animation-delay: calc(var(--project-order, 0) * 85ms + 170ms); }
+    .project-catalogue .project.visible p { animation-delay: calc(var(--project-order, 0) * 85ms + 220ms); }
+    .project-catalogue .project.visible .tags { animation-delay: calc(var(--project-order, 0) * 85ms + 270ms); }
+    .project-catalogue .project.visible .project-links { animation-delay: calc(var(--project-order, 0) * 85ms + 320ms); }
+    .project-catalogue .project.visible .project-details-btn { animation-delay: calc(var(--project-order, 0) * 85ms + 370ms); }
+    @keyframes projectCardEnter {
+      0% { opacity:0; transform:translate3d(0,42px,0) scale(.955); filter:blur(9px); }
+      68% { opacity:1; transform:translate3d(0,-4px,0) scale(1.008); filter:blur(0); }
+      100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+    }
+    @keyframes projectContentEnter {
+      from { opacity:0; transform:translate3d(0,12px,0); filter:blur(4px); }
+      to { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .project-catalogue .project.visible,
+      .project-catalogue .project.visible .project-top,
+      .project-catalogue .project.visible .project-category,
+      .project-catalogue .project.visible h3,
+      .project-catalogue .project.visible p,
+      .project-catalogue .project.visible .tags,
+      .project-catalogue .project.visible .project-links,
+      .project-catalogue .project.visible .project-details-btn {
+        animation:none !important;
+        transition:none !important;
+        opacity:1 !important;
+        filter:none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1018,7 +1066,8 @@
         ? filtered.map(({ project, index }) => projectCard(project, index)).join("")
         : '<div class="project-empty">Aucun projet ne correspond à cette recherche.</div>';
       observeReveals(projectGrid);
-      projectGrid.querySelectorAll(".project").forEach(card => {
+      projectGrid.querySelectorAll(".project").forEach((card, cardIndex) => {
+        card.style.setProperty("--project-order", String(cardIndex));
         card.addEventListener("pointermove", event => {
           if (reducedMotion || event.pointerType !== "mouse") return;
           const rect = card.getBoundingClientRect();
