@@ -1031,11 +1031,32 @@
     }
     observeReveals(document);
 
-    // Shared 3D tilt: each surface follows the pointer and returns smoothly
-    // to its neutral position. registerTilt() also handles dynamically rendered projects.
-    const tiltSelector = ".project-catalogue .project,.engagement-card,.skills-panel,.about-box,.discord-profile,.contact-inner,.code-card,.profile-roles-strip > div,.role-item";
+    // Shared 3D tilt with a hard angle cap: no surface can rotate beyond 6 degrees.
+    const MAX_TILT_DEGREES = 6;
+    const canUsePointerTilt = !reducedMotion && window.matchMedia("(pointer:fine)").matches;
+    const tiltSelector = ".project-catalogue .project,.skills-panel,.about-box,.discord-profile,.contact-inner,.code-card,.profile-roles-strip > div,.role-item";
+    function clampTilt(value) {
+      return Math.max(-MAX_TILT_DEGREES, Math.min(MAX_TILT_DEGREES, value));
+    }
+    function applyTilt(panel, x, y) {
+      const rotateX = clampTilt((.5 - y) * MAX_TILT_DEGREES * 2);
+      const rotateY = clampTilt((x - .5) * MAX_TILT_DEGREES * 2);
+      panel.style.setProperty("--tilt-x", rotateX.toFixed(2) + "deg");
+      panel.style.setProperty("--tilt-y", rotateY.toFixed(2) + "deg");
+      panel.style.setProperty("--tilt-lift", "-6px");
+      panel.style.setProperty("--tilt-glow-x", (x * 100).toFixed(1) + "%");
+      panel.style.setProperty("--tilt-glow-y", (y * 100).toFixed(1) + "%");
+      panel.dataset.tilting = "true";
+    }
+    function resetTilt(panel) {
+      if (!panel) return;
+      panel.style.setProperty("--tilt-x", "0deg");
+      panel.style.setProperty("--tilt-y", "0deg");
+      panel.style.setProperty("--tilt-lift", "0px");
+      panel.dataset.tilting = "false";
+    }
     function registerTilt(root) {
-      if (reducedMotion || !window.matchMedia("(pointer:fine)").matches) return;
+      if (!canUsePointerTilt) return;
       (root || document).querySelectorAll(tiltSelector).forEach(panel => {
         if (panel.dataset.tiltReady === "true") return;
         panel.dataset.tiltReady = "true";
@@ -1046,24 +1067,43 @@
           if (!rect.width || !rect.height) return;
           const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
           const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-          const rotateX = ((.5 - y) * 11).toFixed(2);
-          const rotateY = ((x - .5) * 13).toFixed(2);
-          panel.style.setProperty("--tilt-x", rotateX + "deg");
-          panel.style.setProperty("--tilt-y", rotateY + "deg");
-          panel.style.setProperty("--tilt-lift", "-8px");
-          panel.style.setProperty("--tilt-glow-x", (x * 100).toFixed(1) + "%");
-          panel.style.setProperty("--tilt-glow-y", (y * 100).toFixed(1) + "%");
-          panel.dataset.tilting = "true";
+          applyTilt(panel, x, y);
         }, {passive:true});
-        panel.addEventListener("pointerleave", () => {
-          panel.style.setProperty("--tilt-x", "0deg");
-          panel.style.setProperty("--tilt-y", "0deg");
-          panel.style.setProperty("--tilt-lift", "0px");
-          panel.dataset.tilting = "false";
-        });
+        panel.addEventListener("pointerleave", () => resetTilt(panel));
       });
     }
     registerTilt(document);
+
+    // Delegate community-card pointer tracking from the grid so all four cards
+    // receive exactly the same interaction, including cards added later.
+    const communityGrid = document.querySelector(".engagement-grid");
+    if (communityGrid && canUsePointerTilt) {
+      let activeCommunityCard = null;
+      const resetCommunityCard = () => {
+        resetTilt(activeCommunityCard);
+        activeCommunityCard = null;
+      };
+      communityGrid.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+        const panel = event.target instanceof Element ? event.target.closest(".engagement-card") : null;
+        if (!panel || !communityGrid.contains(panel)) {
+          resetCommunityCard();
+          return;
+        }
+        if (activeCommunityCard !== panel) {
+          resetCommunityCard();
+          panel.classList.add("tilt-card");
+          panel.dataset.tiltReady = "true";
+          activeCommunityCard = panel;
+        }
+        const rect = panel.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        applyTilt(panel, x, y);
+      }, {passive:true});
+      communityGrid.addEventListener("pointerleave", resetCommunityCard);
+    }
 
     function safeExternalUrl(value) {
       try {
