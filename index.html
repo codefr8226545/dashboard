@@ -487,18 +487,9 @@
           <div id="projectFilters" class="project-filters" aria-label="Filtrer les projets"></div>
         </div>
         <div class="project-catalog-meta">
-          <span id="projectCount">Chargement des projets…</span>
-          <a href="https://github.com/codefr8226545/dashboard/edit/main/projects.js" target="_blank" rel="noreferrer">＋ Ajouter / modifier un projet <span>↗</span></a>
+          <span id="projectCount">Projets présentés</span>
         </div>
         <div id="projectsGrid" class="projects-grid project-catalogue" aria-live="polite"></div>
-        <div class="project-editor-note reveal" id="project-editor-note">
-          <div class="editor-note-icon">⌘</div>
-          <div>
-            <strong>Ton espace projets est personnalisable</strong>
-            <p>Ouvre <code>projects.js</code> pour ajouter un projet, écrire sa description et renseigner ses liens Discord, GitHub ou son site. Les cartes se mettent ensuite à jour automatiquement.</p>
-          </div>
-          <a href="https://github.com/codefr8226545/dashboard/edit/main/projects.js" target="_blank" rel="noreferrer" aria-label="Modifier projects.js">Modifier <span>↗</span></a>
-        </div>
         <dialog id="projectDialog" class="project-dialog">
           <div class="dialog-top">
             <span class="kicker">✳ FICHE PROJET</span>
@@ -787,7 +778,7 @@
         ["Site", links.website, "↗"]
       ];
       const available = defs.map(([label, raw, icon]) => ({label, url:safeExternalUrl(raw), icon})).filter(item => item.url);
-      if (!available.length) return '<div class="project-links"><span class="project-link empty">Liens à venir</span></div>';
+      if (!available.length) return "";
       return '<div class="project-links">' + available.map(item =>
         '<a class="project-link" href="' + escapeHTML(item.url) + '" target="_blank" rel="noreferrer">' + item.icon + ' ' + item.label + ' ↗</a>'
       ).join("") + '</div>';

@@ -1,10 +1,3 @@
-// ===============================================================
-// CATALOGUE DES PROJETS — Nyrvek
-// Ajoute ou modifie les entrées de cette liste.
-// Liens acceptés : URL https://discord.gg/..., GitHub ou site web.
-// Laisse une chaîne vide "" tant que tu n'as pas encore le lien.
-// ===============================================================
-
 window.PORTFOLIO_PROJECTS = [
   {
     id: "aegis-dyson",

@@ -24,6 +24,17 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Assemble Aegis Dyson documentation
+        run: |
+          rm -rf /tmp/aegis-v4
+          mkdir -p /tmp/aegis-v4 aegis
+          unzip -q .github/aegis-v4-production.zip -d /tmp/aegis-v4
+          cp -a /tmp/aegis-v4/aegis-zenith-dyson-site/. aegis/
+          test -s aegis/index.html
+          test -s aegis/generations.html
+          test -s aegis/laboratoire.html
+          test -s aegis/style.css
+          test -s aegis/laboratoire.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
