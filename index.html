@@ -92,18 +92,32 @@
     .hero-meta b { color: #d7d2e7; font-weight: 400; }
     .visual { position: relative; min-height: 430px; display: grid; place-items: center; }
     .orb {
-      position: absolute; width: 320px; height: 320px; border-radius: 50%;
-      background: radial-gradient(circle at 34% 30%, rgba(196,181,253,.95), rgba(139,92,246,.45) 28%, rgba(76,29,149,.14) 57%, transparent 72%);
-      filter: blur(2px); opacity: .78; animation: float 7s ease-in-out infinite;
+      position:absolute; z-index:0; width:370px; height:370px; border-radius:50%;
+      background:radial-gradient(circle at 34% 30%,rgba(196,181,253,.98),rgba(139,92,246,.52) 28%,rgba(76,29,149,.2) 57%,transparent 72%);
+      filter:blur(2px); opacity:.92; animation:float 7s ease-in-out infinite;
     }
     .orb::before, .orb::after { content: ""; position: absolute; inset: 12px -52px; border: 1px solid rgba(196,181,253,.27); border-radius: 50%; transform: rotate(-24deg); }
     .orb::after { inset: 36px -70px; transform: rotate(38deg); border-color: rgba(103,232,249,.18); }
     .code-card {
-      position: relative; width: min(390px, 100%); padding: 20px; border: 1px solid rgba(196,181,253,.2);
-      border-radius: 18px; background: linear-gradient(145deg, rgba(28,26,43,.9), rgba(13,13,22,.86));
-      box-shadow: 0 30px 90px rgba(0,0,0,.42), 0 0 65px rgba(124,58,237,.13);
-      backdrop-filter: blur(16px); transform: rotate(2deg); animation: cardFloat 8s ease-in-out infinite;
+      position:relative; z-index:2; isolation:isolate; overflow:hidden;
+      width:min(390px,94%); padding:20px; border:1px solid rgba(196,181,253,.42);
+      border-radius:18px;
+      background:linear-gradient(145deg,rgba(28,26,43,.52),rgba(13,13,22,.38));
+      box-shadow:0 30px 90px rgba(0,0,0,.34),0 0 65px rgba(124,58,237,.2),inset 0 1px rgba(255,255,255,.1);
+      backdrop-filter:blur(8px) saturate(145%);
+      -webkit-backdrop-filter:blur(8px) saturate(145%);
+      transform:rotate(2deg); animation:cardFloat 8s ease-in-out infinite;
     }
+    .code-card::before {
+      content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.65;
+      background:linear-gradient(118deg,rgba(196,181,253,.13),transparent 30%,transparent 68%,rgba(103,232,249,.1));
+    }
+    .code-card::after {
+      content:""; position:absolute; z-index:0; left:0; right:0; top:-45%; height:30%; pointer-events:none;
+      background:linear-gradient(180deg,transparent,rgba(196,181,253,.11),transparent);
+      animation:terminalScan 8s ease-in-out infinite;
+    }
+    .code-card > * { position:relative; z-index:1; }
     .window-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); color: #858397; font: 10px "DM Mono", monospace; }
     .window-dots { display: flex; gap: 5px; }
     .window-dots i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #6b6680; }
@@ -800,6 +814,130 @@
       .tilt-card[data-tilt-ready="true"] { transition:none !important; }
     }
 
+
+    /* Décorations d'ambiance pour les espaces libres entre les sections. */
+    section:not(.hero):not(.engagement-section) { isolation:isolate; }
+    section:not(.hero):not(.engagement-section)::before {
+      content:""; position:absolute; z-index:-1; top:12%; right:-155px;
+      width:390px; height:390px; border-radius:50%; pointer-events:none;
+      background:radial-gradient(circle,rgba(124,58,237,.14),rgba(103,232,249,.045) 42%,transparent 70%);
+      filter:blur(12px); opacity:.8; animation:sectionAuraDrift 17s ease-in-out infinite alternate;
+    }
+    #projets::after,#competences::after,#apropos::after,.contact::after {
+      position:absolute; z-index:-1; right:7%; top:21%; pointer-events:none;
+      color:rgba(196,181,253,.055); font:700 clamp(100px,16vw,190px)/1 "DM Mono",monospace;
+      letter-spacing:-.12em; user-select:none; animation:sectionMarkFloat 12s ease-in-out infinite;
+    }
+    #projets::after { content:"01"; }
+    #competences::after { content:"02"; animation-delay:-3s; }
+    #apropos::after { content:"03"; animation-delay:-6s; }
+    .contact::after { content:"✳"; font-size:clamp(110px,17vw,210px); animation-delay:-8s; }
+    .section-head::before {
+      content:""; position:absolute; width:46px; height:46px; top:-23px; right:8px;
+      border-top:1px solid rgba(167,139,250,.22); border-right:1px solid rgba(103,232,249,.2);
+      border-radius:0 12px 0 0; opacity:.65; pointer-events:none;
+      animation:sectionCornerPulse 6s ease-in-out infinite;
+    }
+    .hero-constellation { position:absolute; z-index:1; inset:0; pointer-events:none; }
+    .hero-orbit-line {
+      position:absolute; left:50%; top:50%; width:440px; height:265px;
+      border:1px solid rgba(196,181,253,.19); border-radius:50%;
+      transform:translate(-50%,-50%) rotate(-24deg);
+    }
+    .hero-orbit-line-one { animation:heroOrbit 34s linear infinite; }
+    .hero-orbit-line-two {
+      width:500px; height:190px; border-color:rgba(103,232,249,.13);
+      transform:translate(-50%,-50%) rotate(32deg);
+      animation:heroOrbitReverse 42s linear infinite;
+    }
+    .hero-orbit-node {
+      position:absolute; width:7px; height:7px; border-radius:50%;
+      background:#c4b5fd; box-shadow:0 0 15px rgba(196,181,253,.8);
+      animation:heroNodePulse 3s ease-in-out infinite;
+    }
+    .hero-orbit-node-one { top:18%; left:24%; }
+    .hero-orbit-node-two { right:15%; top:47%; width:5px; height:5px; background:#67e8f9; animation-delay:-1s; }
+    .hero-orbit-node-three { bottom:16%; left:38%; width:4px; height:4px; animation-delay:-2s; }
+    .hero-data-chip {
+      position:absolute; z-index:3; display:grid; grid-template-columns:8px auto;
+      align-items:center; gap:4px 8px; padding:9px 11px;
+      border:1px solid rgba(196,181,253,.22); border-radius:9px;
+      color:#cfc8e5; background:rgba(12,12,22,.62);
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      box-shadow:0 12px 35px rgba(0,0,0,.2);
+      font:8px "DM Mono",monospace; letter-spacing:.09em;
+      animation:heroChipFloat 6s ease-in-out infinite;
+    }
+    .hero-data-chip i {
+      grid-row:1 / span 2; width:6px; height:6px; border-radius:50%;
+      background:#86efac; box-shadow:0 0 10px rgba(134,239,172,.75);
+      animation:heroNodePulse 2.4s ease-in-out infinite;
+    }
+    .hero-data-chip b { grid-column:2; color:#86efac; font-weight:400; }
+    .hero-data-chip-top { top:18%; left:-3%; }
+    .hero-data-chip-bottom {
+      right:-4%; bottom:18%; grid-template-columns:auto auto;
+      animation-delay:-2.8s;
+    }
+    .data-chip-glyph { grid-row:1 / span 2; color:#67e8f9; font-size:16px; }
+    .hero-data-chip-bottom b { color:#c4b5fd; font-size:7px; }
+    .hero-signal {
+      position:absolute; z-index:3; left:5%; bottom:25%; display:flex;
+      align-items:flex-end; gap:3px; height:27px; padding:6px 8px;
+      border:1px solid rgba(196,181,253,.17); border-radius:7px;
+      background:rgba(12,12,22,.5); backdrop-filter:blur(8px);
+    }
+    .hero-signal span {
+      width:3px; height:7px; border-radius:3px; background:linear-gradient(180deg,#67e8f9,#a78bfa);
+      transform-origin:bottom; animation:signalBars 1.15s ease-in-out infinite alternate;
+    }
+    .hero-signal span:nth-child(2) { animation-delay:-.25s; }
+    .hero-signal span:nth-child(3) { animation-delay:-.5s; }
+    .hero-signal span:nth-child(4) { animation-delay:-.75s; }
+    .hero-signal span:nth-child(5) { animation-delay:-1s; }
+    .hero-signal small {
+      margin-left:5px; color:#9692a9; white-space:nowrap; font:7px "DM Mono",monospace;
+      letter-spacing:.08em;
+    }
+    @keyframes terminalScan {
+      0%,12% { top:-45%; opacity:0; }
+      24% { opacity:.8; }
+      68% { top:120%; opacity:.45; }
+      78%,100% { top:120%; opacity:0; }
+    }
+    @keyframes heroOrbit { to { transform:translate(-50%,-50%) rotate(336deg); } }
+    @keyframes heroOrbitReverse { to { transform:translate(-50%,-50%) rotate(-328deg); } }
+    @keyframes heroNodePulse { 0%,100% { opacity:.42; scale:.8; } 50% { opacity:1; scale:1.35; } }
+    @keyframes heroChipFloat { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+    @keyframes signalBars { from { scale:1 .38; opacity:.55; } to { scale:1 1.15; opacity:1; } }
+    @keyframes sectionAuraDrift { from { translate:-12px 4px; scale:.9; } to { translate:-45px 28px; scale:1.12; } }
+    @keyframes sectionMarkFloat { 0%,100% { translate:0 0; rotate:-4deg; opacity:.7; } 50% { translate:0 -15px; rotate:3deg; opacity:1; } }
+    @keyframes sectionCornerPulse { 0%,100% { opacity:.35; scale:1; } 50% { opacity:.85; scale:1.08; } }
+
+    @media (max-width:900px) {
+      .hero-data-chip-top { left:0; top:12%; }
+      .hero-data-chip-bottom { right:0; bottom:14%; }
+      .hero-signal { left:3%; bottom:20%; }
+    }
+    @media (max-width:650px) {
+      .hero-constellation { opacity:.62; }
+      .hero-orbit-line-one { width:330px; height:220px; }
+      .hero-orbit-line-two { width:360px; height:160px; }
+      .hero-data-chip { padding:7px 8px; font-size:7px; }
+      .hero-data-chip-top { top:8%; left:-2px; }
+      .hero-data-chip-bottom { right:-2px; bottom:9%; }
+      .hero-signal { left:0; bottom:17%; scale:.88; transform-origin:left bottom; }
+      #projets::after,#competences::after,#apropos::after,.contact::after { right:2%; top:10%; opacity:.55; }
+      .section-head::before { width:30px; height:30px; top:-14px; right:0; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .hero-orbit-line,.hero-orbit-node,.hero-data-chip,.hero-signal span,.code-card::after,
+      section:not(.hero):not(.engagement-section)::before,
+      #projets::after,#competences::after,#apropos::after,.contact::after,
+      .section-head::before { animation:none !important; }
+      .hero-data-chip,.hero-signal { animation:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -830,6 +968,16 @@
         </div>
         <div class="visual" aria-label="Illustration décorative de code">
           <div class="orb"></div>
+          <div class="hero-constellation" aria-hidden="true">
+            <span class="hero-orbit-line hero-orbit-line-one"></span>
+            <span class="hero-orbit-line hero-orbit-line-two"></span>
+            <span class="hero-orbit-node hero-orbit-node-one"></span>
+            <span class="hero-orbit-node hero-orbit-node-two"></span>
+            <span class="hero-orbit-node hero-orbit-node-three"></span>
+          </div>
+          <div class="hero-data-chip hero-data-chip-top" aria-hidden="true"><i></i><span>CORE SYSTEM</span><b>ONLINE</b></div>
+          <div class="hero-data-chip hero-data-chip-bottom" aria-hidden="true"><span class="data-chip-glyph">{ }</span><span>STACK / 03</span><b>JAVA · RUST · C++</b></div>
+          <div class="hero-signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><small>LIVE SIGNAL</small></div>
           <div class="float-tag tag-one">✦ BUILD · CREATE · IMPROVE</div>
           <div class="code-card">
             <div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>developer.java</span><span>•••</span></div>
