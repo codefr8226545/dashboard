@@ -431,6 +431,43 @@
     .engagement-card:hover { translate:0 -2px; border-color:rgba(167,139,250,.4); box-shadow:0 24px 55px rgba(0,0,0,.24); }
     .engagement-card:hover::before { background:rgba(103,232,249,.2); transform:scale(1.25); }
     .engagement-featured { border-color:rgba(167,139,250,.29); background:radial-gradient(ellipse at 100% 0,rgba(124,58,237,.15),transparent 52%),linear-gradient(145deg,rgba(27,25,44,.95),rgba(12,13,22,.88)); }
+    /* Décors graphiques distincts pour chaque organisation */
+    .engagement-card { isolation:isolate; background-repeat:no-repeat; }
+    .engagement-card[data-organization="solea-pixel"] {
+      background-image:
+        radial-gradient(ellipse at 88% 18%,rgba(103,232,249,.18),transparent 48%),
+        radial-gradient(ellipse at 8% 100%,rgba(139,92,246,.13),transparent 48%),
+        linear-gradient(rgba(196,181,253,.075) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(103,232,249,.065) 1px,transparent 1px);
+      background-size:auto,auto,32px 32px,32px 32px;
+      background-position:center,center,right top,right top;
+    }
+    .engagement-card[data-organization="zenixosmp"] {
+      background-image:
+        radial-gradient(circle at 88% 24%,transparent 0 34px,rgba(103,232,249,.16) 35px 36px,transparent 37px 63px,rgba(103,232,249,.11) 64px 65px,transparent 66px 96px,rgba(167,139,250,.12) 97px 98px,transparent 99px),
+        linear-gradient(rgba(103,232,249,.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(103,232,249,.055) 1px,transparent 1px),
+        linear-gradient(145deg,rgba(103,232,249,.045),transparent 60%);
+      background-size:auto,28px 28px,28px 28px,auto;
+      background-position:right top,right top,right top,center;
+    }
+    .engagement-card[data-organization="valdoream"] {
+      background-image:
+        radial-gradient(ellipse at 100% 100%,rgba(251,191,36,.12),transparent 50%),
+        radial-gradient(ellipse at 82% 10%,rgba(167,139,250,.14),transparent 48%),
+        repeating-radial-gradient(ellipse at 100% 100%,transparent 0 18px,rgba(196,181,253,.13) 19px 20px,transparent 21px 34px);
+      background-size:auto,auto,100% 100%;
+      background-position:center,center,right bottom;
+    }
+    .engagement-card[data-organization="xeode"] {
+      background-image:
+        radial-gradient(ellipse at 88% 22%,rgba(139,92,246,.2),transparent 48%),
+        radial-gradient(ellipse at 8% 100%,rgba(103,232,249,.12),transparent 45%),
+        repeating-linear-gradient(60deg,transparent 0 25px,rgba(196,181,253,.11) 26px,transparent 27px 50px),
+        repeating-linear-gradient(-60deg,transparent 0 25px,rgba(103,232,249,.085) 26px,transparent 27px 50px);
+      background-size:auto,auto,100% 100%,100% 100%;
+    }
+
     .engagement-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
     .engagement-icon { display:grid; place-items:center; width:43px; height:43px; border-radius:12px; color:#d5c7ff; background:rgba(139,92,246,.15); border:1px solid rgba(167,139,250,.2); font-size:19px; }
     .engagement-role { color:#b6a2ff; font:9px "DM Mono",monospace; letter-spacing:.14em; }
@@ -1260,14 +1297,14 @@
           <p class="section-desc">En parallèle du développement logiciel, je participe à plusieurs projets et univers communautaires. Voici les rôles affichés dans ma bio et les espaces publics associés.</p>
         </div>
         <div class="engagement-grid">
-          <article class="engagement-card engagement-featured reveal">
+          <article class="engagement-card engagement-featured reveal" data-organization="solea-pixel">
             <div class="engagement-top"><span class="engagement-icon">▣</span><span class="engagement-role">RESPONSABLE</span></div>
             <h3>SOLEA PIXEL</h3>
             <p>SOLEA PIXEL est un collectif dédié à la création Minecraft, réunissant les passionnés de mods, textures, addons pour Minecraft Bedrock (MCBE) et shaders. Le groupe accompagne les créateurs grâce à une équipe à l'écoute, à l'entraide et à un support disponible du lundi au vendredi. Les projets de l'équipe publiés sur Modrinth et associés à SOLEA PIXEL sont mis en avant au sein de son organisation Modrinth, sur son Discord et sur son site officiel. L'objectif : offrir aux créateurs un espace pour présenter leurs réalisations, partager leurs idées et faire évoluer leurs projets ensemble.</p>
             <div class="engagement-tags"><span>Mods</span><span>Textures</span><span>Addons MCBE</span><span>Shaders</span><span>Modrinth</span><span>Support 5j/7</span></div>
             <div class="engagement-actions"><a class="engagement-link" href="https://soleapixel.com/#hub" target="_blank" rel="noreferrer">Découvrir SOLEA PIXEL ↗</a><a class="engagement-link discord-invite-link" href="https://discord.gg/UPWTxs4KD" target="_blank" rel="noopener noreferrer">Rejoindre le Discord ↗</a></div>
           </article>
-          <article class="engagement-card reveal">
+          <article class="engagement-card reveal" data-organization="zenixosmp">
             <div class="engagement-top"><span class="engagement-icon">◇</span><span class="engagement-role">OWNER</span></div>
             <h3>ZenixOSMP</h3>
             <p>ZenixOSMP est un serveur Minecraft de type Civilizations SMP, inspiré de l'esprit d'Unstable SMP. Les joueurs peuvent fonder une civilisation, développer un royaume, étendre leur territoire, nouer des alliances et entrer en rivalité avec d'autres groupes. La diplomatie, les conflits et le commerce structurent l'expérience. Le serveur s'appuie sur Paper et des plugins personnalisés ou configurés pour l'administration et le gameplay, avec une prise en charge Java et Bedrock via Geyser/Floodgate selon la configuration. Les règles interdisent le grief ; les triches entraînent un avertissement puis une sanction.</p>
@@ -1275,14 +1312,14 @@
              <span class="engagement-note">Adresse du serveur : zenixosmp.fr</span>
             <a class="engagement-link discord-invite-link" href="https://discord.gg/vTJjEGhUUN" target="_blank" rel="noopener noreferrer">Rejoindre le Discord ↗</a>
           </article>
-          <article class="engagement-card reveal">
+          <article class="engagement-card reveal" data-organization="valdoream">
             <div class="engagement-top"><span class="engagement-icon">✧</span><span class="engagement-role">CO-FOUNDER</span></div>
             <h3>Valdoream</h3>
             <p>Valdoream est un studio de développement dédié à la création d'expériences Minecraft modifiées. Son projet phare est un serveur PvP Factions revisité sur Minecraft 1.21.1, enrichi par de nouveaux métiers, des machines personnalisées, des minerais inédits et des mécaniques de jeu originales. Le Valdoream Engine constitue le mod majeur associé à cet univers : il a vocation à regrouper les systèmes personnalisés et les nouvelles possibilités de gameplay. L'objectif est de faire coexister combat, exploitation des ressources et progression des factions.</p>
             <div class="engagement-tags"><span>Studio Minecraft</span><span>PvP Factions</span><span>Version 1.21.1</span><span>Nouveaux métiers</span><span>Machines & minerais</span></div>
             <div class="engagement-actions"><a class="engagement-link" href="https://valdoream.pages.dev/" target="_blank" rel="noopener noreferrer">Site officiel ↗</a><a class="engagement-link discord-invite-link" href="https://discord.gg/jNm787jse" target="_blank" rel="noopener noreferrer">Rejoindre le Discord ↗</a></div>
           </article>
-          <article class="engagement-card reveal">
+          <article class="engagement-card reveal" data-organization="xeode">
             <div class="engagement-top"><span class="engagement-icon">✦</span><span class="engagement-role">FOUNDER</span></div>
             <h3>Xeode</h3>
             <p>Xeode est un projet de serveur Minecraft Java et Bedrock accompagné de systèmes de jeu personnalisés. Le gameplay prévoit des équipes et des empires, une arène PvP où les joueurs peuvent s'affronter sans perdre leur équipement, des Ability Shards pour développer des pouvoirs et des claims pour protéger les constructions. Le plugin dédié doit également intégrer des lootboxes, des homes, des warps, des téléportations entre joueurs et des gemmes disposant chacune d'un pouvoir distinct, avec des textures propres au serveur.</p>
@@ -1401,7 +1438,7 @@
     </div>
   </footer>
 
-  <script src="projects.js"></script>
+  <script src="projects.js?v=20261222-final-2"></script>
   <script>
     const topbar = document.getElementById("topbar");
     const menuBtn = document.getElementById("menuBtn");
