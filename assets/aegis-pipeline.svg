@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="240" viewBox="0 0 1160 240">
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#90d5e8" stroke-width="1"/></marker></defs>
+<g fill="none" stroke="url(#g)" stroke-width="1.5" opacity=".9">
+<rect x="14" y="72" width="188" height="92" rx="12"/><rect x="250" y="72" width="188" height="92" rx="12"/><rect x="486" y="72" width="188" height="92" rx="12"/><rect x="722" y="72" width="188" height="92" rx="12"/><rect x="958" y="72" width="188" height="92" rx="12"/>
+<path d="M202 118 H246 M438 118 H482 M674 118 H718 M910 118 H954" marker-end="url(#arrow)"/>
+</g>
+<g fill="#e9e5ff" font-family="Arial,sans-serif" text-anchor="middle">
+<text x="108" y="111" font-size="17" font-weight="700">CheckModule</text><text x="108" y="136" fill="#9ba8bf" font-size="11">Signal initial</text>
+<text x="344" y="111" font-size="17" font-weight="700">EvidenceContext</text><text x="344" y="136" fill="#9ba8bf" font-size="11">Contexte de jeu</text>
+<text x="580" y="111" font-size="17" font-weight="700">EvidenceEngine</text><text x="580" y="136" fill="#9ba8bf" font-size="11">Analyse croisée</text>
+<text x="816" y="111" font-size="17" font-weight="700">EvidenceDecision</text><text x="816" y="136" fill="#9ba8bf" font-size="11">Décision structurée</text>
+<text x="1052" y="111" font-size="17" font-weight="700">FlagLogger</text><text x="1052" y="136" fill="#9ba8bf" font-size="11">Traçabilité staff</text>
+<text x="580" y="36" fill="#b9a8f4" font-size="12" letter-spacing="3">AEGIS ZENITH · EVIDENCE PIPELINE</text>
+</g></svg>
