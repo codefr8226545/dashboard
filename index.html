@@ -1134,7 +1134,91 @@
       .project-media--detail.project-media--wide { height:auto; }
     }
 
-  </style>
+  
+    /* Final hardening: remove ZenixOSMP / Xeode card media even from stale markup */
+    .project[data-project-id="zenixosmp"] > .project-media,
+    .project[data-project-id="zenixosmp"] .project-media,
+    .project[data-project-id="xeode"] > .project-media,
+    .project[data-project-id="xeode"] .project-media {
+      display:none !important;
+      visibility:hidden !important;
+      width:0 !important;
+      height:0 !important;
+      max-height:0 !important;
+      margin:0 !important;
+      padding:0 !important;
+      border:0 !important;
+      overflow:hidden !important;
+    }
+    .project[data-project-id="zenixosmp"] h3,
+    .project[data-project-id="xeode"] h3 { margin-top:19px !important; }
+
+    /* Organization cards use a dedicated visible pattern layer */
+    .engagement-card .engagement-card-bg {
+      position:absolute !important;
+      inset:0;
+      z-index:0;
+      display:block;
+      pointer-events:none;
+      border-radius:inherit;
+      opacity:.9;
+      background-repeat:no-repeat;
+      transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s ease;
+      transform:scale(1);
+    }
+    .engagement-card > *:not(.engagement-card-bg) {
+      position:relative;
+      z-index:1;
+    }
+    .engagement-card:hover .engagement-card-bg {
+      opacity:1;
+      transform:scale(1.045);
+    }
+    .engagement-card[data-organization="solea-pixel"] .engagement-card-bg {
+      background-image:
+        radial-gradient(ellipse at 86% 16%,rgba(103,232,249,.25),transparent 44%),
+        radial-gradient(ellipse at 8% 96%,rgba(139,92,246,.2),transparent 48%),
+        linear-gradient(rgba(196,181,253,.12) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(103,232,249,.1) 1px,transparent 1px);
+      background-size:auto,auto,30px 30px,30px 30px;
+      background-position:center,center,right top,right top;
+      mask-image:radial-gradient(ellipse at 85% 20%,#000 0%,rgba(0,0,0,.68) 42%,transparent 86%);
+    }
+    .engagement-card[data-organization="zenixosmp"] .engagement-card-bg {
+      background-image:
+        radial-gradient(circle at 88% 26%,transparent 0 34px,rgba(103,232,249,.25) 35px 36px,transparent 37px 63px,rgba(103,232,249,.19) 64px 65px,transparent 66px 96px,rgba(167,139,250,.18) 97px 98px,transparent 99px),
+        linear-gradient(rgba(103,232,249,.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(103,232,249,.09) 1px,transparent 1px);
+      background-size:auto,26px 26px,26px 26px;
+      background-position:right top,right top,right top;
+      mask-image:linear-gradient(100deg,transparent 3%,rgba(0,0,0,.6) 58%,#000 100%);
+    }
+    .engagement-card[data-organization="valdoream"] .engagement-card-bg {
+      background-image:
+        radial-gradient(ellipse at 100% 100%,rgba(251,191,36,.2),transparent 50%),
+        radial-gradient(ellipse at 82% 10%,rgba(167,139,250,.2),transparent 48%),
+        repeating-radial-gradient(ellipse at 100% 100%,transparent 0 17px,rgba(196,181,253,.2) 18px 19px,transparent 20px 32px);
+      background-size:auto,auto,100% 100%;
+      background-position:center,center,right bottom;
+      mask-image:linear-gradient(100deg,transparent 0%,rgba(0,0,0,.7) 52%,#000 100%);
+    }
+    .engagement-card[data-organization="xeode"] .engagement-card-bg {
+      background-image:
+        radial-gradient(ellipse at 90% 22%,rgba(139,92,246,.28),transparent 48%),
+        radial-gradient(ellipse at 12% 100%,rgba(103,232,249,.19),transparent 44%),
+        repeating-linear-gradient(60deg,transparent 0 23px,rgba(196,181,253,.16) 24px,transparent 25px 46px),
+        repeating-linear-gradient(-60deg,transparent 0 23px,rgba(103,232,249,.12) 24px,transparent 25px 46px);
+      background-size:auto,auto,100% 100%,100% 100%;
+      mask-image:linear-gradient(100deg,transparent 0%,rgba(0,0,0,.7) 50%,#000 100%);
+    }
+    @media (max-width:650px) {
+      .engagement-card .engagement-card-bg { opacity:.62; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .engagement-card .engagement-card-bg { transition:none !important; }
+    }
+
+</style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -1298,6 +1382,7 @@
         </div>
         <div class="engagement-grid">
           <article class="engagement-card engagement-featured reveal" data-organization="solea-pixel">
+            <span class="engagement-card-bg" aria-hidden="true"></span>
             <div class="engagement-top"><span class="engagement-icon">▣</span><span class="engagement-role">RESPONSABLE</span></div>
             <h3>SOLEA PIXEL</h3>
             <p>SOLEA PIXEL est un collectif dédié à la création Minecraft, réunissant les passionnés de mods, textures, addons pour Minecraft Bedrock (MCBE) et shaders. Le groupe accompagne les créateurs grâce à une équipe à l'écoute, à l'entraide et à un support disponible du lundi au vendredi. Les projets de l'équipe publiés sur Modrinth et associés à SOLEA PIXEL sont mis en avant au sein de son organisation Modrinth, sur son Discord et sur son site officiel. L'objectif : offrir aux créateurs un espace pour présenter leurs réalisations, partager leurs idées et faire évoluer leurs projets ensemble.</p>
@@ -1305,6 +1390,7 @@
             <div class="engagement-actions"><a class="engagement-link" href="https://soleapixel.com/#hub" target="_blank" rel="noreferrer">Découvrir SOLEA PIXEL ↗</a><a class="engagement-link discord-invite-link" href="https://discord.gg/UPWTxs4KD" target="_blank" rel="noopener noreferrer">Rejoindre le Discord ↗</a></div>
           </article>
           <article class="engagement-card reveal" data-organization="zenixosmp">
+            <span class="engagement-card-bg" aria-hidden="true"></span>
             <div class="engagement-top"><span class="engagement-icon">◇</span><span class="engagement-role">OWNER</span></div>
             <h3>ZenixOSMP</h3>
             <p>ZenixOSMP est un serveur Minecraft de type Civilizations SMP, inspiré de l'esprit d'Unstable SMP. Les joueurs peuvent fonder une civilisation, développer un royaume, étendre leur territoire, nouer des alliances et entrer en rivalité avec d'autres groupes. La diplomatie, les conflits et le commerce structurent l'expérience. Le serveur s'appuie sur Paper et des plugins personnalisés ou configurés pour l'administration et le gameplay, avec une prise en charge Java et Bedrock via Geyser/Floodgate selon la configuration. Les règles interdisent le grief ; les triches entraînent un avertissement puis une sanction.</p>
@@ -1313,6 +1399,7 @@
             <a class="engagement-link discord-invite-link" href="https://discord.gg/vTJjEGhUUN" target="_blank" rel="noopener noreferrer">Rejoindre le Discord ↗</a>
           </article>
           <article class="engagement-card reveal" data-organization="valdoream">
+            <span class="engagement-card-bg" aria-hidden="true"></span>
             <div class="engagement-top"><span class="engagement-icon">✧</span><span class="engagement-role">CO-FOUNDER</span></div>
             <h3>Valdoream</h3>
             <p>Valdoream est un studio de développement dédié à la création d'expériences Minecraft modifiées. Son projet phare est un serveur PvP Factions revisité sur Minecraft 1.21.1, enrichi par de nouveaux métiers, des machines personnalisées, des minerais inédits et des mécaniques de jeu originales. Le Valdoream Engine constitue le mod majeur associé à cet univers : il a vocation à regrouper les systèmes personnalisés et les nouvelles possibilités de gameplay. L'objectif est de faire coexister combat, exploitation des ressources et progression des factions.</p>
@@ -1320,6 +1407,7 @@
             <div class="engagement-actions"><a class="engagement-link" href="https://valdoream.pages.dev/" target="_blank" rel="noopener noreferrer">Site officiel ↗</a><a class="engagement-link discord-invite-link" href="https://discord.gg/jNm787jse" target="_blank" rel="noopener noreferrer">Rejoindre le Discord ↗</a></div>
           </article>
           <article class="engagement-card reveal" data-organization="xeode">
+            <span class="engagement-card-bg" aria-hidden="true"></span>
             <div class="engagement-top"><span class="engagement-icon">✦</span><span class="engagement-role">FOUNDER</span></div>
             <h3>Xeode</h3>
             <p>Xeode est un projet de serveur Minecraft Java et Bedrock accompagné de systèmes de jeu personnalisés. Le gameplay prévoit des équipes et des empires, une arène PvP où les joueurs peuvent s'affronter sans perdre leur équipement, des Ability Shards pour développer des pouvoirs et des claims pour protéger les constructions. Le plugin dédié doit également intégrer des lootboxes, des homes, des warps, des téléportations entre joueurs et des gemmes disposant chacune d'un pouvoir distinct, avec des textures propres au serveur.</p>
@@ -1438,7 +1526,7 @@
     </div>
   </footer>
 
-  <script src="projects.js?v=20261222-final-2"></script>
+  <script src="projects.js?v=20261222-fix3"></script>
   <script>
     const topbar = document.getElementById("topbar");
     const menuBtn = document.getElementById("menuBtn");
@@ -1634,6 +1722,7 @@
       return safeExternalUrl(raw);
     }
     function projectMedia(project, mode) {
+      if (project && (project.id === "zenixosmp" || project.id === "xeode")) return "";
       const media = Array.isArray(project.media) ? project.media : [];
       const usable = media.map(item => ({
         src: safeMediaUrl(item && item.src),
