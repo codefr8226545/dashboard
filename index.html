@@ -36,14 +36,26 @@
     body::before {
       content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -2;
       background:
-        radial-gradient(ellipse at 12% 9%, rgba(124,58,237,.18), transparent 34%),
-        radial-gradient(ellipse at 88% 26%, rgba(103,232,249,.09), transparent 28%),
-        radial-gradient(ellipse at 55% 78%, rgba(124,58,237,.10), transparent 35%),
+        radial-gradient(ellipse at 8% 8%, rgba(124,58,237,.22), transparent 34%),
+        radial-gradient(ellipse at 92% 22%, rgba(103,232,249,.12), transparent 30%),
+        radial-gradient(ellipse at 48% 58%, rgba(99,102,241,.075), transparent 39%),
+        radial-gradient(ellipse at 76% 94%, rgba(124,58,237,.14), transparent 34%),
+        linear-gradient(rgba(167,139,250,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103,232,249,.028) 1px, transparent 1px),
         #09090f;
+      background-size:auto,auto,auto,auto,92px 92px,92px 92px,auto;
+      background-position:center,center,center,center,0 0,0 0,center;
+      animation: pageAmbientDrift 32s ease-in-out infinite alternate;
     }
     body::after {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .16;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .13;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(135deg, transparent 0 160px, rgba(196,181,253,.025) 161px, transparent 162px 320px);
+    }
+    @keyframes pageAmbientDrift {
+      from { filter:hue-rotate(-5deg); opacity:.88; }
+      to { filter:hue-rotate(6deg); opacity:1; }
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
@@ -226,6 +238,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      body::before { animation:none !important; }
       .reveal { opacity:1; transform:none; translate:0 0; scale:1; filter:none; }
     }
 
@@ -966,89 +979,104 @@
 
   
     /* Fonds graphiques pour les cartes sans capture de projet : visuels CSS, sans images. */
-    .project:not(:has(.project-media))::after {
-      content:""; position:absolute; inset:0 0 0 auto; width:68%; z-index:0; pointer-events:none;
-      opacity:.58; background-repeat:no-repeat; background-position:center right; background-size:cover;
-      -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.28) 25%,#000 100%);
-      mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.28) 25%,#000 100%);
-      transition:opacity .3s ease,transform .5s ease;
+    /* Fonds graphiques de toutes les cartes projet — images et cartes sans image */
+    .project { isolation:isolate; }
+    .project::before { z-index:0; }
+    .project::after {
+      content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+      opacity:.44; background-repeat:no-repeat; background-position:center right; background-size:cover;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.22) 28%,#000 100%);
+      mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.22) 28%,#000 100%);
+      transition:opacity .35s ease,transform .55s ease;
+      background-image:
+        radial-gradient(ellipse at 84% 38%,rgba(167,139,250,.13),transparent 52%),
+        linear-gradient(rgba(196,181,253,.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(196,181,253,.055) 1px,transparent 1px);
+      background-size:auto,34px 34px,34px 34px;
     }
-    .project:not(:has(.project-media)) > * { position:relative; z-index:1; }
-    .project:not(:has(.project-media)):hover::after { opacity:.9; transform:scale(1.035); }
-    /* ZenixOSMP : lignes de territoire et anneaux de civilisation. */
+    .project > * { position:relative; z-index:1; }
+    .project:hover::after { opacity:.78; transform:scale(1.025); }
+
+    .project[data-project-id="aegis-dyson"]::after {
+      background-image:
+        radial-gradient(circle at 82% 44%,transparent 0 27px,rgba(103,232,249,.2) 28px 29px,transparent 30px 53px,rgba(52,211,153,.16) 54px 55px,transparent 56px 83px,rgba(167,139,250,.14) 84px 85px,transparent 86px),
+        radial-gradient(ellipse at 85% 22%,rgba(16,185,129,.2),transparent 48%),
+        repeating-linear-gradient(0deg,transparent 0 25px,rgba(103,232,249,.09) 26px,transparent 27px 50px),
+        repeating-linear-gradient(90deg,transparent 0 25px,rgba(103,232,249,.07) 26px,transparent 27px 50px);
+    }
     .project[data-project-id="zenixosmp"]::after {
       background-image:
-        radial-gradient(circle at 76% 45%,transparent 0 38px,rgba(103,232,249,.18) 39px 40px,transparent 41px 70px,rgba(103,232,249,.11) 71px 72px,transparent 73px 104px,rgba(167,139,250,.12) 105px 106px,transparent 107px),
-        linear-gradient(rgba(103,232,249,.08) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(103,232,249,.08) 1px,transparent 1px);
+        radial-gradient(circle at 78% 45%,transparent 0 38px,rgba(103,232,249,.2) 39px 40px,transparent 41px 70px,rgba(103,232,249,.12) 71px 72px,transparent 73px 104px,rgba(167,139,250,.14) 105px 106px,transparent 107px),
+        linear-gradient(rgba(103,232,249,.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(103,232,249,.09) 1px,transparent 1px);
       background-size:auto,28px 28px,28px 28px;
     }
-    /* Xeode : facettes géométriques inspirées des gemmes, sans reprendre les textures. */
     .project[data-project-id="xeode"]::after {
       background-image:
-        radial-gradient(ellipse at 78% 42%,rgba(139,92,246,.24),transparent 55%),
-        radial-gradient(ellipse at 95% 85%,rgba(103,232,249,.12),transparent 42%),
-        repeating-linear-gradient(60deg,transparent 0 24px,rgba(196,181,253,.12) 25px,transparent 26px 48px),
-        repeating-linear-gradient(-60deg,transparent 0 24px,rgba(103,232,249,.09) 25px,transparent 26px 48px);
+        radial-gradient(ellipse at 78% 42%,rgba(139,92,246,.25),transparent 55%),
+        radial-gradient(ellipse at 95% 85%,rgba(103,232,249,.15),transparent 42%),
+        repeating-linear-gradient(60deg,transparent 0 24px,rgba(196,181,253,.14) 25px,transparent 26px 48px),
+        repeating-linear-gradient(-60deg,transparent 0 24px,rgba(103,232,249,.1) 25px,transparent 26px 48px);
     }
-    /* Valdoream : reliefs et courbes de terrain. */
     .project[data-project-id="valdoream"]::after {
       background-image:
-        radial-gradient(ellipse at 86% 100%,rgba(251,191,36,.12),transparent 48%),
-        repeating-radial-gradient(ellipse at 100% 100%,transparent 0 17px,rgba(196,181,253,.12) 18px 19px,transparent 20px 31px);
+        radial-gradient(ellipse at 86% 100%,rgba(251,191,36,.14),transparent 48%),
+        repeating-radial-gradient(ellipse at 100% 100%,transparent 0 17px,rgba(196,181,253,.14) 18px 19px,transparent 20px 31px);
     }
     .project[data-project-id="valdoream-engine"]::after {
       background-image:
-        radial-gradient(circle at 82% 30%,rgba(103,232,249,.14),transparent 40%),
-        repeating-linear-gradient(0deg,transparent 0 28px,rgba(103,232,249,.1) 29px,transparent 30px 58px),
-        repeating-linear-gradient(90deg,transparent 0 28px,rgba(167,139,250,.1) 29px,transparent 30px 58px),
-        linear-gradient(135deg,transparent 48%,rgba(103,232,249,.14) 49%,transparent 50%);
+        radial-gradient(circle at 82% 30%,rgba(103,232,249,.17),transparent 40%),
+        repeating-linear-gradient(0deg,transparent 0 28px,rgba(103,232,249,.11) 29px,transparent 30px 58px),
+        repeating-linear-gradient(90deg,transparent 0 28px,rgba(167,139,250,.11) 29px,transparent 30px 58px),
+        linear-gradient(135deg,transparent 48%,rgba(103,232,249,.15) 49%,transparent 50%);
     }
-    /* Zenix Client : grille d'interface et fenêtres translucides. */
     .project[data-project-id="zenix-client"]::after {
       background-image:
-        radial-gradient(ellipse at 88% 25%,rgba(103,232,249,.18),transparent 46%),
-        linear-gradient(rgba(196,181,253,.12) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(196,181,253,.12) 1px,transparent 1px),
-        linear-gradient(135deg,transparent 58%,rgba(167,139,250,.11) 58.2% 58.7%,transparent 59%);
+        radial-gradient(ellipse at 88% 25%,rgba(103,232,249,.2),transparent 46%),
+        linear-gradient(rgba(196,181,253,.13) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(196,181,253,.13) 1px,transparent 1px),
+        linear-gradient(135deg,transparent 58%,rgba(167,139,250,.13) 58.2% 58.7%,transparent 59%);
       background-size:auto,22px 22px,22px 22px,100% 100%;
     }
-    /* ZenixInferno : halos de braises et stries chaudes. */
     .project[data-project-id="zenix-inferno"]::after {
       background-image:
-        radial-gradient(ellipse at 80% 70%,rgba(249,115,22,.2),transparent 50%),
-        radial-gradient(circle at 65% 24%,rgba(239,68,68,.13),transparent 38%),
-        repeating-linear-gradient(125deg,transparent 0 21px,rgba(251,146,60,.1) 22px,transparent 23px 43px);
+        radial-gradient(ellipse at 80% 70%,rgba(249,115,22,.24),transparent 50%),
+        radial-gradient(circle at 65% 24%,rgba(239,68,68,.16),transparent 38%),
+        repeating-linear-gradient(125deg,transparent 0 21px,rgba(251,146,60,.12) 22px,transparent 23px 43px);
     }
-    /* AdminAbuseEvent : ondes concentriques et impulsions. */
     .project[data-project-id="admin-abuse-event"]::after {
       background-image:
-        radial-gradient(circle at 80% 50%,transparent 0 24px,rgba(251,191,36,.18) 25px 26px,transparent 27px 48px,rgba(249,115,22,.14) 49px 50px,transparent 51px 76px,rgba(167,139,250,.13) 77px 78px,transparent 79px),
-        linear-gradient(45deg,transparent 49.5%,rgba(251,191,36,.09) 50%,transparent 50.5%);
+        radial-gradient(circle at 80% 50%,transparent 0 24px,rgba(251,191,36,.2) 25px 26px,transparent 27px 48px,rgba(249,115,22,.16) 49px 50px,transparent 51px 76px,rgba(167,139,250,.15) 77px 78px,transparent 79px),
+        linear-gradient(45deg,transparent 49.5%,rgba(251,191,36,.1) 50%,transparent 50.5%);
     }
-    /* ZenixDonut : cercles de pièces et anneaux d'échange. */
     .project[data-project-id="zenix-donut"]::after {
       background-image:
-        radial-gradient(circle at 82% 45%,transparent 0 30px,rgba(251,191,36,.19) 31px 33px,transparent 34px 49px,rgba(251,191,36,.11) 50px 52px,transparent 53px 77px),
-        radial-gradient(ellipse at 90% 90%,rgba(103,232,249,.1),transparent 50%);
+        radial-gradient(circle at 82% 45%,transparent 0 30px,rgba(251,191,36,.22) 31px 33px,transparent 34px 49px,rgba(251,191,36,.13) 50px 52px,transparent 53px 77px),
+        radial-gradient(ellipse at 90% 90%,rgba(103,232,249,.12),transparent 50%);
     }
-    /* Gestion Pro : trame de tableau de bord. */
     .project[data-project-id="gestion-pro"]::after {
       background-image:
-        linear-gradient(rgba(103,232,249,.09) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(103,232,249,.09) 1px,transparent 1px),
-        radial-gradient(ellipse at 88% 28%,rgba(59,130,246,.17),transparent 45%);
+        linear-gradient(rgba(103,232,249,.11) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(103,232,249,.11) 1px,transparent 1px),
+        radial-gradient(ellipse at 88% 28%,rgba(59,130,246,.2),transparent 45%);
       background-size:20px 20px,20px 20px,auto;
     }
+    .project[data-project-id="solea-pixel"]::after {
+      background-image:
+        radial-gradient(ellipse at 82% 32%,rgba(103,232,249,.2),transparent 45%),
+        linear-gradient(90deg,transparent 0 18px,rgba(196,181,253,.12) 19px 20px,transparent 21px 40px),
+        linear-gradient(transparent 0 18px,rgba(103,232,249,.1) 19px 20px,transparent 21px 40px),
+        repeating-linear-gradient(45deg,transparent 0 30px,rgba(167,139,250,.08) 31px,transparent 32px 60px);
+      background-size:auto,40px 40px,40px 40px,auto;
+    }
     @media (max-width:650px) {
-      .project:not(:has(.project-media))::after { width:82%; opacity:.42; }
-      .project:not(:has(.project-media)):hover::after { opacity:.62; }
+      .project::after { opacity:.34; -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 100%); mask-image:linear-gradient(90deg,transparent 0%,#000 100%); }
+      .project:hover::after { opacity:.5; }
     }
     @media (prefers-reduced-motion:reduce) {
-      .project:not(:has(.project-media))::after { transition:none !important; }
+      .project::after { transition:none !important; }
     }
 
-    /* Visuels réels intégrés aux fiches projets. */
     .project-media { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:8px; width:100%; overflow:hidden; margin:0 0 18px; border:1px solid rgba(190,205,255,.1); border-radius:12px; background:rgba(7,9,16,.72); }
     .project-media figure { display:grid; place-items:center; min-width:0; min-height:0; margin:0; overflow:hidden; background:rgba(7,9,16,.55); }
     .project-media img { display:block; width:100%; height:100%; }
