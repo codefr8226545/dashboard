@@ -1,112 +1,13 @@
 window.PORTFOLIO_PROJECTS = [
-  {
-    id: "aegis-dyson",
-    name: "Aegis Zenith Dyson",
-    category: "Anti-cheat",
-    icon: "⬡",
-    status: "En développement",
-    description: "Anti-cheat serveur Minecraft Paper 26.3 : 73 checks configurés en 5 familles, moteur central EvidenceEngine, profils de sévérité et outils staff.",
-    details: "Aegis Zenith Dyson 4.0.1 sépare l'observation d'un comportement de la confirmation d'une preuve. Les checks remontent des candidats ; ViolationManager et EvidenceEngine vérifient le contexte, les confirmations et la cohérence avant les alertes ou blocages autorisés. Le catalogue documenté compte 73 checks : 27 mouvement, 21 combat, 11 construction, 13 actions et 1 monde. Le projet comprend cinq profils de sévérité, des commandes de diagnostic et de modération, une journalisation CSV, une persistance renforcée des données et une migration des anciennes installations Aegis. La version source cible Java 25 et Paper 26.3. Les 56 scénarios du laboratoire sont un plan théorique ; compilation complète et tests Paper en jeu ne sont pas déclarés comme exécutés dans l'archive consultée.",
-    tags: ["Java 25", "Paper 26.3", "73 checks", "EvidenceEngine", "Anti-Xray"],
-    links: { discord: "", github: "", website: "https://codefr8226545.github.io/dashboard/aegis/" }
-  },
-  {
-    id: "xeode",
-    name: "Xeode",
-    category: "Organisation",
-    icon: "✦",
-    status: "Projet fondateur",
-    description: "Projet fondé par Nyrvek, avec une identité propre et un espace pour concevoir et faire évoluer de nouvelles idées.",
-    details: "Xeode est l'un des projets fondateurs de Nyrvek. Cette fiche peut être complétée avec la présentation officielle, les activités, les annonces et le lien du serveur Discord de Xeode.",
-    tags: ["Founder", "Projet", "Communauté"],
-    links: { discord: "", github: "", website: "" }
-  },
-  {
-    id: "zenixosmp",
-    name: "ZenixOSMP",
-    category: "Minecraft",
-    icon: "◇",
-    status: "Serveur Minecraft",
-    description: "Projet de serveur Minecraft dont Nyrvek assure le rôle d'Owner, avec des plugins, des systèmes de jeu et une communauté.",
-    details: "ZenixOSMP regroupe le travail autour du serveur, de son administration, de ses mécaniques personnalisées et de son écosystème de plugins. Cette fiche peut recevoir l'invitation Discord officielle et l'adresse du serveur.",
-    tags: ["Owner", "Paper", "Minecraft", "Communauté"],
-    links: { discord: "", github: "", website: "" }
-  },
-  {
-    id: "valdoream",
-    name: "Valdoream",
-    category: "Organisation",
-    icon: "✧",
-    status: "Co-Founder",
-    description: "Projet auquel Nyrvek contribue en tant que co-fondateur. Ajoute ici sa présentation officielle et ses liens communautaires.",
-    details: "Cette fiche est prévue pour présenter Valdoream, ses objectifs, ses activités et les ressources associées. Tu peux ajouter ici le lien d'invitation Discord, le site et le dépôt public.",
-    tags: ["Co-Founder", "Projet", "Équipe"],
-    links: { discord: "", github: "", website: "" }
-  },
-  {
-    id: "valdoream-engine",
-    name: "Valdoream Engine",
-    category: "Logiciel",
-    icon: "⌘",
-    status: "Projet technique",
-    description: "Moteur / mod majeur associé à l'univers Valdoream, destiné à regrouper des fonctionnalités et systèmes personnalisés.",
-    details: "Utilise cette fiche pour détailler les fonctionnalités du Valdoream Engine, ses compatibilités, sa documentation et son évolution. Les liens externes peuvent être ajoutés dans la section links.",
-    tags: ["Java", "Minecraft", "Engine", "Mod"],
-    links: { discord: "", github: "", website: "" }
-  },
-  {
-    id: "zenix-client",
-    name: "Zenix Client",
-    category: "Minecraft",
-    icon: "◈",
-    status: "En développement",
-    description: "Client Minecraft moddé avec une interface moderne, des fonctionnalités pratiques et une expérience pensée pour être claire.",
-    details: "Le projet Zenix Client est orienté Fabric et interface utilisateur. La fiche peut accueillir les fonctionnalités, les versions compatibles, les notes de mise à jour et les liens de téléchargement.",
-    tags: ["Java", "Fabric", "Client", "UI"],
-    links: { discord: "", github: "", website: "" }
-  },
-  {
-    id: "zenix-inferno",
-    name: "ZenixInferno",
-    category: "Minecraft",
-    icon: "♨",
-    status: "Plugin serveur",
-    description: "Plugin Paper autour des effets de feu et de la propagation, avec paramètres configurables, effets retravaillés et optimisations.",
-    details: "ZenixInferno vise à proposer des effets de feu personnalisables sur un serveur Minecraft. Le projet comprend notamment la configuration de la propagation, des effets visuels et des paramètres du briquet.",
-    tags: ["Java", "Paper API", "Plugin", "Effets"],
-    links: { discord: "", github: "", website: "" }
-  },
-  {
-    id: "admin-abuse-event",
-    name: "AdminAbuseEvent",
-    category: "Minecraft",
-    icon: "⚡",
-    status: "Plugin serveur",
-    description: "Plugin d'événements pour serveur Minecraft : événements configurables, effets, interactions et outils d'administration.",
-    details: "AdminAbuseEvent regroupe des événements personnalisables et des outils d'administration pour animer un serveur. La configuration permet d'adapter les messages, les durées, les effets et les options de chaque événement.",
-    tags: ["Java", "Paper", "Events", "Configuration"],
-    links: { discord: "", github: "", website: "" }
-  },
-  {
-    id: "gestion-pro",
-    name: "Gestion Pro",
-    category: "Application",
-    icon: "▦",
-    status: "Application",
-    description: "Application de gestion scolaire inspirée des outils de suivi éducatif, avec plusieurs rôles et une interface adaptée au quotidien.",
-    details: "Gestion Pro est un concept d'application avec des espaces utilisateur, professeur, développeur et administrateur. Le projet s'appuie sur une architecture Python / FastAPI / SQL et vise une interface claire pour ordinateur.",
-    tags: ["Python", "FastAPI", "SQL", "Application"],
-    links: { discord: "", github: "", website: "" }
-  },
-  {
-    id: "solea-pixel",
-    name: "SOLEA PIXEL",
-    category: "Organisation",
-    icon: "▣",
-    status: "Responsable",
-    description: "Univers SOLEA PIXEL autour d'un launcher Minecraft : accueil, catalogue, Discover, téléchargements, FAQ et espace de découverte Modrinth.",
-    details: "Je suis responsable au sein de SOLEA PIXEL. Le site officiel présente SOLEA PIXEL Launcher, son univers, un catalogue et une section Discover, ainsi que des pages de téléchargement, FAQ et informations légales. La section Discover renvoie vers l'espace SOLEA PIXEL sur Modrinth. Découvre les informations et les rubriques du projet directement sur son site officiel.",
-    tags: ["Responsable", "Minecraft Launcher", "Catalogue", "Discover", "Modrinth"],
-    links: { discord: "", github: "", website: "https://soleapixel.com/#hub" }
-  }
+{id:"aegis-dyson",name:"Aegis Zenith Dyson 4.0.1",category:"Anti-cheat",icon:"⬡",status:"En développement · validation à exécuter",description:"Anti-cheat serveur Minecraft ciblant Paper 26.3 : 73 checks documentés, cinq familles de détection et un moteur EvidenceEngine qui contextualise les signaux.",details:"Aegis Zenith Dyson 4.0.1 est conçu autour d'une détection contextualisée. Les CheckModule remontent des candidats ; EvidenceContext apporte les informations de situation ; EvidenceEngine et EvidenceDecision structurent l'analyse avant la journalisation et les actions autorisées. Le catalogue documenté compte 73 checks répartis entre mouvement (27), combat (21), construction (11), actions (13) et monde (1). Le projet présente cinq niveaux de sévérité, des commandes staff, une journalisation et une persistance des données. La cible documentée est Paper 26.3 avec Java 25. Les 56 scénarios du laboratoire sont un plan de test théorique : ils ne constituent pas des résultats d'essais réussis. La compilation et les tests en jeu doivent encore être confirmés sur l'environnement cible.",tags:["Java 25","Paper 26.3","73 checks","EvidenceEngine","5 niveaux de sévérité","Anti-XRay"],links:{discord:"",github:"",website:"https://codefr8226545.github.io/dashboard/aegis/"}},
+{id:"zenixosmp",name:"ZenixOSMP",category:"Minecraft",icon:"◇",status:"Serveur · Owner",description:"Serveur Minecraft communautaire orienté Civilizations SMP, avec royaumes, territoires, alliances, économie et rivalités entre joueurs.",details:"ZenixOSMP est le projet serveur dont Nyrvek assure le rôle d'Owner. L'expérience met l'accent sur la construction d'une civilisation, l'expansion territoriale, la diplomatie, le commerce et les guerres entre groupes. Le serveur s'appuie sur Paper et un écosystème de plugins d'administration et de gameplay, avec prise en charge Java et Bedrock via Geyser/Floodgate selon la configuration. Les règles annoncées interdisent le grief ; les triches entraînent un avertissement puis une sanction. Adresse communiquée : zenixosmp.fr.",tags:["Owner","Civilizations SMP","Paper 26.2","Java & Bedrock","Geyser / Floodgate","Économie & territoires"],links:{discord:"https://discord.gg/vTJjEGhUUN",github:"",website:""}},
+{id:"xeode",name:"Xeode",category:"Minecraft",icon:"✦",status:"Plugin en développement",description:"Projet de serveur Minecraft accompagné d'un plugin personnalisé : lootboxes, homes, warps, TPA et gemmes dotées de pouvoirs distincts.",details:"Le projet Xeode prévoit un plugin Minecraft ciblant la version 26.2. Les fonctionnalités demandées comprennent un système de lootboxes créables, les commandes de homes, warps et téléportation entre joueurs, ainsi qu'un système de gemmes. Chaque gemme doit posséder son propre pouvoir et s'appuyer sur les textures fournies pour le serveur. Le système est pensé pour accueillir des mécaniques de progression et des enchantements personnalisés, par exemple des niveaux d'enchantement au-delà des valeurs vanilla. Cette fiche décrit les objectifs du plugin ; elle ne prétend pas que chaque fonctionnalité est déjà livrée.",tags:["Minecraft 26.2","Java","Lootboxes","Homes / Warps / TPA","Gemmes à pouvoirs","Enchantements personnalisés"],links:{discord:"https://discord.gg/9j2MkgKZ9",github:"",website:""}},
+{id:"valdoream",name:"Valdoream",category:"Organisation",icon:"✧",status:"Co-Founder",description:"Studio Minecraft autour d'un serveur PvP Factions revisité sur 1.21.1, avec de nouveaux métiers, machines, minerais et mécaniques de jeu.",details:"Valdoream est le studio auquel Nyrvek contribue en tant que co-fondateur. Son univers s'articule autour d'une expérience PvP Factions enrichie : progression par métiers, ressources et minerais inédits, machines personnalisées et systèmes de jeu pensés pour renouveler les stratégies et le développement des factions. Le site officiel et le Discord regroupent les informations publiques du projet.",tags:["Co-Founder","Minecraft 1.21.1","PvP Factions","Nouveaux métiers","Machines","Minerais inédits"],links:{discord:"https://discord.gg/jNm787jse",github:"",website:"https://valdoream.pages.dev/"}},
+{id:"valdoream-engine",name:"Valdoream Engine",category:"Logiciel",icon:"⌘",status:"Mod majeur · développement",description:"Socle de mécaniques et de systèmes personnalisés associé à l'univers Valdoream et à son expérience Minecraft modifiée.",details:"Valdoream Engine est présenté comme un mod majeur de l'écosystème Valdoream. Il doit regrouper les mécaniques spécifiques de l'expérience : systèmes de métiers, machines, minerais, progression et interactions propres au serveur. Il s'inscrit dans la cible Minecraft 1.21.1 évoquée pour le projet Valdoream. La fiche décrit son périmètre et ses objectifs, sans annoncer comme terminées les fonctionnalités qui restent en cours de réalisation.",tags:["Java","Minecraft 1.21.1","Mod majeur","Métiers","Machines","Gameplay personnalisé"],links:{discord:"https://discord.gg/jNm787jse",github:"",website:"https://valdoream.pages.dev/"}},
+{id:"zenix-client",name:"Zenix Client",category:"Minecraft",icon:"◈",status:"Conception · développement",description:"Client Minecraft Fabric pour 26.3, développé en Java 25, avec une interface française et une expérience visuelle moderne.",details:"Zenix Client est reparti de zéro comme mod client Fabric pour Minecraft 26.3. La base technique vise Java 25 et les versions récentes de Fabric Loader, Fabric API et Loom, sans mélanger les dépendances de 26.2 et 26.3. L'interface doit être française par défaut et s'inspirer des clients modernes comme Lunar Client et Badlion, avec une navigation soignée et des outils regroupés dans une UI cohérente. Le projet est conçu sous le label auteur Neiliv. Cette présentation décrit la direction du client, pas une disponibilité publique ou une compatibilité finale déjà certifiée.",tags:["Java 25","Fabric","Minecraft 26.3","Client-side","Interface française","UI moderne"],links:{discord:"",github:"",website:""}},
+{id:"zenix-inferno",name:"ZenixInferno",category:"Minecraft",icon:"♨",status:"Plugin · optimisation",description:"Plugin Paper consacré aux effets de feu et à leur propagation, avec réglages configurables et effets visuels retravaillés.",details:"ZenixInferno vise à rendre les incendies personnalisables tout en maîtrisant leur coût serveur. Les évolutions demandées portent sur une propagation plus naturelle et optimisée, des effets visuels améliorés, le réglage de la portée et de la vitesse du briquet, ainsi qu'une durabilité configurable. Un craft personnalisé et des commandes d'administration complètent le périmètre. La configuration doit permettre d'adapter le comportement sans imposer les mêmes réglages à tous les serveurs.",tags:["Java","Paper","Propagation optimisée","Effets visuels","Briquet configurable","Craft personnalisé"],links:{discord:"",github:"",website:""}},
+{id:"admin-abuse-event",name:"AdminAbuseEvent",category:"Minecraft",icon:"⚡",status:"Plugin · développement",description:"Plugin d'animation serveur Paper 26.2 avec événements simultanés, interface d'administration, cadeaux et effets configurables.",details:"AdminAbuseEvent est conçu pour organiser des événements administratifs sur un serveur Minecraft. Le cahier des charges prévoit plusieurs événements actifs en même temps, une interface de contrôle, des giveaways, des messages et durées configurables, ainsi que des événements à effets comme volcan, tornade et séisme avec trois niveaux de puissance. Le système /pari permet également des paris administrés par le staff. La cible de compatibilité évoquée est Paper 26.2, avec Java 21.",tags:["Java 21","Paper 26.2","Événements simultanés","Giveaways","Volcan / Tornade / Séisme","/pari"],links:{discord:"",github:"",website:""}},
+{id:"zenix-donut",name:"ZenixDonut",category:"Minecraft",icon:"◉",status:"Conception",description:"Projet de plugin économique pour un serveur de type DonutSMP : boutique, vente d'objets et hôtel des ventes.",details:"ZenixDonut est une piste de plugin orientée économie et échanges entre joueurs. Le périmètre demandé comprend un système de shop, une commande de vente d'objets et un hôtel des ventes (Auction House). Le projet est présenté comme une conception de fonctionnalités, et non comme un plugin finalisé ou déployé.",tags:["Java","Minecraft","Shop","Sell","Auction House","Économie"],links:{discord:"",github:"",website:""}},
+{id:"gestion-pro",name:"Gestion Pro",category:"Application",icon:"▦",status:"Conception · application",description:"Application de gestion scolaire inspirée de Pronote, avec espaces dédiés aux élèves, professeurs, développeurs et administrateurs.",details:"Gestion Pro est pensé comme une application web et Windows avec une interface HD adaptée aux écrans haute résolution, un thème clair/sombre et plusieurs rôles : utilisateur, professeur, développeur et administrateur. La base technique envisagée repose sur Python, FastAPI, SQL et Docker, avec une possibilité de distribution Windows via PyInstaller. Les environnements proposés sont limités à publique, test et développeur. Cette fiche décrit l'architecture et les objectifs définis, sans prétendre qu'une version de production est déjà disponible.",tags:["Python","FastAPI","SQL","Docker","PyInstaller","Windows","Rôles & permissions"],links:{discord:"",github:"",website:""}},
+{id:"solea-pixel",name:"SOLEA PIXEL",category:"Organisation",icon:"▣",status:"Responsable",description:"Collectif de création Minecraft autour des mods, textures, addons Bedrock et shaders, avec entraide et accompagnement des créateurs.",details:"Nyrvek occupe le rôle de responsable chez SOLEA PIXEL. Le collectif rassemble des créateurs autour des mods, textures, addons Minecraft Bedrock (MCBE) et shaders. Les projets associés au groupe et publiés sur Modrinth sont mis en avant via son organisation Modrinth, son Discord et son site officiel. Une équipe d'entraide accompagne les créateurs et propose un support du lundi au vendredi.",tags:["Responsable","Mods","Textures","Addons MCBE","Shaders","Modrinth","Support 5j/7"],links:{discord:"https://discord.gg/UPWTxs4KD",github:"",website:"https://soleapixel.com/#hub"}}
 ];
