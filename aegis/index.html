@@ -166,13 +166,16 @@ section{scroll-margin-top:94px}
 .operation-number{position:absolute;top:15px;right:17px;color:rgba(196,181,253,.42);font:500 24px "DM Mono",monospace}.operation-label{position:relative}
 .operation-card h3{position:relative;margin:12px 0 7px;font-size:15px}.operation-card p{position:relative;margin:0 0 14px;color:var(--muted);font-size:10px;line-height:1.85}
 .operation-meta{position:relative;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);color:#b9a8f4;font:9px "DM Mono",monospace}.operation-meta code{font:inherit;color:#c5bbf0}
-.deploy-panel{margin-top:16px;padding:23px;border:1px solid rgba(167,139,250,.22);border-radius:16px;background:linear-gradient(145deg,rgba(24,30,50,.92),rgba(11,16,27,.96))}
-.deploy-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.deploy-heading h3{margin:8px 0 4px;font-size:19px}.deploy-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.7}.deploy-heading>strong{color:#d9ceff;font:700 22px "DM Mono",monospace;white-space:nowrap}
-.deploy-progress{height:7px;margin:17px 0;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.deploy-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b5cf6,#67e8f9);transition:width .35s ease}
-.deploy-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.deploy-check{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(255,255,255,.025);cursor:pointer;transition:border-color .2s,background .2s}
-.deploy-check:hover{border-color:rgba(167,139,250,.3);background:rgba(139,92,246,.055)}.deploy-check input{flex:0 0 auto;width:15px;height:15px;margin:3px 0 0;accent-color:#9b7bf4}
-.deploy-check span{display:grid;gap:3px}.deploy-check b{color:#e1e4f0;font-size:10px;font-weight:700}.deploy-check small{color:#929cb0;font-size:9px;line-height:1.6}
-.deploy-check:has(input:checked){border-color:rgba(134,239,172,.24);background:rgba(34,197,94,.045)}.deploy-check:has(input:checked) b{color:#b9f6c9}
+.signal-panel{position:relative;overflow:hidden;margin-top:16px;padding:24px;border:1px solid rgba(167,139,250,.22);border-radius:16px;background:radial-gradient(ellipse at 92% 0,rgba(103,232,249,.08),transparent 35%),linear-gradient(145deg,rgba(24,30,50,.94),rgba(11,16,27,.97))}
+.signal-panel:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,#a78bfa,#67e8f9,transparent)}
+.signal-panel-head{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.signal-panel-head h3{margin:8px 0 5px;font-size:19px}.signal-panel-head p{max-width:680px;margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+.signal-counter{display:grid;justify-items:center;gap:2px;min-width:66px;padding:9px 12px;border:1px solid rgba(167,139,250,.2);border-radius:10px;background:rgba(139,92,246,.07);color:#e0d7ff;font:700 22px "DM Mono",monospace}.signal-counter small{color:#8e91aa;font:8px "DM Mono",monospace;letter-spacing:.13em}
+.signal-flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:22px}
+.signal-step{position:relative;display:flex;flex-direction:column;min-width:0;min-height:202px;padding:15px 13px 13px;border:1px solid rgba(255,255,255,.075);border-radius:11px;background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:transform .25s,border-color .25s,background .25s}
+.signal-step:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.3);background:linear-gradient(155deg,rgba(103,232,249,.075),rgba(139,92,246,.035))}
+.signal-step-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:17px}.signal-num{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(167,139,250,.32);border-radius:9px;background:rgba(139,92,246,.12);color:#ddd3ff;font:11px "DM Mono",monospace}.signal-chip{color:#91dce7;font:8px "DM Mono",monospace;letter-spacing:.08em}
+.signal-step h4{margin:0 0 7px;color:#f0edfa;font-size:12px}.signal-step p{margin:0;color:#9da7bb;font-size:9px;line-height:1.75}.signal-code{margin-top:auto;padding-top:12px;color:#c5b7f5;font:9px "DM Mono",monospace}
+.signal-foot{position:relative;display:flex;align-items:flex-start;gap:11px;margin-top:13px;padding:13px 15px;border:1px solid rgba(103,232,249,.13);border-radius:10px;background:rgba(103,232,249,.035)}.signal-foot-icon{color:#67e8f9;font:20px "DM Mono",monospace;line-height:1}.signal-foot p{margin:0;color:#aab5c8;font-size:10px;line-height:1.8}.signal-foot b{color:#e3def5}
 .faq-list{display:grid;gap:9px}.faq-item{border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(20,29,46,.78),rgba(11,16,27,.9));overflow:hidden;transition:border-color .2s,background .2s}
 .faq-item[open]{border-color:rgba(167,139,250,.38);background:linear-gradient(145deg,rgba(27,30,52,.9),rgba(11,16,27,.95))}
 .faq-item summary{position:relative;padding:16px 48px 16px 18px;list-style:none;cursor:pointer;color:#e7e5f1;font-size:12px;font-weight:700}.faq-item summary::-webkit-details-marker{display:none}
@@ -182,12 +185,12 @@ section{scroll-margin-top:94px}
 .command-row{grid-template-columns:minmax(210px,.8fr) 1.2fr auto;align-items:center}
 .copy-command{justify-self:end;padding:6px 9px;border:1px solid rgba(167,139,250,.22);border-radius:7px;background:rgba(139,92,246,.08);color:#cbbaff;font:9px "DM Mono",monospace;cursor:pointer;transition:background .2s,border-color .2s}
 .copy-command:hover{border-color:rgba(167,139,250,.5);background:rgba(139,92,246,.17)}
-.copy-command:focus-visible,.faq-item summary:focus-visible,.deploy-check input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.copy-command:focus-visible,.faq-item summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(max-width:1050px){.operations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.detail-grid{grid-template-columns:1fr}.storage-lanes{grid-template-columns:1fr}.operations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deploy-checks{grid-template-columns:1fr}.command-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.command-row span{grid-column:1/-1;grid-row:2}.copy-command{grid-column:2;grid-row:1}}
-@media(max-width:620px){.operations-grid{grid-template-columns:1fr}.operation-card{min-height:0}.deploy-panel{padding:16px}.deploy-heading{gap:10px}.deploy-heading h3{font-size:16px}.deploy-heading>strong{font-size:17px}.storage-lane{padding:13px}.ops-prereq{padding:15px}.faq-item summary{font-size:11px}.command-row{grid-template-columns:1fr auto}.command-row code{overflow-wrap:anywhere}.copy-command{grid-column:2;grid-row:1}}
+@media(max-width:900px){.detail-grid{grid-template-columns:1fr}.storage-lanes{grid-template-columns:1fr}.operations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.signal-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.command-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.command-row span{grid-column:1/-1;grid-row:2}.copy-command{grid-column:2;grid-row:1}}
+@media(max-width:620px){.operations-grid{grid-template-columns:1fr}.operation-card{min-height:0}.signal-panel{padding:16px}.signal-panel-head{gap:10px}.signal-panel-head h3{font-size:16px}.signal-counter{min-width:54px;padding:7px 9px;font-size:18px}.signal-flow{grid-template-columns:1fr}.signal-step{min-height:0;padding:14px}.signal-step-top{margin-bottom:10px}.storage-lane{padding:13px}.ops-prereq{padding:15px}.faq-item summary{font-size:11px}.command-row{grid-template-columns:1fr auto}.command-row code{overflow-wrap:anywhere}.copy-command{grid-column:2;grid-row:1}}
 @media(hover:hover) and (pointer:fine){.card:hover,.family-card:hover,.stat:hover,.architecture-node:hover,.compat-card:hover,.operation-card:hover,.detail-panel:hover{transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){.detail-panel,.operation-card,.faq-item,.deploy-progress i{transition:none!important}.detail-panel:hover,.operation-card:hover{transform:none}.deploy-progress i{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.detail-panel,.operation-card,.faq-item,.signal-step{transition:none!important}.detail-panel:hover,.operation-card:hover,.signal-step:hover{transform:none}}
 
 </style></head>
 <body><div class="progress" id="progress"></div>
@@ -344,21 +347,20 @@ section{scroll-margin-top:94px}
   <article class="operation-card reveal"><span class="operation-number">05</span><span class="operation-label">CALIBRER</span><h3>Valider avant de sanctionner</h3><p>Exécuter les scénarios, répéter les cas limites, comparer le comportement attendu au comportement réel et ajuster les seuils. Les faux positifs doivent être analysés par famille, pas masqués par un seuil global excessif.</p><div class="operation-meta">Tests reproductibles · revue staff</div></article>
   <article class="operation-card reveal"><span class="operation-number">06</span><span class="operation-label">DÉPLOYER</span><h3>Activer progressivement</h3><p>Déployer seulement après validation, contrôler les permissions et conserver un moyen de retour arrière. N’activer les sanctions automatiques qu’après une décision explicite et une période d’observation satisfaisante.</p><div class="operation-meta">Surveillance · rollback · audit</div></article>
  </div>
- <div class="deploy-panel reveal">
-  <div class="deploy-heading"><div><span class="kicker">CHECKLIST INTERACTIVE</span><h3>Préparer une mise en production</h3><p>Coche les étapes au fur et à mesure. La progression reste dans cette page et se réinitialise au rechargement.</p></div><strong id="deployProgressText">0 / 8</strong></div>
-  <div class="deploy-progress"><i id="deployProgressBar"></i></div>
-  <div class="deploy-checks">
-   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Environnement confirmé</b><small>Paper, Java et dépendances correspondent à la cible.</small></span></label>
-   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Sauvegarde réalisée</b><small>Configuration, données et sanctions sont copiées.</small></span></label>
-   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Compilation contrôlée</b><small>Le résultat Maven de la révision testée a été vérifié.</small></span></label>
-   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Installation isolée</b><small>Le JAR est chargé sur un serveur de test représentatif.</small></span></label>
-   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Sanctions automatiques désactivées</b><small><code>punishment.enabled: false</code> pendant la phase d’observation.</small></span></label>
-   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Scénarios exécutés</b><small>Résultats réels consignés, y compris les cas de gameplay normal.</small></span></label>
-   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Permissions et journaux revus</b><small>Seul le staff habilité accède aux actions sensibles.</small></span></label>
-   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Retour arrière prêt</b><small>La procédure de restauration a été préparée avant la production.</small></span></label>
+ <div class="signal-panel reveal">
+  <div class="signal-panel-head">
+   <div><span class="kicker">PIPELINE DE DÉTECTION</span><h3>De l’observation à la décision</h3><p>Chaque anomalie suit un parcours d’analyse. Un signal isolé n’est pas assimilé à une preuve : Dyson cherche d’abord à comprendre le contexte et à vérifier la cohérence des indices.</p></div>
+   <div class="signal-counter">05<small>ÉTAPES</small></div>
   </div>
- </div>
- <div class="callout reveal" style="margin-top:15px"><b>Réglage livré :</b> la configuration Dyson 4.0.1 consultée indique <code>punishment.enabled: false</code>. Cette valeur est cohérente avec une phase de validation ; le simple passage en L4 ou L5 ne doit pas être interprété comme une activation des sanctions.</div>
+  <div class="signal-flow" aria-label="Les cinq étapes du traitement d'un signal">
+   <article class="signal-step"><div class="signal-step-top"><span class="signal-num">01</span><span class="signal-chip">COLLECTE</span></div><h4>Observation</h4><p>Un module surveille une action et relève un comportement qui mérite une analyse complémentaire.</p><span class="signal-code">CheckModule</span></article>
+   <article class="signal-step"><div class="signal-step-top"><span class="signal-num">02</span><span class="signal-chip">CONTEXTE</span></div><h4>Contextualisation</h4><p>Le signal est accompagné des informations utiles sur l’état du joueur et la situation de jeu.</p><span class="signal-code">EvidenceContext</span></article>
+   <article class="signal-step"><div class="signal-step-top"><span class="signal-num">03</span><span class="signal-chip">ANALYSE</span></div><h4>Confirmation</h4><p>Le moteur confronte les indices, leur répétition et leur cohérence avant de retenir une anomalie.</p><span class="signal-code">EvidenceEngine</span></article>
+   <article class="signal-step"><div class="signal-step-top"><span class="signal-num">04</span><span class="signal-chip">DÉCISION</span></div><h4>Évaluation</h4><p>Le résultat est structuré pour distinguer un signal à ignorer, à surveiller ou à remonter au staff.</p><span class="signal-code">EvidenceDecision</span></article>
+   <article class="signal-step"><div class="signal-step-top"><span class="signal-num">05</span><span class="signal-chip">TRAÇABILITÉ</span></div><h4>Journalisation</h4><p>Les événements retenus alimentent les journaux afin de faciliter l’audit et l’analyse après incident.</p><span class="signal-code">FlagLogger</span></article>
+  </div>
+  <div class="signal-foot"><span class="signal-foot-icon">↳</span><p><b>La philosophie Dyson :</b> privilégier une décision argumentée plutôt qu’une réaction immédiate. La détection et la sanction restent deux étapes distinctes ; le réglage de sanction doit être vérifié séparément dans la configuration.</p></div>
+ </div> <div class="callout reveal" style="margin-top:15px"><b>Réglage livré :</b> la configuration Dyson 4.0.1 consultée indique <code>punishment.enabled: false</code>. Cette valeur est cohérente avec une phase de validation ; le simple passage en L4 ou L5 ne doit pas être interprété comme une activation des sanctions.</div>
 </section>
 
 <section class="wrap" id="laboratory">
@@ -427,10 +429,7 @@ document.querySelectorAll(".card,.family-card,.stat,.architecture-node,.compat-c
  });
  card.addEventListener("pointerleave",()=>{card.style.setProperty("--tilt-x","0deg");card.style.setProperty("--tilt-y","0deg")});
 });
-const deployChecks=[...document.querySelectorAll("[data-deploy-check]")],deployText=document.getElementById("deployProgressText"),deployBar=document.getElementById("deployProgressBar");
-function updateDeployProgress(){const done=deployChecks.filter(check=>check.checked).length,total=deployChecks.length;if(deployText)deployText.textContent=done+" / "+total;if(deployBar)deployBar.style.width=(total?done/total*100:0)+"%";}
-deployChecks.forEach(check=>check.addEventListener("change",updateDeployProgress));
-updateDeployProgress();
+
 document.querySelectorAll(".command-row code").forEach(code=>{
  const button=document.createElement("button");
  button.className="copy-command";button.type="button";button.textContent="Copier";
