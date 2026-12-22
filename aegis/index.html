@@ -144,13 +144,57 @@ section{scroll-margin-top:94px}
 @media(max-width:620px){.architecture-grid,.compat-grid{grid-template-columns:1fr}.architecture-node,.compat-card{min-height:0}.distribution{padding:17px}.distribution-head h3{font-size:16px}.f3{display:none}.section-head:after{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.architecture-node,.compat-card,.stat:after,.section-head:after{animation:none!important;transition:none!important}.meter i{transform:scaleX(1)!important}.architecture-node:hover,.compat-card:hover{transform:none}}
 
+
+/* Dyson 4.0.1 — documentation approfondie et interactions d'exploitation. */
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
+.detail-panel{position:relative;overflow:hidden;padding:21px;border:1px solid rgba(167,139,250,.17);border-radius:14px;background:linear-gradient(145deg,rgba(20,29,46,.86),rgba(10,15,24,.94));transition:transform .28s,border-color .28s,box-shadow .28s}
+.detail-panel:before{content:"";position:absolute;inset:auto -12% -70% -12%;height:160px;background:radial-gradient(ellipse,rgba(103,232,249,.10),transparent 68%);pointer-events:none}
+.detail-panel:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.28);box-shadow:0 18px 38px rgba(0,0,0,.2)}
+.detail-index,.operation-label{color:#9e90d8;font:9px "DM Mono",monospace;letter-spacing:.14em}
+.detail-panel h3{position:relative;margin:10px 0 7px;font-size:15px}.detail-panel p{position:relative;margin:0;color:var(--muted);font-size:11px;line-height:1.85}
+.detail-tags{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}.detail-tags span{padding:5px 7px;border:1px solid rgba(255,255,255,.08);border-radius:6px;background:rgba(255,255,255,.035);color:#c6cce0;font:8px "DM Mono",monospace}
+.storage-flow{margin-top:17px;padding:23px;border:1px solid rgba(103,232,249,.17);border-radius:16px;background:linear-gradient(145deg,rgba(13,40,52,.28),rgba(18,23,37,.9))}
+.storage-heading h3{margin:8px 0 5px;font-size:18px}.storage-heading p{margin:0;color:var(--muted);font-size:11px}
+.storage-lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.storage-lane{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:11px;background:rgba(7,12,21,.45)}
+.storage-source{grid-column:1/-1;color:#9da8be;font:9px "DM Mono",monospace;letter-spacing:.08em}.storage-lane b{font-size:12px;color:#e3ddf8}.storage-arrow{color:var(--cyan);font-size:18px}.storage-lane strong{grid-column:1/-1;color:#b9a8f4;font:11px "DM Mono",monospace}.storage-lane small{grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.7}
+.ops-prereq{display:flex;gap:15px;align-items:flex-start;margin:0 0 14px;padding:19px;border:1px solid rgba(103,232,249,.2);border-radius:14px;background:linear-gradient(105deg,rgba(8,145,178,.11),rgba(124,58,237,.08))}
+.ops-prereq-mark{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid rgba(103,232,249,.3);border-radius:9px;color:#a5f3fc;font:700 14px "DM Mono",monospace}.ops-prereq b{font-size:12px}.ops-prereq p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+.operations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.operation-card{position:relative;display:flex;flex-direction:column;min-height:230px;padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,rgba(20,29,46,.88),rgba(10,15,24,.93));overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.operation-card:after{content:"";position:absolute;right:-45px;bottom:-75px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.15),transparent 70%);transition:transform .4s}
+.operation-card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.38);box-shadow:0 20px 42px rgba(0,0,0,.2)}.operation-card:hover:after{transform:scale(1.3)}
+.operation-number{position:absolute;top:15px;right:17px;color:rgba(196,181,253,.42);font:500 24px "DM Mono",monospace}.operation-label{position:relative}
+.operation-card h3{position:relative;margin:12px 0 7px;font-size:15px}.operation-card p{position:relative;margin:0 0 14px;color:var(--muted);font-size:10px;line-height:1.85}
+.operation-meta{position:relative;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);color:#b9a8f4;font:9px "DM Mono",monospace}.operation-meta code{font:inherit;color:#c5bbf0}
+.deploy-panel{margin-top:16px;padding:23px;border:1px solid rgba(167,139,250,.22);border-radius:16px;background:linear-gradient(145deg,rgba(24,30,50,.92),rgba(11,16,27,.96))}
+.deploy-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.deploy-heading h3{margin:8px 0 4px;font-size:19px}.deploy-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.7}.deploy-heading>strong{color:#d9ceff;font:700 22px "DM Mono",monospace;white-space:nowrap}
+.deploy-progress{height:7px;margin:17px 0;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.deploy-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b5cf6,#67e8f9);transition:width .35s ease}
+.deploy-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.deploy-check{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(255,255,255,.025);cursor:pointer;transition:border-color .2s,background .2s}
+.deploy-check:hover{border-color:rgba(167,139,250,.3);background:rgba(139,92,246,.055)}.deploy-check input{flex:0 0 auto;width:15px;height:15px;margin:3px 0 0;accent-color:#9b7bf4}
+.deploy-check span{display:grid;gap:3px}.deploy-check b{color:#e1e4f0;font-size:10px;font-weight:700}.deploy-check small{color:#929cb0;font-size:9px;line-height:1.6}
+.deploy-check:has(input:checked){border-color:rgba(134,239,172,.24);background:rgba(34,197,94,.045)}.deploy-check:has(input:checked) b{color:#b9f6c9}
+.faq-list{display:grid;gap:9px}.faq-item{border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(20,29,46,.78),rgba(11,16,27,.9));overflow:hidden;transition:border-color .2s,background .2s}
+.faq-item[open]{border-color:rgba(167,139,250,.38);background:linear-gradient(145deg,rgba(27,30,52,.9),rgba(11,16,27,.95))}
+.faq-item summary{position:relative;padding:16px 48px 16px 18px;list-style:none;cursor:pointer;color:#e7e5f1;font-size:12px;font-weight:700}.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;right:18px;top:12px;color:#b9a8f4;font:20px "DM Mono",monospace;transition:transform .2s}.faq-item[open] summary:after{content:"−";transform:rotate(180deg)}
+.faq-item p{margin:0;padding:0 18px 17px;color:var(--muted);font-size:11px;line-height:1.85}
+.navlinks a[aria-current="location"]{color:#fff}.navlinks a[aria-current="location"]:after{right:0}
+.copy-command{justify-self:end;padding:6px 9px;border:1px solid rgba(167,139,250,.22);border-radius:7px;background:rgba(139,92,246,.08);color:#cbbaff;font:9px "DM Mono",monospace;cursor:pointer;transition:background .2s,border-color .2s}
+.copy-command:hover{border-color:rgba(167,139,250,.5);background:rgba(139,92,246,.17)}
+.copy-command:focus-visible,.faq-item summary:focus-visible,.deploy-check input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:1050px){.operations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.detail-grid{grid-template-columns:1fr}.storage-lanes{grid-template-columns:1fr}.operations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deploy-checks{grid-template-columns:1fr}.command-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.command-row span{grid-column:1/-1;grid-row:2}.copy-command{grid-column:2;grid-row:1}}
+@media(max-width:620px){.operations-grid{grid-template-columns:1fr}.operation-card{min-height:0}.deploy-panel{padding:16px}.deploy-heading{gap:10px}.deploy-heading h3{font-size:16px}.deploy-heading>strong{font-size:17px}.storage-lane{padding:13px}.ops-prereq{padding:15px}.faq-item summary{font-size:11px}.command-row{grid-template-columns:1fr auto}.command-row code{overflow-wrap:anywhere}.copy-command{grid-column:2;grid-row:1}}
+@media(hover:hover) and (pointer:fine){.card:hover,.family-card:hover,.stat:hover,.architecture-node:hover,.compat-card:hover,.operation-card:hover,.detail-panel:hover{transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.detail-panel,.operation-card,.faq-item,.deploy-progress i{transition:none!important}.detail-panel:hover,.operation-card:hover{transform:none}.deploy-progress i{transition:none!important}}
+
 </style></head>
 <body><div class="progress" id="progress"></div>
 <header id="header"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="Aegis Zenith Dyson, accueil"><span class="brand-icon">⬡</span><span>AEGIS ZENITH<small>DYSON · 4.0.1</small></span></a>
   <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="aegisNav"><span></span><span></span><span></span></button>
   <nav class="navlinks" id="aegisNav" aria-label="Navigation principale">
-    <a href="#overview">Présentation</a><a href="#catalogue">Checks</a><a href="#engine">EvidenceEngine</a><a href="#gameplay">Gameplay</a><a href="#evolution">Versions</a><a href="#severity">Sévérité</a><a href="#laboratory">Tests</a><a class="pill" href="../">Portfolio ↗</a>
+    <a href="#overview">Présentation</a><a href="#catalogue">Checks</a><a href="#engine">EvidenceEngine</a><a href="#gameplay">Gameplay</a><a href="#evolution">Versions</a><a href="#severity">Sévérité</a><a href="#operations">Exploitation</a><a href="#laboratory">Tests</a><a href="#faq">FAQ</a><a class="pill" href="../">Portfolio ↗</a>
   </nav>
 </div></header>
 <main id="top">
@@ -158,7 +202,7 @@ section{scroll-margin-top:94px}
  <div class="reveal"><div class="eyebrow"><span class="dot"></span> ANTI-CHEAT SERVEUR · MINECRAFT 26.3</div>
   <h1>Aegis Zenith<br><span class="gradient">Dyson 4.0.1</span></h1>
   <p class="lead">Un anti-cheat serveur modulaire conçu pour Paper 26.3. Dyson distingue une observation suspecte d'une preuve confirmée : les modules remontent des candidats, puis un moteur central vérifie le contexte, les confirmations et la cohérence avant de permettre les alertes ou blocages configurés.</p>
-  <div class="actions"><a class="btn primary" href="#catalogue">Explorer les 73 checks ↓</a><a class="btn quiet" href="#engine">Architecture du moteur ↘</a><a class="btn quiet" href="#commands">Commandes staff ⌘</a></div>
+  <div class="actions"><a class="btn primary" href="#catalogue">Explorer les 73 checks ↓</a><a class="btn quiet" href="#engine">Architecture du moteur ↘</a><a class="btn quiet" href="#commands">Commandes staff ⌘</a><a class="btn quiet" href="#operations">Guide de mise en service ↘</a></div>
   <div class="hero-meta"><span><b>JAVA 25</b> · <b>PAPER 26.3</b></span><span>· SOURCE 4.0.1</span><span>· SANCTIONS AUTO OFF PAR DÉFAUT</span></div>
  </div>
  <div class="reactor reveal"><div class="ring"></div><div class="core"><span class="core-mark">⬡</span><span class="core-label">DYSON</span></div><span class="float f1">EVIDENCE ENGINE</span><span class="float f2">73 CONFIGURED CHECKS</span><span class="float f3">CONTEXT · CONFIRM · REVIEW</span></div>
@@ -206,6 +250,12 @@ section{scroll-margin-top:94px}
   <article class="architecture-node reveal"><span class="architecture-index">03 / EVIDENCE</span><div class="architecture-icon">⬡</div><h3>EvidenceEngine</h3><p>EvidenceContext et EvidenceDecision structurent le contexte, les confirmations, les signatures et le résultat exploitable.</p><span class="architecture-foot">Décision contextualisée</span></article>
   <article class="architecture-node reveal"><span class="architecture-index">04 / AUDIT</span><div class="architecture-icon">▤</div><h3>FlagLogger</h3><p>Trace les candidats, flags, suppressions et événements de blocage dans les journaux prévus pour le diagnostic.</p><span class="architecture-foot">Historique et traçabilité</span></article>
   <article class="architecture-node reveal"><span class="architecture-index">05 / RESPONSE</span><div class="architecture-icon">⛨</div><h3>BlockService</h3><p>Applique uniquement les blocages ou réponses autorisés par la configuration et les règles de modération.</p><span class="architecture-foot">Action contrôlée</span></article>
+ </div>
+ <div class="detail-grid">
+  <article class="detail-panel reveal"><span class="detail-index">A / NORMALISATION</span><h3>Écarter les données invalides</h3><p>Une observation exploitable doit contenir des valeurs cohérentes. Les nombres non finis, négatifs ou autrement invalides sont rejetés au lieu d'alimenter artificiellement un niveau de violation.</p><div class="detail-tags"><span>Validation des valeurs</span><span>Bornes</span><span>Cohérence</span></div></article>
+  <article class="detail-panel reveal"><span class="detail-index">B / CONTEXTE</span><h3>Interpréter l’état du joueur</h3><p>Le moteur tient compte des transitions et protections connues : téléportation, respawn, portails, sommeil, véhicules, effets, impulsions vanilla, ping et TPS. Une mesure isolée ne suffit donc pas à caractériser une anomalie.</p><div class="detail-tags"><span>État joueur</span><span>Exemptions</span><span>Conditions vanilla</span></div></article>
+  <article class="detail-panel reveal"><span class="detail-index">C / TEMPORALITÉ</span><h3>Relier les observations compatibles</h3><p>Les signatures stables regroupent les observations liées. Les fenêtres temporelles, confirmations et cooldowns évitent de traiter chaque événement comme une preuve indépendante et définitive.</p><div class="detail-tags"><span>Signatures</span><span>Confirmations</span><span>Cooldowns</span></div></article>
+  <article class="detail-panel reveal"><span class="detail-index">D / DÉCISION</span><h3>Séparer signal et sanction</h3><p>Le résultat du moteur alimente la journalisation, les alertes et les réponses autorisées. Les décisions sensibles restent gouvernées par la configuration ; le profil L1–L5 ne remplace pas l’activation explicite des sanctions.</p><div class="detail-tags"><span>EvidenceDecision</span><span>Audit</span><span>Configuration</span></div></article>
  </div>
  <div class="callout reveal" style="margin-top:15px"><b>Pipeline documenté :</b> événements Paper et échantillons → CheckModule → ViolationManager + EvidenceEngine → FlagLogger (CSV) / BlockService → revue et suivi par la modération.</div>
 </section>
@@ -272,10 +322,46 @@ section{scroll-margin-top:94px}
   <article class="card reveal"><h3>Compatibilité déclarée</h3><p>La source cible Paper 26.3 build 249, Java 25 et recommande Maven 3.9+. Geyser-Spigot et Floodgate sont déclarés comme dépendances souples ; chaque combinaison doit être testée.</p></article>
   <article class="card reveal"><h3>Obfuscation facultative</h3><p>La source décrit un script PowerShell et des règles ProGuard. L'obfuscation n'est pas exécutée dans l'archive 4.0.1 et ne garantit pas une protection inviolable.</p></article>
  </div>
+ <div class="storage-flow reveal">
+  <div class="storage-heading"><span class="kicker">CYCLE DES DONNÉES</span><h3>Deux chemins, deux objectifs.</h3><p>La journalisation des événements et la persistance de l’état ne sont pas confondues.</p></div>
+  <div class="storage-lanes">
+   <div class="storage-lane"><span class="storage-source">Candidats & flags</span><b>File CSV bornée</b><span class="storage-arrow">→</span><strong>flags.csv</strong><small>Traçabilité des observations et événements utiles au diagnostic.</small></div>
+   <div class="storage-lane"><span class="storage-source">Snapshots de données</span><b>Writer unique</b><span class="storage-arrow">→</span><strong>data.yml · bans.yml</strong><small>Persistance de l’état, des violations et des sanctions avec remplacement atomique lorsque possible.</small></div>
+  </div>
+ </div>
  <div class="callout reveal" style="margin-top:15px"><b>Anti-Xray : deux mécanismes distincts.</b> Le check <code>XRay</code> analyse statistiquement les comportements d'extraction. L'obfuscation visuelle des minerais est une fonction native de Paper, qui nécessite des réglages Paper appropriés et un redémarrage serveur ; le check statistique ne remplace pas l'obfuscation.</div>
 </section>
+
+<section class="wrap" id="operations">
+ <div class="section-head reveal"><span class="kicker">10 / Exploitation & mise en service</span><h2>Passer de l’archive<br><span class="gradient">à un déploiement maîtrisé.</span></h2><p class="desc">Ce guide décrit une procédure prudente pour préparer une installation. Il ne certifie pas que l’archive compile ou qu’elle a déjà été validée sur un serveur réel : ces étapes doivent être exécutées dans ton environnement.</p></div>
+ <div class="ops-prereq reveal"><div class="ops-prereq-mark">i</div><div><b>Environnement cible documenté</b><p>Paper 26.3 build 249 · Java 25 · Maven 3.9+ recommandé pour la compilation. Geyser-Spigot et Floodgate sont des dépendances souples ; leur fonctionnement doit être vérifié sur la combinaison serveur réellement utilisée.</p></div></div>
+ <div class="operations-grid">
+  <article class="operation-card reveal"><span class="operation-number">01</span><span class="operation-label">PRÉPARER</span><h3>Contrôler l’environnement</h3><p>Vérifier la version exacte de Paper, la JVM, les dépendances et la configuration active. Conserver une copie de l’archive et des fichiers existants avant toute modification.</p><div class="operation-meta">Paper · Java · dépendances</div></article>
+  <article class="operation-card reveal"><span class="operation-number">02</span><span class="operation-label">COMPILER</span><h3>Construire un JAR vérifiable</h3><p>Depuis le projet source, lancer la compilation dans un environnement contrôlé, puis examiner le résultat Maven et les éventuelles erreurs. Ne pas considérer un fichier JAR ancien comme une preuve de compilation de la révision actuelle.</p><div class="operation-meta"><code>mvn clean package</code></div></article>
+  <article class="operation-card reveal"><span class="operation-number">03</span><span class="operation-label">ISOLER</span><h3>Installer sur un serveur de test</h3><p>Utiliser une copie représentative du serveur, sauvegarder les données, conserver les sanctions automatiques désactivées et redémarrer proprement pour examiner le chargement du plugin.</p><div class="operation-meta">Serveur de staging · sauvegarde</div></article>
+  <article class="operation-card reveal"><span class="operation-number">04</span><span class="operation-label">OBSERVER</span><h3>Lire les diagnostics</h3><p>Contrôler la version, l’état général, les checks actifs, les candidats, les métriques et les journaux. Corréler les observations avec le ping, le TPS et les actions normales du joueur.</p><div class="operation-meta"><code>/aegis status</code> · <code>/aegis candidates</code></div></article>
+  <article class="operation-card reveal"><span class="operation-number">05</span><span class="operation-label">CALIBRER</span><h3>Valider avant de sanctionner</h3><p>Exécuter les scénarios, répéter les cas limites, comparer le comportement attendu au comportement réel et ajuster les seuils. Les faux positifs doivent être analysés par famille, pas masqués par un seuil global excessif.</p><div class="operation-meta">Tests reproductibles · revue staff</div></article>
+  <article class="operation-card reveal"><span class="operation-number">06</span><span class="operation-label">DÉPLOYER</span><h3>Activer progressivement</h3><p>Déployer seulement après validation, contrôler les permissions et conserver un moyen de retour arrière. N’activer les sanctions automatiques qu’après une décision explicite et une période d’observation satisfaisante.</p><div class="operation-meta">Surveillance · rollback · audit</div></article>
+ </div>
+ <div class="deploy-panel reveal">
+  <div class="deploy-heading"><div><span class="kicker">CHECKLIST INTERACTIVE</span><h3>Préparer une mise en production</h3><p>Coche les étapes au fur et à mesure. La progression reste dans cette page et se réinitialise au rechargement.</p></div><strong id="deployProgressText">0 / 8</strong></div>
+  <div class="deploy-progress"><i id="deployProgressBar"></i></div>
+  <div class="deploy-checks">
+   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Environnement confirmé</b><small>Paper, Java et dépendances correspondent à la cible.</small></span></label>
+   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Sauvegarde réalisée</b><small>Configuration, données et sanctions sont copiées.</small></span></label>
+   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Compilation contrôlée</b><small>Le résultat Maven de la révision testée a été vérifié.</small></span></label>
+   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Installation isolée</b><small>Le JAR est chargé sur un serveur de test représentatif.</small></span></label>
+   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Sanctions automatiques désactivées</b><small><code>punishment.enabled: false</code> pendant la phase d’observation.</small></span></label>
+   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Scénarios exécutés</b><small>Résultats réels consignés, y compris les cas de gameplay normal.</small></span></label>
+   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Permissions et journaux revus</b><small>Seul le staff habilité accède aux actions sensibles.</small></span></label>
+   <label class="deploy-check"><input type="checkbox" data-deploy-check><span><b>Retour arrière prêt</b><small>La procédure de restauration a été préparée avant la production.</small></span></label>
+  </div>
+ </div>
+ <div class="callout reveal" style="margin-top:15px"><b>Réglage livré :</b> la configuration Dyson 4.0.1 consultée indique <code>punishment.enabled: false</code>. Cette valeur est cohérente avec une phase de validation ; le simple passage en L4 ou L5 ne doit pas être interprété comme une activation des sanctions.</div>
+</section>
+
 <section class="wrap" id="laboratory">
- <div class="section-head reveal"><span class="kicker">10 / Laboratoire de validation</span><h2>56 scénarios préparés.<br><span class="gradient">La validation reste à exécuter.</span></h2><p class="desc">Le laboratoire est un plan de test organisé pour vérifier le comportement du plugin sur un serveur de test. Les scénarios décrivent ce qu'il faut reproduire et observer ; ils ne sont pas présentés comme des essais déjà réussis.</p></div>
+ <div class="section-head reveal"><span class="kicker">11 / Laboratoire de validation</span><h2>56 scénarios préparés.<br><span class="gradient">La validation reste à exécuter.</span></h2><p class="desc">Le laboratoire est un plan de test organisé pour vérifier le comportement du plugin sur un serveur de test. Les scénarios décrivent ce qu'il faut reproduire et observer ; ils ne sont pas présentés comme des essais déjà réussis.</p></div>
  <div class="lab-summary reveal"><div><strong>56</strong><span>SCÉNARIOS THÉORIQUES</span></div><div><strong>6</strong><span>AXES DE VALIDATION</span></div><div><strong>0</strong><span>RÉSULTAT DE TEST RÉEL REVENDIQUÉ PAR CETTE PAGE</span></div></div>
  <div class="grid lab-grid">
   <article class="card reveal"><div class="card-icon">01</div><h3>Gameplay normal</h3><p>Vérifier que le déplacement, le sprint, les sauts, les chutes, les combats et les interactions vanilla ne provoquent pas de signal injustifié.</p></article>
@@ -288,7 +374,7 @@ section{scroll-margin-top:94px}
  <div class="callout reveal" style="margin-top:16px"><b>Critère d'acceptation :</b> un scénario n'est concluant que si la procédure est reproductible, le comportement attendu est consigné, les journaux sont cohérents et le gameplay légitime reste intact. Une seule répétition sans alerte ne valide pas toute une famille de contrôles.</div>
 </section>
 
-<section class="wrap" id="validation"><div class="section-head reveal"><span class="kicker">11 / État de validation</span><h2>Être transparent sur<br><span class="gradient">ce qui est vérifié.</span></h2><p class="desc">Ce tableau reprend l'état indiqué dans BUILD-STATUS-DYSON-4.0.1.md au sein de l'archive consultée. Il ne faut pas le lire comme un certificat de mise en production.</p></div>
+<section class="wrap" id="validation"><div class="section-head reveal"><span class="kicker">12 / État de validation</span><h2>Être transparent sur<br><span class="gradient">ce qui est vérifié.</span></h2><p class="desc">Ce tableau reprend l'état indiqué dans BUILD-STATUS-DYSON-4.0.1.md au sein de l'archive consultée. Il ne faut pas le lire comme un certificat de mise en production.</p></div>
  <div class="validation">
   <article class="card reveal"><h3 class="ok">✓ Revue statique de la structure</h3><p>Configuration, catalogue et composants examinés.</p></article>
   <article class="card reveal"><h3 class="ok">✓ Revue ciblée de la persistance</h3><p>Chemin d'écriture DataStore durci.</p></article>
@@ -299,8 +385,21 @@ section{scroll-margin-top:94px}
  </div>
  <div class="callout reveal" style="margin-top:16px"><b>Important :</b> aucun anti-cheat ne peut garantir zéro faux positif dans toutes les configurations. Les checks doivent être vérifiés sur un serveur de test représentatif avant d'activer des sanctions automatiques.</div>
 </section>
+
+<section class="wrap" id="faq">
+ <div class="section-head reveal"><span class="kicker">13 / Questions fréquentes</span><h2>Comprendre les capacités<br><span class="gradient">et les limites de Dyson.</span></h2><p class="desc">Les réponses distinguent ce que la documentation décrit, ce que la configuration prévoit et ce qui reste à confirmer par des essais réels.</p></div>
+ <div class="faq-list">
+  <details class="faq-item reveal"><summary>Les 73 checks sont-ils tous actifs et validés ?</summary><p>Les 73 correspondent aux identifiants présents dans le catalogue documenté, répartis en cinq familles. Chaque contrôle peut être réglé individuellement : son état réel dépend donc de la configuration du serveur. Le nombre de checks ne constitue ni un taux de détection ni une certification de leur efficacité.</p></details>
+  <details class="faq-item reveal"><summary>Dyson garantit-il zéro faux positif ?</summary><p>Non. L’architecture EvidenceEngine vise à contextualiser les observations et à réduire les signaux injustifiés, mais aucune page de présentation ne peut garantir zéro faux positif sur toutes les versions, tous les plugins, tous les pings et toutes les mécaniques de jeu. Une campagne de tests représentative reste indispensable.</p></details>
+  <details class="faq-item reveal"><summary>Les 56 scénarios ont-ils déjà été réussis ?</summary><p>Non. Ils constituent un plan de validation théorique à exécuter. La compilation Maven/Java 25 et les essais en jeu Paper 26.3 n’étaient pas exécutés dans l’état de l’archive présenté ici. Les résultats doivent être ajoutés uniquement après exécution et consignation.</p></details>
+  <details class="faq-item reveal"><summary>La détection XRay masque-t-elle visuellement les minerais ?</summary><p>Le check XRay documenté analyse statistiquement des comportements d’extraction. L’obfuscation visuelle des minerais est un mécanisme distinct, fourni par Paper et configuré côté serveur. Activer le check statistique ne remplace pas les réglages natifs d’anti-xray de Paper.</p></details>
+  <details class="faq-item reveal"><summary>Le support Java et Bedrock via Geyser est-il certifié ?</summary><p>Geyser-Spigot et Floodgate sont indiqués comme dépendances souples. Cela ne vaut pas validation de toutes les actions Bedrock, des permissions ou des particularités réseau. Il faut tester les versions et paramètres réellement installés.</p></details>
+  <details class="faq-item reveal"><summary>Freecam peut-il être détecté dans tous les cas ?</summary><p>Non. La page décrit explicitement une limite côté serveur : les actions observables peuvent être analysées, mais une caméra purement visuelle et locale au client ne devient pas automatiquement visible à travers les seuls événements Bukkit.</p></details>
+  <details class="faq-item reveal"><summary>Les sanctions automatiques sont-elles actives par défaut ?</summary><p>Non. Dans la configuration 4.0.1 consultée, <code>punishment.enabled</code> est à <code>false</code>. Il faut conserver cette prudence pendant les tests et ne modifier ce réglage qu’après validation des checks, des permissions et des procédures de modération.</p></details>
+ </div>
+</section>
 <section class="wrap"><div class="card reveal" style="padding:clamp(25px,5vw,46px);background:radial-gradient(ellipse at 100% 0,rgba(124,58,237,.2),transparent 50%),linear-gradient(145deg,#141d30,#0c111d)">
- <span class="kicker">AEGIS ZENITH · DYSON 4.0.1</span><h2>Une détection contextualisée.<br><span class="gradient">Une modération plus lisible.</span></h2><p class="desc">Cette page rassemble les éléments de présentation de l'ancienne documentation Dyson V4. Pour retrouver les projets et le profil du développeur :</p><div class="actions"><a class="btn primary" href="https://codefr8226545.github.io/dashboard/">Retour au portfolio Nyrvek ↗</a><a class="btn quiet" href="https://github.com/codefr8226545/dashboard">Code du site ↗</a></div>
+ <span class="kicker">AEGIS ZENITH · DYSON 4.0.1</span><h2>Une détection contextualisée.<br><span class="gradient">Une modération plus lisible.</span></h2><p class="desc">Aegis Zenith Dyson 4.0.1 réunit un catalogue de contrôles, un moteur de preuves contextualisées et des outils d’administration. Pour découvrir les autres projets et réalisations :</p><div class="actions"><a class="btn primary" href="https://codefr8226545.github.io/dashboard/">Découvrir le portfolio Nyrvek ↗</a><a class="btn quiet" href="#operations">Revoir le guide de mise en service ↑</a></div>
 </div></section>
 </main><button class="top" id="topBtn" aria-label="Retour en haut">↑</button>
 <footer><div class="wrap footer-row"><span>AEGIS ZENITH · DYSON 4.0.1</span><a href="https://codefr8226545.github.io/dashboard/">Portfolio Nyrvek ↗</a></div></footer>
@@ -316,5 +415,41 @@ let queued=false;addEventListener("scroll",()=>{if(queued)return;queued=true;req
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.1});
 document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%4)*55+"ms";observer.observe(el)});
-document.querySelectorAll(".card,.family-card,.stat").forEach(card=>card.addEventListener("pointermove",e=>{if(reduced||e.pointerType!=="mouse")return;const r=card.getBoundingClientRect();card.style.setProperty("--x",(e.clientX-r.left)+"px");card.style.setProperty("--y",(e.clientY-r.top)+"px")}));
+document.querySelectorAll(".card,.family-card,.stat,.architecture-node,.compat-card,.operation-card,.detail-panel").forEach(card=>{
+ card.addEventListener("pointermove",e=>{
+  if(reduced||e.pointerType!=="mouse")return;
+  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  card.style.setProperty("--x",(e.clientX-r.left)+"px");
+  card.style.setProperty("--y",(e.clientY-r.top)+"px");
+  card.style.setProperty("--tilt-x",((x-.5)*3).toFixed(2)+"deg");
+  card.style.setProperty("--tilt-y",((.5-y)*3).toFixed(2)+"deg");
+ });
+ card.addEventListener("pointerleave",()=>{card.style.setProperty("--tilt-x","0deg");card.style.setProperty("--tilt-y","0deg")});
+});
+const deployChecks=[...document.querySelectorAll("[data-deploy-check]")],deployText=document.getElementById("deployProgressText"),deployBar=document.getElementById("deployProgressBar");
+function updateDeployProgress(){const done=deployChecks.filter(check=>check.checked).length,total=deployChecks.length;if(deployText)deployText.textContent=done+" / "+total;if(deployBar)deployBar.style.width=(total?done/total*100:0)+"%";}
+deployChecks.forEach(check=>check.addEventListener("change",updateDeployProgress));
+updateDeployProgress();
+document.querySelectorAll(".command-row code").forEach(code=>{
+ const button=document.createElement("button");
+ button.className="copy-command";button.type="button";button.textContent="Copier";
+ button.setAttribute("aria-label","Copier la commande "+code.textContent);
+ button.addEventListener("click",async()=>{
+  try{
+   if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");
+   await navigator.clipboard.writeText(code.textContent);
+   button.textContent="Copié ✓";
+   setTimeout(()=>button.textContent="Copier",1400);
+  }catch(error){button.textContent="Indisponible";setTimeout(()=>button.textContent="Copier",1600);}
+ });
+ code.parentElement.append(button);
+});
+const navSections=[...navLinks.querySelectorAll('a[href^="#"]')].map(link=>({link,section:document.querySelector(link.getAttribute("href"))})).filter(item=>item.section);
+const sectionSpy=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;
+  navSections.forEach(item=>{if(item.section===entry.target)item.link.setAttribute("aria-current","location");else item.link.removeAttribute("aria-current")});
+ });
+},{rootMargin:"-28% 0px -62% 0px",threshold:0});
+navSections.forEach(item=>sectionSpy.observe(item.section));
 </script></body></html>
