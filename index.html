@@ -964,6 +964,28 @@
     @media (max-width:650px) { .approach-grid,.approach-domains { grid-template-columns:1fr; } .approach-card { min-height:0; padding:20px; } .approach-bottom { padding:19px; } }
     @media (prefers-reduced-motion:reduce) { .approach-card,.approach-card::before { transition:none !important; } .approach-card:hover { transform:none; } }
 
+  
+    /* Visuels réels intégrés aux fiches projets. */
+    .project-media { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:8px; width:100%; overflow:hidden; margin:0 0 18px; border:1px solid rgba(190,205,255,.1); border-radius:12px; background:rgba(7,9,16,.72); }
+    .project-media figure { display:grid; place-items:center; min-width:0; min-height:0; margin:0; overflow:hidden; background:rgba(7,9,16,.55); }
+    .project-media img { display:block; width:100%; height:100%; }
+    .project-media--cover { height:150px; }
+    .project-media--cover img { object-fit:cover; }
+    .project-media--contain { height:145px; }
+    .project-media--contain img { object-fit:contain; }
+    .project-media--wide { aspect-ratio:1160 / 240; height:auto; }
+    .project-media--wide img { object-fit:contain; }
+    .project-media--detail { height:245px; margin:0 0 22px; }
+    .project-media--detail.project-media--wide { height:auto; aspect-ratio:1160 / 240; }
+    .project:has(.project-media) h3 { margin-top:16px; }
+    .project-media--contain img { image-rendering:auto; }
+    @media (max-width:650px) {
+      .project-media--cover { height:125px; }
+      .project-media--contain { height:125px; }
+      .project-media--detail { height:190px; }
+      .project-media--detail.project-media--wide { height:auto; }
+    }
+
   </style>
 </head>
 <body>
@@ -1458,10 +1480,30 @@
         '<a class="project-link" href="' + escapeHTML(item.url) + '" target="_blank" rel="noreferrer">' + item.icon + ' ' + item.label + ' ↗</a>'
       ).join("") + '</div>';
     }
+    function safeMediaUrl(value) {
+      const raw = String(value == null ? "" : value).trim();
+      if (/^assets\/[a-z0-9._/-]+$/i.test(raw) && !raw.split("/").includes("..")) return raw;
+      return safeExternalUrl(raw);
+    }
+    function projectMedia(project, mode) {
+      const media = Array.isArray(project.media) ? project.media : [];
+      const usable = media.map(item => ({
+        src: safeMediaUrl(item && item.src),
+        alt: String(item && item.alt || project.name || "Visuel de projet")
+      })).filter(item => item.src);
+      const visible = mode === "card" ? usable.slice(0, 1) : usable.slice(0, 4);
+      if (!visible.length) return "";
+      const layout = project.id === "aegis-dyson" ? "wide" : project.id === "solea-pixel" ? "cover" : "contain";
+      const detailClass = mode === "detail" ? " project-media--detail" : "";
+      return '<div class="project-media project-media--' + layout + detailClass + '">' +
+        visible.map(item => '<figure><img src="' + escapeHTML(item.src) + '" alt="' + escapeHTML(item.alt) + '" loading="lazy" decoding="async"></figure>').join("") +
+        '</div>';
+    }
     function projectCard(project, index) {
       const tags = Array.isArray(project.tags) ? project.tags : [];
       const status = escapeHTML(project.status || "Projet");
       return '<article class="project reveal" data-project-id="' + escapeHTML(project.id || index) + '">' +
+        projectMedia(project, "card") +
         '<div class="project-top"><div class="project-icon">' + escapeHTML(project.icon || "✧") + '</div><span class="status">' + status + '</span></div>' +
         '<span class="project-category">' + escapeHTML(project.category || "Projet") + '</span>' +
         '<h3>' + escapeHTML(project.name || "Projet sans nom") + '</h3>' +
@@ -1502,6 +1544,7 @@
       if (!project) return;
       const tags = Array.isArray(project.tags) ? project.tags : [];
       dialogContent.innerHTML = '<div class="dialog-content">' +
+        projectMedia(project, "detail") +
         '<span class="project-category">' + escapeHTML(project.category || "Projet") + '</span>' +
         '<h3>' + escapeHTML(project.name || "Projet") + '</h3>' +
         '<p>' + escapeHTML(project.details || project.description || "") + '</p>' +
