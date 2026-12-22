@@ -938,6 +938,32 @@
       .hero-data-chip,.hero-signal { animation:none !important; }
     }
 
+  
+    /* Approche et méthode de développement */
+    .skill-note { margin:12px 0 0; max-width:650px; color:var(--muted); font-size:12px; line-height:1.75; }
+    .approach-section { position:relative; isolation:isolate; }
+    .approach-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .approach-card { position:relative; display:flex; flex-direction:column; min-height:250px; padding:24px; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg,rgba(23,22,36,.9),rgba(12,13,22,.86)); transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease; }
+    .approach-card::before { content:""; position:absolute; width:190px; height:190px; right:-120px; top:-130px; border-radius:50%; background:rgba(139,92,246,.13); filter:blur(30px); transition:transform .35s ease,background .35s ease; pointer-events:none; }
+    .approach-card:hover { transform:translateY(-5px); border-color:rgba(167,139,250,.4); box-shadow:0 22px 50px rgba(0,0,0,.24); }
+    .approach-card:hover::before { transform:scale(1.35); background:rgba(103,232,249,.16); }
+    .approach-card-top { position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px; color:#aa9be0; font:9px "DM Mono",monospace; letter-spacing:.12em; }
+    .approach-icon { display:grid; place-items:center; width:42px; height:42px; border:1px solid rgba(167,139,250,.22); border-radius:12px; color:#d5c7ff; background:rgba(139,92,246,.12); font-size:19px; }
+    .approach-card h3 { position:relative; margin:21px 0 9px; font-size:18px; }
+    .approach-card p { position:relative; margin:0; color:var(--muted); font-size:12px; line-height:1.85; }
+    .approach-tags { position:relative; display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:17px; }
+    .approach-tags span { padding:5px 8px; border:1px solid rgba(255,255,255,.07); border-radius:6px; color:#c1b9d4; background:rgba(255,255,255,.035); font:9px "DM Mono",monospace; }
+    .approach-bottom { display:grid; grid-template-columns:.75fr 1.25fr; gap:30px; margin-top:16px; padding:25px; border:1px solid rgba(103,232,249,.16); border-radius:16px; background:linear-gradient(110deg,rgba(14,116,144,.08),rgba(124,58,237,.09)); }
+    .approach-bottom h3 { margin:10px 0 0; font-size:19px; line-height:1.4; }
+    .approach-domains { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .approach-domains div { display:grid; gap:5px; }
+    .approach-domains b { color:#e4def4; font-size:12px; }
+    .approach-domains span { color:var(--muted); font-size:11px; line-height:1.7; }
+    .profile-intro { margin:16px 0 0; color:var(--muted); font-size:12px; line-height:1.85; }
+    @media (max-width:900px) { .approach-bottom { grid-template-columns:1fr; gap:18px; } }
+    @media (max-width:650px) { .approach-grid,.approach-domains { grid-template-columns:1fr; } .approach-card { min-height:0; padding:20px; } .approach-bottom { padding:19px; } }
+    @media (prefers-reduced-motion:reduce) { .approach-card,.approach-card::before { transition:none !important; } .approach-card:hover { transform:none; } }
+
   </style>
 </head>
 <body>
@@ -948,7 +974,7 @@
       <a class="brand" href="#accueil" aria-label="Neiliv, accueil"><span class="brand-mark">N.</span><span>Nyrvek<span>.dev</span></span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
-        <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#engagements">Engagements</a><a href="#apropos">Profil</a><a href="aegis/">Aegis Dyson ↗</a><a class="nav-cta" href="#contact">Me contacter ↗</a>
+        <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#approche">Approche</a><a href="#engagements">Engagements</a><a href="#apropos">Profil</a><a href="aegis/">Aegis Dyson ↗</a><a class="nav-cta" href="#contact">Me contacter ↗</a>
       </nav>
     </div>
   </header>
@@ -959,7 +985,7 @@
         <div>
           <div class="eyebrow"><span class="pulse"></span> Portfolio développeur · 2026</div>
           <h1>Je donne vie à des idées <span class="gradient-text">numériques.</span></h1>
-          <p class="hero-copy">Je suis <strong>Nyrvek</strong> (<strong>neiliv1509</strong>). Je m'intéresse au software engineering et au backend development, avec un attrait particulier pour Java, Rust et C++. Je construis des plugins et outils Minecraft, des applications et des interfaces, en accordant de l'importance à l'architecture, à la lisibilité et à l'expérience utilisateur.</p>
+          <p class="hero-copy">Je suis <strong>Nyrvek</strong> (<strong>neiliv1509</strong>). Je m'intéresse au software engineering et au backend development, avec un attrait particulier pour Java, Rust et C++. Mes projets couvrent plusieurs terrains : plugins Paper, systèmes de gameplay, outils de modération, client Fabric, applications web et interfaces. J'aime partir d'un besoin concret, définir une structure claire, rendre les comportements configurables et travailler autant sur la logique technique que sur l'expérience de celles et ceux qui utilisent le résultat.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projets">Découvrir mes projets <span>↘</span></a>
             <a class="btn btn-ghost" href="https://github.com/codefr8226545" target="_blank" rel="noreferrer">Voir mon GitHub <span>↗</span></a>
@@ -1006,7 +1032,7 @@
         <div class="section-head reveal">
           <div class="kicker">✳ Catalogue complet</div>
           <h2>Tous mes projets,<br><span class="gradient-text">au même endroit.</span></h2>
-          <p class="section-desc">Explore mes projets Minecraft, logiciels, applications et organisations. Chaque fiche présente son objectif, ses technologies et ses liens utiles.</p>
+          <p class="section-desc">Le catalogue rassemble 11 projets Minecraft, outils logiciels, applications et organisations. Chaque fiche détaille le rôle du projet, son périmètre fonctionnel, ses technologies, ses liens publics et son état d'avancement lorsque celui-ci est connu.</p>
         </div>
                 <div class="project-toolbar reveal">
           <div class="project-search-wrap">
@@ -1038,14 +1064,62 @@
           <p class="section-desc">Je privilégie la compréhension des systèmes, la lisibilité du code et l'amélioration progressive des projets.</p>
         </div>
         <div class="skills-panel reveal">
-          <div class="skill-group"><h3>Langages de développement</h3><div class="skill-list"><span>Java</span><span>Rust</span><span>C++</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div></div>
-          <div class="skill-group"><h3>Écosystème Minecraft</h3><div class="skill-list"><span>Paper API</span><span>Spigot</span><span>Fabric</span><span>Plugin development</span></div></div>
-          <div class="skill-group"><h3>Outils & frameworks</h3><div class="skill-list"><span>Git / GitHub</span><span>Maven</span><span>Gradle</span><span>FastAPI</span><span>SQL</span><span>VS Code</span></div></div>
+          <div class="skill-group"><h3>Langages de développement</h3><div class="skill-list"><span>Java</span><span>Rust</span><span>C++</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>SQL</span></div><p class="skill-note">Du développement de plugins et d’outils aux bases d’applications web, avec une attention portée à la structure du code et à la clarté des fonctionnalités.</p></div>
+          <div class="skill-group"><h3>Écosystème Minecraft</h3><div class="skill-list"><span>Paper API</span><span>Spigot</span><span>Fabric</span><span>Geyser / Floodgate</span><span>LuckPerms</span><span>WorldGuard</span><span>Plugin development</span></div><p class="skill-note">Serveurs, plugins et mods client : commandes, permissions, événements, configuration, compatibilité Java/Bedrock et intégration des mécaniques de jeu.</p></div>
+          <div class="skill-group"><h3>Outils & frameworks</h3><div class="skill-list"><span>Git / GitHub</span><span>Maven</span><span>Gradle</span><span>FastAPI</span><span>SQL</span><span>Docker</span><span>PyInstaller</span><span>VS Code</span></div><p class="skill-note">Gestion du code et des versions, construction de projets Java, services backend, stockage de données et préparation d’applications destinées à Windows.</p></div>
         </div>
       </div>
     </section>
 
-        <section class="engagement-section" id="engagements">
+    <section id="approche" class="approach-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">✳ Méthode de travail</div>
+          <h2>De l’idée au système.<br><span class="gradient-text">Avec une méthode claire.</span></h2>
+          <p class="section-desc">Chaque projet a ses contraintes. Je cherche à comprendre le contexte avant de choisir une solution, puis à construire quelque chose de lisible, configurable et simple à faire évoluer.</p>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-card reveal">
+            <div class="approach-card-top"><span class="approach-icon">⌕</span><span>01 / COMPRENDRE</span></div>
+            <h3>Partir du besoin réel</h3>
+            <p>Identifier le public, la version cible, l’environnement technique et le problème à résoudre. Pour Minecraft, cela signifie notamment distinguer Paper, Fabric, Java et Bedrock, puis vérifier les dépendances concernées.</p>
+            <div class="approach-tags"><span>Contexte</span><span>Compatibilité</span><span>Objectifs</span></div>
+          </article>
+          <article class="approach-card reveal">
+            <div class="approach-card-top"><span class="approach-icon">⌘</span><span>02 / STRUCTURER</span></div>
+            <h3>Concevoir des composants clairs</h3>
+            <p>Séparer les responsabilités : commandes, événements, logique métier, configuration, permissions et stockage. Cette approche facilite la maintenance et permet de faire évoluer une fonctionnalité sans transformer tout le projet.</p>
+            <div class="approach-tags"><span>Architecture</span><span>Modularité</span><span>Configuration</span></div>
+          </article>
+          <article class="approach-card reveal">
+            <div class="approach-card-top"><span class="approach-icon">◈</span><span>03 / CONSTRUIRE</span></div>
+            <h3>Soigner l’utilisation</h3>
+            <p>Une fonctionnalité ne se limite pas à son code : commandes compréhensibles, retours utiles, interface cohérente, permissions adaptées et paramètres accessibles font partie de la conception.</p>
+            <div class="approach-tags"><span>UX / UI</span><span>Ergonomie</span><span>Administration</span></div>
+          </article>
+          <article class="approach-card reveal">
+            <div class="approach-card-top"><span class="approach-icon">⌁</span><span>04 / AMÉLIORER</span></div>
+            <h3>Vérifier avant de conclure</h3>
+            <p>Prévoir la compilation, les essais sur un environnement représentatif, la lecture des journaux, les performances et les cas limites. Un objectif ou un scénario préparé ne devient un résultat validé qu’après son exécution.</p>
+            <div class="approach-tags"><span>Tests</span><span>Logs</span><span>Performance</span></div>
+          </article>
+        </div>
+        <div class="approach-bottom reveal">
+          <div>
+            <span class="kicker">DOMAINES EXPLORÉS</span>
+            <h3>Des projets différents, un même fil conducteur.</h3>
+          </div>
+          <div class="approach-domains">
+            <div><b>Minecraft serveur</b><span>Plugins Paper, événements, permissions, systèmes de jeu et outils de modération.</span></div>
+            <div><b>Détection & fiabilité</b><span>Architecture de checks, analyse contextualisée, journaux et réduction des faux positifs.</span></div>
+            <div><b>Client & interfaces</b><span>Mods Fabric, interfaces modernes, navigation, animations et adaptation mobile.</span></div>
+            <div><b>Applications & backend</b><span>FastAPI, SQL, Docker, gestion des rôles et préparation de distributions Windows.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="engagement-section" id="engagements">
       <div class="wrap">
         <div class="section-head reveal">
           <div class="kicker">✳ Projets & engagements</div>
@@ -1092,7 +1166,7 @@
         <div class="section-head reveal">
           <div class="kicker">✳ Profil complet · Nyrvek</div>
           <h2>Voici qui je suis.<br><span class="gradient-text">Et ce que je construis.</span></h2>
-          <p class="section-desc">Développement, ingénierie logicielle et projets communautaires : une seule identité, plusieurs domaines d'exploration.</p>
+          <p class="section-desc">Je développe des projets techniques et communautaires, du plugin Minecraft aux applications web. Mon fil conducteur : comprendre le besoin, structurer les systèmes et rendre les outils plus faciles à utiliser et à faire évoluer.</p>
         </div>
         <div class="profile-dashboard reveal">
           <div class="profile-visual">
@@ -1108,13 +1182,14 @@
           <div class="profile-content">
             <div class="profile-title-line">
               <div>
-                <span class="profile-overline">DISCORD PROFILE</span>
+                <span class="profile-overline">DISCORD PROFILE · DEVELOPER</span>
                 <h3>Nyrvek</h3>
                 <span class="profile-user">@neiliv1509</span>
               </div>
               <span class="profile-account-mark">N.</span>
             </div>
             <blockquote class="profile-status-quote">« Il n'y a aucune honte à espérer un monde meilleur, même quand celui-ci nous donne toutes les raisons d'en douter. »</blockquote>
+            <p class="profile-intro">Je m’intéresse à la création de systèmes complets : la logique backend, les outils d’administration, les mécaniques Minecraft et les interfaces qui permettent de les utiliser simplement. Je travaille sur des projets personnels et collectifs, avec des objectifs qui vont de l’expérimentation à la préparation d’outils destinés à une vraie communauté.</p>
             <div class="profile-bio-block">
               <span class="bio-label">BIO · PROFIL</span>
               <div class="bio-roles">
