@@ -78,13 +78,79 @@ section{scroll-margin-top:94px}
 @media(max-width:900px){.nav-toggle{display:flex}.nav{position:relative}.navlinks{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;padding:16px;border:1px solid var(--line);border-radius:0 0 14px 14px;background:rgba(8,11,18,.97);box-shadow:0 24px 55px rgba(0,0,0,.4);backdrop-filter:blur(16px);flex-direction:column;align-items:stretch;gap:15px}.navlinks.open{display:flex}.navlinks a{padding:5px 3px}.navlinks a:not(.pill):after{display:none}.navlinks .pill{text-align:center}.lab-summary{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.timeline-item{grid-template-columns:38px 1fr;gap:11px}.timeline:before{left:18px}.timeline-node{width:37px;height:37px;border-radius:11px;font-size:9px}.timeline-top{align-items:flex-start;flex-direction:column;gap:4px}.timeline-top small{text-align:left}.lab-summary{grid-template-columns:1fr}.lab-summary>div{padding:14px}.check-search-field kbd{display:none}}
 @media(prefers-reduced-motion:reduce){.nav-toggle span,.navlinks a,.timeline-card{transition:none!important}.timeline-card:hover{transform:none}}
+
+/* Dyson presentation pass — clearer hierarchy, diagrams and restrained motion. */
+:root{--surface-soft:rgba(17,24,39,.72)}
+.hero{position:relative}
+.hero:after{content:"";position:absolute;left:-9vw;top:14%;width:320px;height:320px;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.11),transparent 68%);filter:blur(8px)}
+.hero>div:first-child,.reactor{position:relative;z-index:1}
+.f3{right:1%;top:47%;font-size:9px;color:#a5f3fc;border-color:rgba(103,232,249,.2);animation:float 9s ease-in-out infinite}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--violet),var(--cyan),transparent);transform:scaleX(0);transform-origin:left;transition:transform .65s ease}
+.stat:hover:after,.stat.visible:after{transform:scaleX(1)}
+.stat strong{font-variant-numeric:tabular-nums}
+.distribution{display:grid;grid-template-columns:.75fr 1.25fr;gap:26px;margin-top:16px;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(20,29,46,.78),rgba(10,15,24,.82));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.distribution-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.distribution-head h3{margin:8px 0 0;font-size:19px;letter-spacing:-.5px}
+.distribution-total{color:#e6dcff;font:700 29px Manrope,sans-serif;white-space:nowrap}
+.distribution-total small{color:#929cb0;font:9px "DM Mono",monospace}
+.distribution-list{display:grid;gap:12px}
+.distribution-row>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.distribution-row b{font-size:11px;color:#e5e8f4}.distribution-row span{color:#8f9ab0;font:9px "DM Mono",monospace}
+.meter{height:7px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.07)}
+.meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b5cf6,#67e8f9);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.distribution.visible .meter i{transform:scaleX(1)}
+.distribution-note{grid-column:1/-1;margin:0;color:#7f8ba2;font-size:10px;line-height:1.7}
+.architecture-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.architecture-node{position:relative;display:flex;flex-direction:column;min-height:235px;padding:17px;border:1px solid rgba(167,139,250,.16);border-radius:13px;background:linear-gradient(150deg,rgba(22,31,49,.9),rgba(10,15,25,.92));overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.architecture-node:after{content:"";position:absolute;inset:auto -25% -50% -25%;height:130px;border-radius:50%;background:radial-gradient(ellipse,rgba(124,58,237,.16),transparent 70%);opacity:.5;transition:opacity .3s}
+.architecture-node:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.42);box-shadow:0 20px 45px rgba(0,0,0,.2)}
+.architecture-node:hover:after{opacity:1}
+.architecture-index{color:#8e9ab0;font:9px "DM Mono",monospace;letter-spacing:.1em}
+.architecture-icon{display:grid;place-items:center;width:39px;height:39px;margin:17px 0 4px;border:1px solid rgba(167,139,250,.2);border-radius:11px;background:rgba(139,92,246,.12);color:#e0d5ff;font-size:17px;box-shadow:0 0 28px rgba(124,58,237,.1)}
+.architecture-node h3{position:relative;margin:10px 0 7px;font-size:13px}
+.architecture-node p{position:relative;margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+.architecture-foot{position:relative;margin-top:auto;padding-top:13px;color:#b9a8f4;font:8px "DM Mono",monospace;letter-spacing:.06em}
+.compat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.compat-card{position:relative;min-height:245px;padding:21px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(150deg,rgba(21,29,46,.88),rgba(12,16,27,.94));overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.compat-card:before{content:"";position:absolute;right:-50px;top:-65px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(103,232,249,.11),transparent 68%);transition:transform .5s}
+.compat-card:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.32);box-shadow:0 18px 40px rgba(0,0,0,.2)}
+.compat-card:hover:before{transform:scale(1.35)}
+.compat-icon{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid rgba(103,232,249,.2);background:rgba(34,211,238,.07);color:#a5f3fc;font-size:19px}
+.compat-label{display:block;margin-top:17px;color:#9da9c0;font:8px "DM Mono",monospace;letter-spacing:.14em}
+.compat-card h3{position:relative;margin:7px 0;font-size:15px}
+.compat-card p{position:relative;margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+.compat-tags{position:relative;display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.compat-tags span{padding:4px 6px;border:1px solid rgba(255,255,255,.08);border-radius:5px;color:#c7cde0;background:rgba(255,255,255,.035);font:8px "DM Mono",monospace}
+.command-search{max-width:620px;margin:0 0 14px}
+.command-search label{display:block;margin-bottom:8px;color:#c7c0d8;font:10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.13em}
+.command-search-field{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);transition:border-color .2s,box-shadow .2s}
+.command-search-field:focus-within{border-color:rgba(167,139,250,.6);box-shadow:0 0 0 4px rgba(139,92,246,.08)}
+.command-search-field>span{color:#c4b5fd;font-size:20px}
+.command-search-field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:12px Manrope,sans-serif}
+.command-search-field input::placeholder{color:#737d91}
+.command-search p{margin:7px 0 0;color:#7f899e;font:9px "DM Mono",monospace}
+.command-row[hidden]{display:none}
+.command-row:hover{background:rgba(139,92,246,.055)}
+.family-card{transition:transform .3s,border-color .3s,box-shadow .3s}
+.family-card:hover{box-shadow:0 17px 36px rgba(0,0,0,.18)}
+.family-count{white-space:nowrap}
+.callout{backdrop-filter:blur(8px)}
+.section-head{position:relative}
+.section-head:after{content:"";display:block;width:54px;height:2px;margin-top:15px;border-radius:5px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 16px rgba(167,139,250,.25);transform-origin:left;animation:sectionLine 1s .12s both}
+@keyframes sectionLine{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@media(max-width:1050px){.architecture-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.compat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:12px;font-size:10px}}
+@media(max-width:900px){.distribution{grid-template-columns:1fr;gap:18px}.distribution-note{grid-column:auto}.architecture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f3{right:0;top:auto;bottom:2%}}
+@media(max-width:620px){.architecture-grid,.compat-grid{grid-template-columns:1fr}.architecture-node,.compat-card{min-height:0}.distribution{padding:17px}.distribution-head h3{font-size:16px}.f3{display:none}.section-head:after{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.architecture-node,.compat-card,.stat:after,.section-head:after{animation:none!important;transition:none!important}.meter i{transform:scaleX(1)!important}.architecture-node:hover,.compat-card:hover{transform:none}}
+
 </style></head>
 <body><div class="progress" id="progress"></div>
 <header id="header"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="Aegis Zenith Dyson, accueil"><span class="brand-icon">⬡</span><span>AEGIS ZENITH<small>DYSON · 4.0.1</small></span></a>
   <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="aegisNav"><span></span><span></span><span></span></button>
   <nav class="navlinks" id="aegisNav" aria-label="Navigation principale">
-    <a href="#overview">Présentation</a><a href="#catalogue">Checks</a><a href="#engine">Moteur</a><a href="#evolution">Évolution</a><a href="#severity">Sévérité</a><a href="#laboratory">Laboratoire</a><a class="pill" href="../">Portfolio ↗</a>
+    <a href="#overview">Présentation</a><a href="#catalogue">Checks</a><a href="#engine">EvidenceEngine</a><a href="#gameplay">Gameplay</a><a href="#evolution">Versions</a><a href="#severity">Sévérité</a><a href="#laboratory">Tests</a><a class="pill" href="../">Portfolio ↗</a>
   </nav>
 </div></header>
 <main id="top">
@@ -95,10 +161,21 @@ section{scroll-margin-top:94px}
   <div class="actions"><a class="btn primary" href="#catalogue">Explorer les 73 checks ↓</a><a class="btn quiet" href="#engine">Architecture du moteur ↘</a><a class="btn quiet" href="#commands">Commandes staff ⌘</a></div>
   <div class="hero-meta"><span><b>JAVA 25</b> · <b>PAPER 26.3</b></span><span>· SOURCE 4.0.1</span><span>· SANCTIONS AUTO OFF PAR DÉFAUT</span></div>
  </div>
- <div class="reactor reveal"><div class="ring"></div><div class="core"><span class="core-mark">⬡</span><span class="core-label">DYSON</span></div><span class="float f1">EVIDENCE ENGINE</span><span class="float f2">73 CONFIGURED CHECKS</span></div>
+ <div class="reactor reveal"><div class="ring"></div><div class="core"><span class="core-mark">⬡</span><span class="core-label">DYSON</span></div><span class="float f1">EVIDENCE ENGINE</span><span class="float f2">73 CONFIGURED CHECKS</span><span class="float f3">CONTEXT · CONFIRM · REVIEW</span></div>
 </section>
 <section class="wrap" id="overview-stats"><div class="section-head reveal"><span class="kicker">01 / Vue d'ensemble</span><h2>Un anti-cheat construit autour<br><span class="gradient">du contexte et des preuves.</span></h2><p class="desc">Les checks ne prennent pas seuls la décision finale. Ils alimentent un processus de validation qui contrôle les données, les protections de contexte et les confirmations. Les chiffres ci-dessous décrivent la configuration et la documentation de l'archive 4.0.1, pas un taux de détection mesuré.</p></div>
  <div class="stats"><div class="stat reveal"><strong>73</strong><span>CHECKS CONFIGURÉS</span></div><div class="stat reveal"><strong>5</strong><span>FAMILLES DE CONTRÔLES</span></div><div class="stat reveal"><strong>5</strong><span>PROFILS DE SÉVÉRITÉ</span></div><div class="stat reveal"><strong>56</strong><span>SCÉNARIOS THÉORIQUES AU LABORATOIRE</span></div></div>
+ <div class="distribution reveal">
+  <div class="distribution-head"><div><span class="kicker">CATALOGUE · RÉPARTITION</span><h3>Couverture des contrôles</h3></div><span class="distribution-total">73 <small>checks</small></span></div>
+  <div class="distribution-list">
+   <div class="distribution-row"><div><b>Mouvement</b><span>27 / 73 · 37 %</span></div><div class="meter"><i style="width:37%"></i></div></div>
+   <div class="distribution-row"><div><b>Combat</b><span>21 / 73 · 29 %</span></div><div class="meter"><i style="width:29%"></i></div></div>
+   <div class="distribution-row"><div><b>Construction</b><span>11 / 73 · 15 %</span></div><div class="meter"><i style="width:15%"></i></div></div>
+   <div class="distribution-row"><div><b>Actions</b><span>13 / 73 · 18 %</span></div><div class="meter"><i style="width:18%"></i></div></div>
+   <div class="distribution-row"><div><b>Monde</b><span>1 / 73 · 1 %</span></div><div class="meter"><i style="width:1%"></i></div></div>
+  </div>
+  <p class="distribution-note">Répartition calculée à partir des 5 familles listées dans le catalogue 4.0.1. Ces proportions décrivent le volume configuré, pas l'efficacité des détections.</p>
+ </div>
 </section>
 <section class="wrap" id="catalogue"><div class="section-head reveal"><span class="kicker">02 / Catalogue des détections</span><h2>73 checks. Cinq familles<br><span class="gradient">spécialisées.</span></h2><p class="desc">Les identifiants sont repris du catalogue de l'archive 4.0.1. Chaque check est réglable individuellement dans la configuration. Les noms sont conservés tels qu'ils apparaissent dans le catalogue source.</p></div>
 <div class="check-search reveal">
@@ -122,6 +199,14 @@ section{scroll-margin-top:94px}
   <article class="card reveal"><div class="card-icon">⌁</div><h3>Preuves normalisées</h3><p>Les montants non finis, négatifs ou invalides sont rejetés. Des signatures stables regroupent les observations compatibles, tandis que les familles de preuves restent distinctes et bornées dans le temps.</p></article>
   <article class="card reveal"><div class="card-icon">▤</div><h3>Threads & persistance</h3><p>Les lectures d'entités et snapshots Bukkit restent sur le thread serveur. Les CSV utilisent une file bornée ; les snapshots de data.yml passent par un writer unique et un remplacement atomique lorsque possible.</p></article>
  </div>
+ 
+ <div class="architecture-grid">
+  <article class="architecture-node reveal"><span class="architecture-index">01 / INPUT</span><div class="architecture-icon">⌁</div><h3>CheckModule</h3><p>Chaque contrôle observe un comportement et transmet un candidat documenté. Le module ne décide pas seul d'une sanction.</p><span class="architecture-foot">Observation structurée</span></article>
+  <article class="architecture-node reveal"><span class="architecture-index">02 / ROUTING</span><div class="architecture-icon">⇢</div><h3>ViolationManager</h3><p>Centralise les signaux et applique la logique commune de gestion des violations, des seuils et des délais.</p><span class="architecture-foot">Coordination des signaux</span></article>
+  <article class="architecture-node reveal"><span class="architecture-index">03 / EVIDENCE</span><div class="architecture-icon">⬡</div><h3>EvidenceEngine</h3><p>EvidenceContext et EvidenceDecision structurent le contexte, les confirmations, les signatures et le résultat exploitable.</p><span class="architecture-foot">Décision contextualisée</span></article>
+  <article class="architecture-node reveal"><span class="architecture-index">04 / AUDIT</span><div class="architecture-icon">▤</div><h3>FlagLogger</h3><p>Trace les candidats, flags, suppressions et événements de blocage dans les journaux prévus pour le diagnostic.</p><span class="architecture-foot">Historique et traçabilité</span></article>
+  <article class="architecture-node reveal"><span class="architecture-index">05 / RESPONSE</span><div class="architecture-icon">⛨</div><h3>BlockService</h3><p>Applique uniquement les blocages ou réponses autorisés par la configuration et les règles de modération.</p><span class="architecture-foot">Action contrôlée</span></article>
+ </div>
  <div class="callout reveal" style="margin-top:15px"><b>Pipeline documenté :</b> événements Paper et échantillons → CheckModule → ViolationManager + EvidenceEngine → FlagLogger (CSV) / BlockService → revue et suivi par la modération.</div>
 </section>
 <section class="wrap"><div class="section-head reveal"><span class="kicker">04 / Fonctionnement</span><h2>Ce que Dyson fait<br><span class="gradient">concrètement.</span></h2><p class="desc">Le catalogue décrit les signaux recherchés ; les composants communs déterminent ensuite ce qui peut devenir une violation exploitable.</p></div>
@@ -134,8 +219,18 @@ section{scroll-margin-top:94px}
   <article class="card reveal"><div class="card-icon">⛨</div><h3>Réagir et rendre des comptes</h3><p>Alertes staff, logs CSV, VL, blocages temporaires par catégorie, bans, unbans et audit distinct. Une alerte reste un élément à examiner.</p></article>
  </div>
 </section>
+<section class="wrap" id="gameplay">
+ <div class="section-head reveal"><span class="kicker">05 / Compatibilité du gameplay</span><h2>Protéger le serveur.<br><span class="gradient">Préserver le jeu légitime.</span></h2><p class="desc">Les mouvements et interactions vanilla doivent être vérifiés dans leur contexte. Cette section présente les situations à inclure dans la validation ; elle ne prétend pas certifier leur fonctionnement sans essais en jeu.</p></div>
+ <div class="compat-grid">
+  <article class="compat-card reveal"><div class="compat-icon">✈</div><span class="compat-label">MOUVEMENT</span><h3>Déplacements spéciaux</h3><p>Elytra, Wind Charges, mace, véhicules, impulsions et changements d'état doivent être évalués avec leurs conditions de jeu, plutôt qu'à partir d'une vitesse isolée.</p><div class="compat-tags"><span>Elytra</span><span>Wind Charge</span><span>Mace</span></div></article>
+  <article class="compat-card reveal"><div class="compat-icon">◷</div><span class="compat-label">ÉTATS DU JOUEUR</span><h3>Transitions vanilla</h3><p>Sommeil, lits, respawn, téléportations, portails, changements de monde et dégâts récents peuvent modifier l'interprétation d'un échantillon.</p><div class="compat-tags"><span>Sleep</span><span>Respawn</span><span>Teleport</span></div></article>
+  <article class="compat-card reveal"><div class="compat-icon">⌁</div><span class="compat-label">RÉSEAU</span><h3>Latence et charge</h3><p>Ping, TPS, délais d'événements et variations de charge doivent être consignés pendant les essais pour éviter de confondre retard réseau et comportement anormal.</p><div class="compat-tags"><span>Ping</span><span>TPS</span><span>Timing</span></div></article>
+  <article class="compat-card reveal"><div class="compat-icon">◇</div><span class="compat-label">CROSS-PLAY</span><h3>Java et Bedrock</h3><p>Les sessions Geyser et Floodgate doivent faire partie des essais lorsque ces passerelles sont utilisées sur le serveur cible. La compatibilité doit être confirmée sur la combinaison réelle.</p><div class="compat-tags"><span>Paper</span><span>Geyser</span><span>Floodgate</span></div></article>
+ </div>
+ <div class="callout reveal" style="margin-top:15px"><b>Objectif de conception :</b> réduire les faux positifs en tenant compte du contexte et en conservant une validation humaine avant les mesures sensibles. Un objectif de qualité ne constitue pas une garantie de zéro faux positif.</div>
+</section>
 <section class="wrap" id="evolution">
- <div class="section-head reveal"><span class="kicker">04 / Historique des générations</span><h2>De la base Aegis<br><span class="gradient">à l'architecture Dyson.</span></h2><p class="desc">Cette frise résume les étapes majeures de l'évolution documentée du projet. Elle présente les changements d'architecture et de catalogue, pas une mesure comparative du taux de détection.</p></div>
+ <div class="section-head reveal"><span class="kicker">06 / Historique des générations</span><h2>De la base Aegis<br><span class="gradient">à l'architecture Dyson.</span></h2><p class="desc">Cette frise résume les étapes majeures de l'évolution documentée du projet. Elle présente les changements d'architecture et de catalogue, pas une mesure comparative du taux de détection.</p></div>
  <div class="timeline">
   <article class="timeline-item reveal"><span class="timeline-node">V2</span><div class="timeline-card"><div class="timeline-top"><b>Fondations</b><small>Génération initiale</small></div><p>Base du plugin, premiers contrôles et structure de configuration. Cette génération sert de point de départ aux réorganisations ultérieures.</p></div></article>
   <article class="timeline-item reveal"><span class="timeline-node">V10</span><div class="timeline-card"><div class="timeline-top"><b>Activation et extension des checks</b><small>Détection élargie</small></div><p>La génération V10 développe l'activation des contrôles et étend la couverture des comportements analysés.</p></div></article>
@@ -147,7 +242,7 @@ section{scroll-margin-top:94px}
  <div class="callout reveal" style="margin-top:18px"><b>Lecture des versions :</b> la taille d'une archive, le nombre de fichiers ou le nombre de checks ne prouvent pas à eux seuls une meilleure détection, moins de faux positifs ou de meilleures performances. Ces résultats nécessitent des campagnes de tests comparables.</div>
 </section>
 
-<section class="wrap" id="severity"><div class="section-head reveal"><span class="kicker">05 / Réglage de sévérité</span><h2>Cinq profils.<br><span class="gradient">Un contrôle ajustable.</span></h2><p class="desc">La commande <code>/aegis severity</code> sélectionne le profil global. Le profil influe sur confirmations, cooldowns, seuils et durées de blocage/sanction. Il n'active pas à lui seul les sanctions automatiques.</p></div>
+<section class="wrap" id="severity"><div class="section-head reveal"><span class="kicker">07 / Réglage de sévérité</span><h2>Cinq profils.<br><span class="gradient">Un contrôle ajustable.</span></h2><p class="desc">La commande <code>/aegis severity</code> sélectionne le profil global. Le profil influe sur confirmations, cooldowns, seuils et durées de blocage/sanction. Il n'active pas à lui seul les sanctions automatiques.</p></div>
  <div class="severity-grid">
   <article class="severity reveal"><b>L1</b><strong>Clément</strong><p>Plus de confirmations, cooldowns prolongés et seuils relevés. Adapté à une calibration prudente.</p></article>
   <article class="severity reveal"><b>L2</b><strong>Modéré</strong><p>Conserve une marge de prudence, avec des seuils et délais un peu moins élevés que L1.</p></article>
@@ -157,7 +252,8 @@ section{scroll-margin-top:94px}
  </div>
  <div class="callout reveal" style="margin-top:15px">Dans la configuration 4.0.1 consultée, <code>punishment.enabled</code> est réglé sur <b>false</b>. Le choix d'un profil de sévérité ne suffit donc pas à activer les sanctions automatiques.</div>
 </section>
-<section class="wrap" id="commands"><div class="section-head reveal"><span class="kicker">06 / Administration</span><h2>Des outils concrets<br><span class="gradient">pour le staff.</span></h2><p class="desc">La commande principale <code>/aegis</code> regroupe diagnostic, suivi des violations, réglage des contrôles et fonctions de modération. La syntaxe exhaustive reste consultable avec <code>/aegis help</code>.</p></div>
+<section class="wrap" id="commands"><div class="section-head reveal"><span class="kicker">08 / Administration</span><h2>Des outils concrets<br><span class="gradient">pour le staff.</span></h2><p class="desc">La commande principale <code>/aegis</code> regroupe diagnostic, suivi des violations, réglage des contrôles et fonctions de modération. La syntaxe exhaustive reste consultable avec <code>/aegis help</code>.</p></div>
+ <div class="command-search reveal"><label for="commandSearch">Filtrer les commandes staff</label><div class="command-search-field"><span>⌕</span><input id="commandSearch" type="search" placeholder="Ex. alerts, ban, debug, movement…" autocomplete="off"></div><p id="commandSearchResult" aria-live="polite">21 commandes documentées.</p></div>
  <div class="command-panel reveal">
   <div class="command-row"><code>/aegis version</code><span>Affiche la version Dyson, Paper et Java.</span></div><div class="command-row"><code>/aegis status</code><span>État général du plugin et checks actifs.</span></div><div class="command-row"><code>/aegis modules</code><span>Liste les modules enregistrés.</span></div><div class="command-row"><code>/aegis checks</code><span>Catalogue et état des checks.</span></div><div class="command-row"><code>/aegis metrics</code><span>Métriques et diagnostics serveur.</span></div><div class="command-row"><code>/aegis candidates</code><span>Observations en attente et preuves à confirmer.</span></div><div class="command-row"><code>/aegis reload</code><span>Recharge la configuration sans écraser les seuils existants.</span></div><div class="command-row"><code>/aegis alerts [on|off]</code><span>Active ou coupe les alertes personnelles du staff.</span></div><div class="command-row"><code>/aegis toggle &lt;check&gt;</code><span>Active ou désactive un contrôle.</span></div><div class="command-row"><code>/aegis movement &lt;joueur&gt;</code><span>Diagnostic détaillé des protections de mouvement.</span></div><div class="command-row"><code>/aegis debug &lt;joueur&gt; [on|off]</code><span>Diagnostic ciblé d'un joueur.</span></div><div class="command-row"><code>/aegis exempt &lt;joueur&gt; [secondes]</code><span>Exemption temporaire de checks.</span></div><div class="command-row"><code>/aegis freeze &lt;joueur&gt;</code><span>Gèle ou libère un joueur.</span></div><div class="command-row"><code>/aegis blockinfo &lt;joueur&gt;</code><span>Inspecte les blocages actifs.</span></div><div class="command-row"><code>/aegis unblock &lt;joueur&gt;</code><span>Retire les blocages temporaires.</span></div><div class="command-row"><code>/aegis logs</code><span>État des journaux.</span></div><div class="command-row"><code>/aegis inspect &lt;joueur&gt;</code><span>Inspection du profil joueur.</span></div><div class="command-row"><code>/aegis history &lt;joueur&gt;</code><span>Historique des violations.</span></div><div class="command-row"><code>/aegis severity &lt;1-5&gt;</code><span>Choisit le profil global de sévérité.</span></div><div class="command-row"><code>/aegis ban &lt;joueur&gt; ...</code><span>Gestion des sanctions.</span></div><div class="command-row"><code>/aegis unban &lt;joueur&gt;</code><span>Retrait d'un ban.</span></div>
  </div>
@@ -167,7 +263,7 @@ section{scroll-margin-top:94px}
   <article class="card reveal"><h3>Modération</h3><p>Alertes staff, blocages temporaires, bans, unbans et journal d'audit séparé. Les permissions staff dédiées limitent l'accès aux actions sensibles.</p></article>
  </div>
 </section>
-<section class="wrap" id="data"><div class="section-head reveal"><span class="kicker">07 / Données, sécurité & compatibilité</span><h2>Journaliser pour comprendre.<br><span class="gradient">Protéger les données du serveur.</span></h2></div>
+<section class="wrap" id="data"><div class="section-head reveal"><span class="kicker">09 / Données, sécurité & compatibilité</span><h2>Journaliser pour comprendre.<br><span class="gradient">Protéger les données du serveur.</span></h2></div>
  <div class="grid">
   <article class="card reveal"><h3>Journaux exploitables</h3><p><code>flags.csv</code> conserve candidats, flags, suppressions et événements de blocage, avec du contexte pour le diagnostic.</p></article>
   <article class="card reveal"><h3>Persistance renforcée</h3><p><code>data.yml</code> conserve les violations et paliers ; <code>bans.yml</code> conserve les sanctions. En 4.0.1, la sauvegarde utilise un writer unique et un remplacement atomique lorsque possible.</p></article>
@@ -179,7 +275,7 @@ section{scroll-margin-top:94px}
  <div class="callout reveal" style="margin-top:15px"><b>Anti-Xray : deux mécanismes distincts.</b> Le check <code>XRay</code> analyse statistiquement les comportements d'extraction. L'obfuscation visuelle des minerais est une fonction native de Paper, qui nécessite des réglages Paper appropriés et un redémarrage serveur ; le check statistique ne remplace pas l'obfuscation.</div>
 </section>
 <section class="wrap" id="laboratory">
- <div class="section-head reveal"><span class="kicker">07 / Laboratoire de validation</span><h2>56 scénarios préparés.<br><span class="gradient">La validation reste à exécuter.</span></h2><p class="desc">Le laboratoire est un plan de test organisé pour vérifier le comportement du plugin sur un serveur de test. Les scénarios décrivent ce qu'il faut reproduire et observer ; ils ne sont pas présentés comme des essais déjà réussis.</p></div>
+ <div class="section-head reveal"><span class="kicker">10 / Laboratoire de validation</span><h2>56 scénarios préparés.<br><span class="gradient">La validation reste à exécuter.</span></h2><p class="desc">Le laboratoire est un plan de test organisé pour vérifier le comportement du plugin sur un serveur de test. Les scénarios décrivent ce qu'il faut reproduire et observer ; ils ne sont pas présentés comme des essais déjà réussis.</p></div>
  <div class="lab-summary reveal"><div><strong>56</strong><span>SCÉNARIOS THÉORIQUES</span></div><div><strong>6</strong><span>AXES DE VALIDATION</span></div><div><strong>0</strong><span>RÉSULTAT DE TEST RÉEL REVENDIQUÉ PAR CETTE PAGE</span></div></div>
  <div class="grid lab-grid">
   <article class="card reveal"><div class="card-icon">01</div><h3>Gameplay normal</h3><p>Vérifier que le déplacement, le sprint, les sauts, les chutes, les combats et les interactions vanilla ne provoquent pas de signal injustifié.</p></article>
@@ -192,7 +288,7 @@ section{scroll-margin-top:94px}
  <div class="callout reveal" style="margin-top:16px"><b>Critère d'acceptation :</b> un scénario n'est concluant que si la procédure est reproductible, le comportement attendu est consigné, les journaux sont cohérents et le gameplay légitime reste intact. Une seule répétition sans alerte ne valide pas toute une famille de contrôles.</div>
 </section>
 
-<section class="wrap" id="validation"><div class="section-head reveal"><span class="kicker">08 / État de validation</span><h2>Être transparent sur<br><span class="gradient">ce qui est vérifié.</span></h2><p class="desc">Ce tableau reprend l'état indiqué dans BUILD-STATUS-DYSON-4.0.1.md au sein de l'archive consultée. Il ne faut pas le lire comme un certificat de mise en production.</p></div>
+<section class="wrap" id="validation"><div class="section-head reveal"><span class="kicker">11 / État de validation</span><h2>Être transparent sur<br><span class="gradient">ce qui est vérifié.</span></h2><p class="desc">Ce tableau reprend l'état indiqué dans BUILD-STATUS-DYSON-4.0.1.md au sein de l'archive consultée. Il ne faut pas le lire comme un certificat de mise en production.</p></div>
  <div class="validation">
   <article class="card reveal"><h3 class="ok">✓ Revue statique de la structure</h3><p>Configuration, catalogue et composants examinés.</p></article>
   <article class="card reveal"><h3 class="ok">✓ Revue ciblée de la persistance</h3><p>Chemin d'écriture DataStore durci.</p></article>
@@ -213,7 +309,9 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,progress=do
 const navToggle=document.getElementById("navToggle"),navLinks=document.getElementById("aegisNav");
 if(navToggle&&navLinks){navToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");navToggle.setAttribute("aria-expanded",String(open));navToggle.setAttribute("aria-label",open?"Fermer la navigation":"Ouvrir la navigation")});navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");navToggle.setAttribute("aria-expanded","false");navToggle.setAttribute("aria-label","Ouvrir la navigation")}))}
 const checkSearch=document.getElementById("checkSearch"),checkSearchResult=document.getElementById("checkSearchResult");
-if(checkSearch){const families=[...document.querySelectorAll(".family-card")];checkSearch.addEventListener("input",()=>{const q=checkSearch.value.trim().toLocaleLowerCase("fr");let shown=0;families.forEach(card=>{const visible=card.textContent.toLocaleLowerCase("fr").includes(q);card.hidden=!visible;if(visible)shown++});checkSearchResult.textContent=q?(shown+" famille"+(shown>1?"s":"")+" correspondante"+(shown>1?"s":"")):"73 identifiants répartis dans 5 familles.";});}
+if(checkSearch){const families=[...document.querySelectorAll(".family-card")];checkSearch.addEventListener("input",()=>{const q=checkSearch.value.trim().toLocaleLowerCase("fr");let shown=0;families.forEach(card=>{const visible=card.textContent.toLocaleLowerCase("fr").includes(q);card.hidden=!visible;if(visible)shown++});checkSearchResult.textContent=q?(shown+" famille"+(shown>1?"s":"")+" correspondante"+(shown>1?"s":"")+" à la recherche"):"73 identifiants répartis dans 5 familles.";});}
+const commandSearch=document.getElementById("commandSearch"),commandSearchResult=document.getElementById("commandSearchResult");
+if(commandSearch){const rows=[...document.querySelectorAll(".command-row")];commandSearchResult.textContent=rows.length+" commandes documentées.";commandSearch.addEventListener("input",()=>{const q=commandSearch.value.trim().toLocaleLowerCase("fr");let visible=0;rows.forEach(row=>{const match=row.textContent.toLocaleLowerCase("fr").includes(q);row.hidden=!match;if(match)visible++});commandSearchResult.textContent=q?(visible+" commande"+(visible>1?"s":"")+" correspondante"+(visible>1?"s":"")):(rows.length+" commandes documentées.");});}
 let queued=false;addEventListener("scroll",()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";header.classList.toggle("scrolled",scrollY>20);topBtn.classList.toggle("show",scrollY>500);queued=false})},{passive:true});
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.1});
