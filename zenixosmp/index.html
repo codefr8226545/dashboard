@@ -246,6 +246,35 @@
     [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
     [data-reveal].visible { opacity: 1; transform: translateY(0); }
     .delay-1 { transition-delay: .08s; } .delay-2 { transition-delay: .16s; } .delay-3 { transition-delay: .24s; }
+
+    .economy-grid { display:grid; grid-template-columns:1.08fr 1fr 1fr; gap:14px; }
+    .economy-card { position:relative; overflow:hidden; min-height:270px; padding:25px; border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(20,32,12,.9),rgba(10,16,7,.95)); transition:transform .25s,border-color .25s,box-shadow .25s; }
+    .economy-card:hover { transform:translateY(-5px); border-color:var(--line-strong); box-shadow:0 20px 42px rgba(0,0,0,.24); }
+    .economy-card:after { content:""; position:absolute; width:170px; height:170px; right:-80px; top:-90px; border-radius:50%; background:rgba(166,245,66,.11); filter:blur(32px); pointer-events:none; }
+    .economy-featured { border-color:rgba(166,245,66,.29); background:linear-gradient(145deg,rgba(35,58,18,.9),rgba(10,16,7,.95)); }
+    .economy-icon { position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(166,245,66,.23); border-radius:12px; color:var(--lime); background:rgba(166,245,66,.08); font-size:20px; }
+    .economy-command { position:relative; z-index:1; margin-top:19px; color:var(--lime); font:10px "DM Mono",monospace; letter-spacing:.14em; }
+    .economy-card h3 { position:relative; z-index:1; margin:9px 0 8px; font-size:18px; }
+    .economy-card p { position:relative; z-index:1; margin:0; color:var(--muted); font-size:12px; line-height:1.85; }
+    .economy-card code { padding:3px 6px; border:1px solid rgba(166,245,66,.2); border-radius:5px; color:#d5ff9e; background:rgba(166,245,66,.07); font:11px "DM Mono",monospace; }
+    .economy-tag { position:relative; z-index:1; display:inline-block; margin-top:18px; padding:6px 9px; border:1px solid rgba(166,245,66,.18); border-radius:7px; color:#c8e9ae; background:rgba(166,245,66,.055); font:9px "DM Mono",monospace; }
+    .no-shop-note { display:flex; align-items:flex-start; gap:15px; margin-top:14px; padding:19px 21px; border:1px solid rgba(166,245,66,.23); border-radius:14px; background:linear-gradient(100deg,rgba(166,245,66,.09),rgba(17,27,11,.78)); }
+    .no-shop-mark { display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px; border:1px solid rgba(166,245,66,.3); border-radius:9px; color:var(--lime); font:20px "DM Mono",monospace; }
+    .no-shop-note strong { display:block; color:#e7f6d8; font-size:13px; }
+    .no-shop-note p { margin:4px 0 0; color:var(--muted); font-size:11px; line-height:1.75; }
+    .staff-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; max-width:900px; }
+    .staff-card { position:relative; display:flex; align-items:center; gap:17px; min-height:132px; padding:22px; border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(20,32,12,.9),rgba(10,16,7,.95)); transition:transform .25s,border-color .25s; }
+    .staff-card:hover { transform:translateY(-4px); border-color:var(--line-strong); }
+    .staff-avatar { display:grid; place-items:center; flex:0 0 58px; width:58px; height:58px; border:1px solid rgba(166,245,66,.35); border-radius:17px; color:#0a1205; background:linear-gradient(145deg,#c7ff70,#72cd36); box-shadow:0 0 28px rgba(166,245,66,.12); font-size:23px; font-weight:700; }
+    .staff-avatar-muted { color:#b8c5a9; border-color:var(--line); background:rgba(255,255,255,.035); box-shadow:none; }
+    .staff-info { min-width:0; }
+    .staff-role { color:var(--lime); font:9px "DM Mono",monospace; letter-spacing:.17em; }
+    .staff-info h3 { margin:5px 0 3px; color:#edf5e6; font-size:17px; }
+    .staff-info p { margin:0; color:var(--muted); font-size:11px; line-height:1.7; }
+    .staff-crown { position:absolute; top:19px; right:19px; color:var(--lime); font-size:16px; }
+    .staff-open { border-style:dashed; background:rgba(17,27,11,.48); }
+    .staff-footnote { margin:14px 0 0; color:var(--muted-2); font:10px "DM Mono",monospace; }
+
     @media (max-width: 950px) {
       .hero { grid-template-columns: 1fr; gap: 10px; min-height: auto; padding-top: 140px; }
       .hero-art { min-height: 430px; }
@@ -253,6 +282,10 @@
       .rules-layout { grid-template-columns: 1fr; gap: 22px; }
       .rules-intro { position: static; }
       .realm-band { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 950px) {
+      .economy-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .economy-featured { grid-column:1/-1; }
     }
     @media (max-width: 760px) {
       .wrap { width: min(var(--max), calc(100% - 34px)); }
@@ -265,6 +298,9 @@
       h1 { font-size: clamp(43px, 12vw, 65px); letter-spacing: -3px; }
       section { padding: 76px 0; }
       .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .economy-grid { grid-template-columns:1fr; }
+      .economy-featured { grid-column:auto; }
+      .staff-grid { grid-template-columns:1fr; }
       .join-shell { padding: 27px 20px; }
       .join-grid { grid-template-columns: 1fr; }
       .closing { padding-bottom: 75px; }
@@ -311,6 +347,8 @@
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
         <a href="#univers">L'univers</a>
         <a href="#gameplay">Gameplay</a>
+        <a href="#economie">Économie</a>
+        <a href="#staff">Staff</a>
         <a href="#regles">Règles</a>
         <a href="#faq">FAQ</a>
         <a class="nav-cta" href="#rejoindre">Rejoindre le serveur <span aria-hidden="true">↗</span></a>
@@ -437,6 +475,43 @@
       </div>
     </section>
 
+    <section id="economie">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="kicker">03 — Économie 100 % farm</div>
+          <h2>Tout se mérite.<br><span class="gradient">Rien ne sort d'un /shop.</span></h2>
+          <p class="section-desc">L'économie de ZenixOSMP repose sur les ressources récoltées par les joueurs. Pas de boutique serveur avec des objets à acheter : il faut farmer, produire et échanger pour faire évoluer son équipement et sa richesse.</p>
+        </div>
+        <div class="economy-grid">
+          <article class="economy-card economy-featured" data-reveal>
+            <div class="economy-icon" aria-hidden="true">⛏</div>
+            <div class="economy-command">LA BASE DE L'ÉCONOMIE</div>
+            <h3>Tout commence par le farm</h3>
+            <p>Les ressources viennent du travail des joueurs : miner, récolter, explorer et produire. La progression économique dépend de ce que la communauté récupère réellement en jeu.</p>
+            <span class="economy-tag">Ressources récoltées en jeu</span>
+          </article>
+          <article class="economy-card" data-reveal>
+            <div class="economy-icon" aria-hidden="true">▤</div>
+            <div class="economy-command">/sell</div>
+            <h3>Vendre ses ressources</h3>
+            <p>Utilise <code>/sell</code> pour vendre les objets et ressources que tu as farmés, et transformer tes récoltes en monnaie.</p>
+            <span class="economy-tag">Récolter → vendre</span>
+          </article>
+          <article class="economy-card" data-reveal>
+            <div class="economy-icon" aria-hidden="true">⇄</div>
+            <div class="economy-command">/ah</div>
+            <h3>L'hôtel des ventes</h3>
+            <p>Avec <code>/ah</code>, mets tes objets en vente et échange avec les autres joueurs. L'hôtel des ventes fait circuler les ressources dans l'économie communautaire.</p>
+            <span class="economy-tag">Marché entre joueurs</span>
+          </article>
+        </div>
+        <div class="no-shop-note" data-reveal>
+          <span class="no-shop-mark">×</span>
+          <div><strong>Aucune commande /shop</strong><p>Il n'existe pas de boutique serveur pour acheter directement des ressources. Pour obtenir des objets, il faut les farmer ou les acheter auprès d'autres joueurs via l'hôtel des ventes.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap" aria-label="Les fondations de ZenixOSMP">
       <div class="realm-band" data-reveal>
         <div class="realm-copy">
@@ -483,11 +558,41 @@
       </div>
     </section>
 
+    <section id="staff">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="kicker">05 — L'équipe ZenixOSMP</div>
+          <h2>Une équipe présente<br><span class="gradient">pour la communauté.</span></h2>
+          <p class="section-desc">Le staff veille au bon déroulement du serveur, accompagne les joueurs et fait respecter les règles. Voici les rôles actuellement confirmés.</p>
+        </div>
+        <div class="staff-grid">
+          <article class="staff-card" data-reveal>
+            <div class="staff-avatar" aria-hidden="true">N</div>
+            <div class="staff-info">
+              <span class="staff-role">OWNER</span>
+              <h3>Neiliv</h3>
+              <p>Responsable du serveur et de son développement.</p>
+            </div>
+            <span class="staff-crown" aria-label="Owner">✦</span>
+          </article>
+          <article class="staff-card staff-open" data-reveal>
+            <div class="staff-avatar staff-avatar-muted" aria-hidden="true">+</div>
+            <div class="staff-info">
+              <span class="staff-role">ÉQUIPE STAFF</span>
+              <h3>D'autres membres bientôt</h3>
+              <p>Les autres membres seront ajoutés ici lorsque leurs rôles seront confirmés.</p>
+            </div>
+          </article>
+        </div>
+        <p class="staff-footnote">La liste est mise à jour au fil des évolutions de l'équipe.</p>
+      </div>
+    </section>
+
     <section id="rejoindre">
       <div class="wrap">
         <div class="join-shell" data-reveal>
           <div class="join-head">
-            <div class="kicker">04 — Rejoindre ZenixOSMP</div>
+            <div class="kicker">06 — Rejoindre ZenixOSMP</div>
             <h2>Prêt à entrer dans <span class="gradient">l'aventure ?</span></h2>
             <p>Ajoute le serveur à ta liste multijoueur, connecte-toi et commence à bâtir ton histoire.</p>
           </div>
@@ -516,7 +621,7 @@
     <section id="faq">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <div class="kicker">05 — Questions fréquentes</div>
+          <div class="kicker">07 — Questions fréquentes</div>
           <h2>Avant de <span class="gradient">nous rejoindre.</span></h2>
           <p class="section-desc">Quelques repères pour commencer ton aventure sur ZenixOSMP.</p>
         </div>
@@ -561,6 +666,8 @@
       <a class="footer-brand" href="#accueil"><img src="../1794762115420-b15dab74fe28587b.png" alt=""> ZenixOSMP <span style="color:#708161;font-weight:400">· Civilizations SMP</span></a>
       <div class="footer-links">
         <a href="#univers">Le serveur</a>
+        <a href="#economie">Économie</a>
+        <a href="#staff">Staff</a>
         <a href="#regles">Règlement</a>
         <a href="https://discord.gg/vTJjEGhUUN" target="_blank" rel="noopener noreferrer">Discord ↗</a>
       </div>
