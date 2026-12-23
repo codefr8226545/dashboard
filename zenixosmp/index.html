@@ -263,6 +263,22 @@
     .no-shop-note strong { display:block; color:#e7f6d8; font-size:13px; }
     .no-shop-note p { margin:4px 0 0; color:var(--muted); font-size:11px; line-height:1.75; }
     .staff-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; max-width:900px; }
+
+    .staff-groups { display:grid; gap:34px; }
+    .staff-grade { position:relative; }
+    .staff-grade-heading { display:flex; align-items:center; gap:18px; margin-bottom:15px; }
+    .staff-grade-heading > div { flex:0 0 auto; }
+    .staff-grade-heading h3 { margin:3px 0 0; color:#edf5e6; font-size:21px; letter-spacing:-.6px; }
+    .staff-grade-kicker { color:var(--lime); font:9px "DM Mono",monospace; letter-spacing:.19em; }
+    .staff-grade-count { display:flex; align-items:center; gap:12px; color:var(--muted-2); font:9px "DM Mono",monospace; letter-spacing:.1em; white-space:nowrap; }
+    .staff-grade-count::before { content:""; display:block; width:clamp(35px,8vw,95px); height:1px; background:linear-gradient(90deg,var(--line-strong),transparent); }
+    .staff-grid-single { grid-template-columns:minmax(0,1fr); max-width:560px; }
+    .staff-owner { border-color:rgba(166,245,66,.26); background:linear-gradient(115deg,rgba(31,49,16,.95),rgba(10,16,7,.96)); }
+    .staff-owner .staff-avatar { border-color:rgba(205,255,140,.55); box-shadow:0 0 32px rgba(166,245,66,.17); }
+    .staff-card { min-height:125px; }
+    .staff-card::after { content:""; position:absolute; right:-46px; bottom:-82px; width:145px; height:145px; border-radius:50%; background:rgba(166,245,66,.07); filter:blur(31px); pointer-events:none; }
+    .staff-info h3 { letter-spacing:-.3px; }
+
     .staff-card { position:relative; display:flex; align-items:center; gap:17px; min-height:132px; padding:22px; border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(20,32,12,.9),rgba(10,16,7,.95)); transition:transform .25s,border-color .25s; }
     .staff-card:hover { transform:translateY(-4px); border-color:var(--line-strong); }
     .staff-avatar { display:grid; place-items:center; flex:0 0 58px; width:58px; height:58px; border:1px solid rgba(166,245,66,.35); border-radius:17px; color:#0a1205; background:linear-gradient(145deg,#c7ff70,#72cd36); box-shadow:0 0 28px rgba(166,245,66,.12); font-size:23px; font-weight:700; }
@@ -562,54 +578,90 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div class="kicker">05 — L'équipe ZenixOSMP</div>
-          <h2>Une équipe présente<br><span class="gradient">pour la communauté.</span></h2>
-          <p class="section-desc">Le staff veille au bon déroulement du serveur, accompagne les joueurs et fait respecter les règles. Voici les rôles actuellement confirmés.</p>
+          <h2>Les personnes derrière<br><span class="gradient">la communauté.</span></h2>
+          <p class="section-desc">Chaque grade possède son espace dédié. Voici les membres de l'équipe ZenixOSMP et leurs responsabilités.</p>
         </div>
-        <div class="staff-grid">
-          <article class="staff-card" data-reveal>
-            <div class="staff-avatar" aria-hidden="true">N</div>
-            <div class="staff-info">
-              <span class="staff-role">OWNER</span>
-              <h3>Neiliv</h3>
-              <p>Responsable du serveur et de son développement.</p>
+
+        <div class="staff-groups">
+          <div class="staff-grade" data-reveal>
+            <div class="staff-grade-heading">
+              <div><span class="staff-grade-kicker">DIRECTION</span><h3>Owners</h3></div>
+              <span class="staff-grade-count">02 MEMBRES</span>
             </div>
-            <span class="staff-crown" aria-label="Owner">✦</span>
-          </article>
-          <article class="staff-card" data-reveal>
-            <div class="staff-avatar" aria-hidden="true">L</div>
-            <div class="staff-info">
-              <span class="staff-role">OWNER</span>
-              <h3>Lousa_</h3>
-              <p>Co-owner de ZenixOSMP.</p>
+            <div class="staff-grid">
+              <article class="staff-card staff-owner">
+                <div class="staff-avatar" aria-hidden="true">N</div>
+                <div class="staff-info">
+                  <span class="staff-role">OWNER</span>
+                  <h3>Neiliv</h3>
+                  <p>Direction du serveur et développement du projet.</p>
+                </div>
+                <span class="staff-crown" aria-label="Owner">✦</span>
+              </article>
+              <article class="staff-card staff-owner">
+                <div class="staff-avatar" aria-hidden="true">L</div>
+                <div class="staff-info">
+                  <span class="staff-role">OWNER</span>
+                  <h3>Lousa_</h3>
+                  <p>Direction et gestion de ZenixOSMP.</p>
+                </div>
+                <span class="staff-crown" aria-label="Owner">✦</span>
+              </article>
             </div>
-            <span class="staff-crown" aria-label="Owner">✦</span>
-          </article>
-          <article class="staff-card" data-reveal>
-            <div class="staff-avatar" aria-hidden="true">B</div>
-            <div class="staff-info">
-              <span class="staff-role">ADMIN</span>
-              <h3>Baby Furty</h3>
-              <p>Administration et gestion du serveur.</p>
+          </div>
+
+          <div class="staff-grade" data-reveal>
+            <div class="staff-grade-heading">
+              <div><span class="staff-grade-kicker">ADMINISTRATION</span><h3>Admin</h3></div>
+              <span class="staff-grade-count">01 MEMBRE</span>
             </div>
-          </article>
-          <article class="staff-card" data-reveal>
-            <div class="staff-avatar" aria-hidden="true">P</div>
-            <div class="staff-info">
-              <span class="staff-role">RESPONSABLE</span>
-              <h3>PikaShogun74</h3>
-              <p>Responsable de l'équipe et du suivi communautaire.</p>
+            <div class="staff-grid staff-grid-single">
+              <article class="staff-card">
+                <div class="staff-avatar" aria-hidden="true">B</div>
+                <div class="staff-info">
+                  <span class="staff-role">ADMIN</span>
+                  <h3>Baby Furty</h3>
+                  <p>Administration et gestion du serveur.</p>
+                </div>
+              </article>
             </div>
-          </article>
-          <article class="staff-card" data-reveal>
-            <div class="staff-avatar" aria-hidden="true">X</div>
-            <div class="staff-info">
-              <span class="staff-role">MODÉRATEUR</span>
-              <h3>Xaxa_</h3>
-              <p>Modération et accompagnement des joueurs.</p>
+          </div>
+
+          <div class="staff-grade" data-reveal>
+            <div class="staff-grade-heading">
+              <div><span class="staff-grade-kicker">ENCADREMENT</span><h3>Responsable</h3></div>
+              <span class="staff-grade-count">01 MEMBRE</span>
             </div>
-          </article>
+            <div class="staff-grid staff-grid-single">
+              <article class="staff-card">
+                <div class="staff-avatar" aria-hidden="true">P</div>
+                <div class="staff-info">
+                  <span class="staff-role">RESPONSABLE</span>
+                  <h3>PikaShogun74</h3>
+                  <p>Responsable de l'équipe et du suivi communautaire.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="staff-grade" data-reveal>
+            <div class="staff-grade-heading">
+              <div><span class="staff-grade-kicker">MODÉRATION</span><h3>Modérateurs</h3></div>
+              <span class="staff-grade-count">01 MEMBRE</span>
+            </div>
+            <div class="staff-grid staff-grid-single">
+              <article class="staff-card">
+                <div class="staff-avatar" aria-hidden="true">X</div>
+                <div class="staff-info">
+                  <span class="staff-role">MODÉRATEUR</span>
+                  <h3>Xaxa_</h3>
+                  <p>Modération et accompagnement des joueurs.</p>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
-        <p class="staff-footnote">La liste est mise à jour au fil des évolutions de l'équipe.</p>
+        <p class="staff-footnote">La composition du staff est susceptible d'évoluer avec la communauté.</p>
       </div>
     </section>
 
