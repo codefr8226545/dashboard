@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1005">
+  <meta name="description" content="ZenixOSMP — un serveur Civilizations SMP Minecraft. Forme ton royaume, développe ton territoire, crée des alliances et rejoins l'aventure sur Java et Bedrock.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZenixOSMP — Bâtis ton empire">
+  <meta property="og:description" content="Civilizations SMP · Royaumes · Territoires · Alliances · Java & Bedrock">
+  <meta property="og:image" content="https://codefr8226545.github.io/dashboard/1794762115420-b15dab74fe28587b.png">
+  <title>ZenixOSMP — Bâtis ton empire</title>
+  <link rel="icon" type="image/png" href="../1794762115420-b15dab74fe28587b.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d05;
+      --bg-soft: #0c1408;
+      --panel: rgba(17, 27, 11, .76);
+      --panel-solid: #111b0b;
+      --panel-light: #172512;
+      --text: #f3f6eb;
+      --muted: #a4b096;
+      --muted-2: #758568;
+      --line: rgba(173, 255, 75, .15);
+      --line-strong: rgba(173, 255, 75, .32);
+      --lime: #a6f542;
+      --lime-bright: #c5ff57;
+      --green: #55c52e;
+      --green-dark: #183c13;
+      --black: #050803;
+      --max: 1180px;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 9% 8%, rgba(121, 255, 44, .14), transparent 31%),
+        radial-gradient(ellipse at 92% 21%, rgba(83, 190, 39, .105), transparent 30%),
+        radial-gradient(ellipse at 52% 72%, rgba(167, 245, 66, .065), transparent 40%),
+        linear-gradient(rgba(167, 245, 66, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 245, 66, .035) 1px, transparent 1px),
+        #080d05;
+      background-size: auto, auto, auto, 76px 76px, 76px 76px, auto;
+      animation: ambient 24s ease-in-out infinite alternate;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .14;
+      background-image:
+        repeating-linear-gradient(132deg, transparent 0 170px, rgba(190, 255, 94, .08) 171px, transparent 172px 340px),
+        radial-gradient(circle at 20% 30%, rgba(195,255,90,.07) 0 1px, transparent 2px);
+      background-size: auto, 34px 34px;
+      mask-image: linear-gradient(to bottom, #000, transparent 88%);
+    }
+    @keyframes ambient { from { filter: hue-rotate(-5deg); opacity: .78; } to { filter: hue-rotate(7deg); opacity: 1; } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(166,245,66,0); } }
+    @keyframes shine { 0%,100% { background-position: 0 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes scan { 0% { transform: translateY(-130%); } 55%,100% { transform: translateY(460%); } }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { color: #071003; background: var(--lime); }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .progress { position: fixed; inset: 0 auto auto 0; z-index: 80; height: 3px; width: 0; background: linear-gradient(90deg, var(--green), var(--lime-bright)); box-shadow: 0 0 18px rgba(166,245,66,.65); }
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: 78px;
+      border-bottom: 1px solid transparent;
+      transition: background .25s ease, border-color .25s ease;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .topbar.scrolled { background: rgba(7, 12, 4, .86); border-color: var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo { width: 43px; height: 43px; flex: 0 0 43px; overflow: hidden; border-radius: 12px; border: 1px solid rgba(198,255,107,.42); box-shadow: 0 0 26px rgba(166,245,66,.17); background: var(--lime); }
+    .brand-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .brand-word { display: flex; flex-direction: column; line-height: 1.12; }
+    .brand-word strong { font-size: 15px; font-weight: 700; letter-spacing: -.4px; }
+    .brand-word small { margin-top: 5px; color: var(--muted-2); font: 9px "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #bdc9b0; font-size: 12px; }
+    .nav-links a:not(.nav-cta) { position: relative; transition: color .2s ease; }
+    .nav-links a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -7px; height: 1px; background: var(--lime); transition: right .22s ease; }
+    .nav-links a:not(.nav-cta):hover { color: white; }
+    .nav-links a:not(.nav-cta):hover::after { right: 0; }
+    .nav-cta { padding: 10px 15px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--lime-bright); background: rgba(166,245,66,.08); transition: .2s; }
+    .nav-cta:hover { color: var(--black); background: var(--lime); box-shadow: 0 0 26px rgba(166,245,66,.2); }
+    .menu-btn { display: none; width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: rgba(255,255,255,.035); cursor: pointer; }
+    .menu-btn span { display: block; width: 17px; height: 2px; margin: 4px auto; border-radius: 3px; background: currentColor; transition: transform .2s, opacity .2s; }
+    .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+    .hero { position: relative; display: grid; grid-template-columns: 1.07fr .93fr; align-items: center; gap: 52px; min-height: 790px; padding: 150px 0 95px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 99px; color: #d3fca4; background: rgba(87,155,35,.12); font: 10px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); animation: pulse 2s infinite; }
+    h1 { max-width: 720px; margin: 25px 0 20px; font-size: clamp(47px, 6.6vw, 82px); line-height: .99; letter-spacing: -5px; font-weight: 700; }
+    .gradient { color: transparent; background: linear-gradient(105deg, #d9ff9d 3%, var(--lime) 48%, #65cd36 100%); background-size: 180% 180%; -webkit-background-clip: text; background-clip: text; animation: shine 8s ease-in-out infinite; }
+    .hero-copy p { max-width: 600px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .hero-copy p strong { color: #e8f4dc; font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 47px; padding: 12px 17px; border: 1px solid transparent; border-radius: 11px; font-size: 12px; font-weight: 700; transition: transform .22s, box-shadow .22s, border-color .22s, background .22s; cursor: pointer; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #071003; background: linear-gradient(110deg, #b9fb60, #80dc38); box-shadow: 0 10px 32px rgba(118,208,47,.2); }
+    .btn-primary:hover { box-shadow: 0 15px 38px rgba(166,245,66,.3); }
+    .btn-ghost { border-color: var(--line-strong); color: #e3eed9; background: rgba(255,255,255,.025); }
+    .btn-ghost:hover { border-color: rgba(198,255,107,.62); background: rgba(166,245,66,.07); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 35px; color: #829275; font: 10px "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .meta-mark { color: var(--lime); font-size: 14px; }
+    .hero-art { position: relative; display: grid; place-items: center; min-height: 490px; isolation: isolate; }
+    .art-halo { position: absolute; z-index: -1; width: min(440px, 95%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(154,246,61,.19), rgba(69,140,28,.08) 44%, transparent 70%); filter: blur(4px); }
+    .orbit { position: absolute; width: 390px; height: 390px; border: 1px solid rgba(166,245,66,.2); border-radius: 50%; animation: spin 34s linear infinite; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 23px -46px; border: 1px solid rgba(166,245,66,.16); border-radius: 50%; transform: rotate(55deg); }
+    .orbit::after { inset: 52px -68px; border-color: rgba(220,255,177,.13); transform: rotate(-31deg); }
+    .orbit-dot { position: absolute; top: 49px; right: 9px; width: 11px; height: 11px; border: 2px solid #0b1306; border-radius: 50%; background: var(--lime); box-shadow: 0 0 18px var(--lime); }
+    .logo-stage { position: relative; width: min(330px, 73vw); aspect-ratio: 1; padding: 10px; border: 1px solid rgba(202,255,125,.55); border-radius: 34px; background: linear-gradient(145deg, rgba(193,255,105,.27), rgba(28,66,15,.48)); box-shadow: 0 28px 90px rgba(0,0,0,.42), 0 0 70px rgba(137,224,53,.17), inset 0 1px rgba(255,255,255,.18); transform: rotate(2deg); animation: float 7s ease-in-out infinite; }
+    .logo-stage img { display: block; width: 100%; height: 100%; border-radius: 25px; object-fit: cover; }
+    .float-tag { position: absolute; z-index: 4; display: flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid var(--line-strong); border-radius: 11px; color: #e5f3d9; background: rgba(12,21,7,.9); box-shadow: 0 15px 35px rgba(0,0,0,.32); backdrop-filter: blur(12px); font: 10px "DM Mono", monospace; }
+    .float-tag b { color: var(--lime); font-weight: 500; }
+    .tag-top { top: 61px; right: -3px; }
+    .tag-bottom { left: -13px; bottom: 69px; }
+    .hero-watermark { position: absolute; right: -12%; bottom: 5%; z-index: -2; color: rgba(178,255,90,.025); font-size: clamp(130px, 22vw, 290px); font-weight: 700; letter-spacing: -.12em; user-select: none; }
+    .ticker { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(13,21,8,.78); }
+    .ticker-track { display: flex; width: max-content; gap: 26px; padding: 14px 0; color: #a4b593; font: 10px "DM Mono", monospace; letter-spacing: .17em; text-transform: uppercase; animation: ticker 34s linear infinite; }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 26px; }
+    .ticker-track i { color: var(--lime); font-style: normal; font-size: 15px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    section { padding: 102px 0; }
+    .section-head { max-width: 710px; margin-bottom: 40px; }
+    .kicker { color: var(--lime); font: 10px "DM Mono", monospace; letter-spacing: .2em; text-transform: uppercase; }
+    h2 { margin: 13px 0 14px; font-size: clamp(32px, 4.5vw, 51px); line-height: 1.08; letter-spacing: -2.6px; }
+    .section-desc { max-width: 640px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 18px; align-items: stretch; }
+    .about-panel { position: relative; overflow: hidden; padding: 29px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(22,35,13,.9), rgba(10,17,7,.9)); }
+    .about-panel::after { content: ""; position: absolute; width: 230px; height: 230px; right: -95px; bottom: -135px; border-radius: 50%; background: rgba(153,238,61,.12); filter: blur(35px); pointer-events: none; }
+    .about-panel h3 { position: relative; z-index: 1; margin: 0 0 13px; font-size: 23px; letter-spacing: -.8px; }
+    .about-panel p { position: relative; z-index: 1; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .about-panel p + p { margin-top: 12px; }
+    .about-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .about-tags span { padding: 7px 10px; border: 1px solid rgba(166,245,66,.18); border-radius: 7px; color: #cceaa9; background: rgba(166,245,66,.055); font: 9px "DM Mono", monospace; }
+    .about-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    .mini-card { position: relative; overflow: hidden; min-height: 166px; padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, rgba(20,32,12,.87), rgba(10,16,7,.94)); transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .mini-card:hover { transform: translateY(-5px); border-color: var(--line-strong); box-shadow: 0 18px 34px rgba(0,0,0,.2); }
+    .mini-card::before { content: ""; position: absolute; top: -55px; right: -45px; width: 140px; height: 140px; border-radius: 50%; background: rgba(166,245,66,.1); filter: blur(27px); }
+    .mini-icon { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(166,245,66,.2); border-radius: 11px; color: var(--lime); background: rgba(166,245,66,.08); font-size: 17px; }
+    .mini-card h3 { position: relative; margin: 15px 0 6px; font-size: 15px; }
+    .mini-card p { position: relative; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { position: relative; overflow: hidden; min-height: 225px; padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, rgba(20,32,12,.88), rgba(10,16,7,.94)); transition: transform .25s, border-color .25s, background .25s; }
+    .feature:hover { transform: translateY(-5px); border-color: var(--line-strong); background: linear-gradient(145deg, rgba(28,46,16,.91), rgba(10,16,7,.96)); }
+    .feature::before { content: ""; position: absolute; right: -68px; top: -95px; width: 185px; height: 185px; border-radius: 50%; background: rgba(166,245,66,.105); filter: blur(36px); transition: .3s; }
+    .feature:hover::before { background: rgba(166,245,66,.19); }
+    .feature-top { position: relative; display: flex; align-items: center; justify-content: space-between; }
+    .feature-icon { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid rgba(166,245,66,.23); border-radius: 12px; color: var(--lime); background: rgba(166,245,66,.08); font-size: 18px; }
+    .feature-index { color: #708161; font: 10px "DM Mono", monospace; }
+    .feature h3 { position: relative; margin: 23px 0 8px; font-size: 17px; letter-spacing: -.3px; }
+    .feature p { position: relative; max-width: 340px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .realm-band { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; gap: 35px; align-items: center; padding: 38px; border: 1px solid rgba(166,245,66,.23); border-radius: 22px; background: radial-gradient(ellipse at 100% 0%, rgba(115,201,43,.16), transparent 45%), linear-gradient(125deg, rgba(22,37,13,.91), rgba(10,17,7,.94)); }
+    .realm-band::after { content: "Z"; position: absolute; right: 20px; bottom: -145px; color: rgba(198,255,107,.035); font-size: 380px; font-weight: 700; line-height: 1; pointer-events: none; }
+    .realm-copy, .realm-list { position: relative; z-index: 1; }
+    .realm-copy h2 { max-width: 520px; }
+    .realm-copy p { max-width: 560px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .realm-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .realm-item { padding: 16px; border: 1px solid rgba(166,245,66,.17); border-radius: 12px; background: rgba(5,10,3,.44); }
+    .realm-item b { display: block; color: #e6f4d8; font-size: 12px; }
+    .realm-item span { display: block; margin-top: 4px; color: #92a582; font-size: 10px; }
+    .rules-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 30px; align-items: start; }
+    .rules-intro { position: sticky; top: 110px; }
+    .rules-intro p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .rules-list { display: grid; gap: 11px; }
+    .rule { display: grid; grid-template-columns: 43px 1fr; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgba(20,31,12,.85), rgba(10,16,7,.91)); transition: border-color .2s, transform .2s; }
+    .rule:hover { transform: translateX(4px); border-color: var(--line-strong); }
+    .rule-number { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(166,245,66,.24); border-radius: 11px; color: var(--lime); background: rgba(166,245,66,.07); font: 11px "DM Mono", monospace; }
+    .rule h3 { margin: 0 0 5px; font-size: 14px; }
+    .rule p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .rule strong { color: #e5f7d1; font-weight: 600; }
+    .join-shell { position: relative; overflow: hidden; padding: 42px; border: 1px solid rgba(166,245,66,.25); border-radius: 23px; background: radial-gradient(ellipse at 12% 0%, rgba(166,245,66,.15), transparent 40%), radial-gradient(ellipse at 100% 100%, rgba(64,160,40,.12), transparent 42%), rgba(13,21,8,.9); }
+    .join-shell::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .25; background: linear-gradient(120deg, transparent 40%, rgba(198,255,107,.08) 50%, transparent 60%); transform: translateX(-100%); animation: sweep 9s ease-in-out infinite; }
+    @keyframes sweep { 0%,60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .join-head { position: relative; z-index: 1; max-width: 650px; margin-bottom: 28px; }
+    .join-head h2 { margin-bottom: 10px; }
+    .join-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .join-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 15px; }
+    .ip-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 204px; padding: 22px; border: 1px solid rgba(200,255,133,.25); border-radius: 16px; background: rgba(5,10,3,.58); }
+    .ip-label { color: #9fb38c; font: 9px "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+    .ip-value { display: block; margin: 11px 0 17px; color: var(--lime-bright); font: 700 clamp(19px, 3vw, 29px) "DM Mono", monospace; letter-spacing: -.7px; overflow-wrap: anywhere; }
+    .copy-btn { width: fit-content; }
+    .copy-status { min-height: 18px; margin-top: 8px; color: #b6f77c; font: 10px "DM Mono", monospace; }
+    .join-steps { display: grid; gap: 10px; }
+    .join-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(5,10,3,.36); }
+    .step-num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: #071003; background: var(--lime); font: 700 11px "DM Mono", monospace; }
+    .join-step b { display: block; margin-bottom: 2px; color: #e8f2df; font-size: 11px; }
+    .join-step span { display: block; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .crossplay-note { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 13px 15px; border: 1px solid rgba(166,245,66,.16); border-radius: 12px; color: #c6d6b8; background: rgba(166,245,66,.045); font-size: 11px; }
+    .crossplay-note b { color: var(--lime); }
+    .faq-list { display: grid; gap: 10px; max-width: 850px; }
+    details.faq { border: 1px solid var(--line); border-radius: 13px; background: rgba(17,27,11,.72); }
+    details.faq[open] { border-color: var(--line-strong); }
+    details.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 17px 19px; color: #e8f2df; font-size: 12px; font-weight: 600; cursor: pointer; list-style: none; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; color: var(--lime); font: 19px "DM Mono", monospace; transition: transform .2s; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin: 0; padding: 0 19px 18px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .closing { padding: 20px 0 105px; }
+    .closing-panel { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 29px 32px; border: 1px solid rgba(166,245,66,.2); border-radius: 18px; background: linear-gradient(110deg, rgba(27,45,14,.9), rgba(11,18,7,.94)); }
+    .closing-panel::after { content: ""; position: absolute; top: -90px; right: 12%; width: 200px; height: 200px; border-radius: 50%; background: rgba(166,245,66,.1); filter: blur(42px); }
+    .closing-copy { position: relative; z-index: 1; }
+    .closing-copy h2 { margin: 0 0 5px; font-size: clamp(22px, 3vw, 30px); }
+    .closing-copy p { margin: 0; color: var(--muted); font-size: 12px; }
+    .closing-panel .btn { position: relative; z-index: 1; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 30px; color: #758569; font: 10px "DM Mono", monospace; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: #dbe8ce; font: 700 11px "Space Grotesk", sans-serif; }
+    .footer-brand img { width: 27px; height: 27px; border-radius: 7px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 17px; }
+    .footer-links a:hover { color: var(--lime); }
+    .back-top { position: fixed; right: 22px; bottom: 22px; z-index: 30; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid var(--line-strong); border-radius: 13px; color: var(--lime); background: rgba(11,18,7,.88); backdrop-filter: blur(12px); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: .2s; }
+    .back-top.show { opacity: 1; pointer-events: auto; transform: none; }
+    [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+    [data-reveal].visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .08s; } .delay-2 { transition-delay: .16s; } .delay-3 { transition-delay: .24s; }
+    @media (max-width: 950px) {
+      .hero { grid-template-columns: 1fr; gap: 10px; min-height: auto; padding-top: 140px; }
+      .hero-art { min-height: 430px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .rules-layout { grid-template-columns: 1fr; gap: 22px; }
+      .rules-intro { position: static; }
+      .realm-band { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      .topbar { height: 70px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 69px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 15px; padding: 20px 24px 24px; border-bottom: 1px solid var(--line); background: rgba(7,12,4,.97); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 4px 0; }
+      .nav-links .nav-cta { text-align: center; }
+      h1 { font-size: clamp(43px, 12vw, 65px); letter-spacing: -3px; }
+      section { padding: 76px 0; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .join-shell { padding: 27px 20px; }
+      .join-grid { grid-template-columns: 1fr; }
+      .closing { padding-bottom: 75px; }
+    }
+    @media (max-width: 540px) {
+      .hero { padding-top: 120px; }
+      .hero-copy p { font-size: 14px; }
+      .hero-meta { gap: 11px; }
+      .hero-art { min-height: 350px; }
+      .orbit { width: 285px; height: 285px; }
+      .logo-stage { width: min(255px, 72vw); border-radius: 27px; }
+      .logo-stage img { border-radius: 19px; }
+      .tag-top { top: 23px; right: -4px; }
+      .tag-bottom { left: -4px; bottom: 27px; }
+      .features-grid, .about-cards { grid-template-columns: 1fr; }
+      .mini-card { min-height: 140px; }
+      .realm-band { padding: 25px 20px; }
+      .realm-list { grid-template-columns: 1fr 1fr; }
+      .rule { grid-template-columns: 37px 1fr; gap: 12px; padding: 16px; }
+      .rule-number { width: 36px; height: 36px; }
+      .ip-card { min-height: 185px; padding: 18px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+      .closing-panel { padding: 24px 21px; }
+      .closing-panel .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      body::before { animation: none !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="topbar" id="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="ZenixOSMP, accueil">
+        <span class="brand-logo"><img src="../1794762115420-b15dab74fe28587b.png" alt=""></span>
+        <span class="brand-word"><strong>ZenixOSMP</strong><small>Civilizations SMP</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#univers">L'univers</a>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#regles">Règles</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#rejoindre">Rejoindre le serveur <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="accueil">
+      <div class="hero-copy" data-reveal>
+        <div class="eyebrow"><span class="pulse"></span> Minecraft · Civilizations SMP</div>
+        <h1>Un monde à bâtir.<br>Un empire à <span class="gradient">forger.</span></h1>
+        <p>Bienvenue sur <strong>ZenixOSMP</strong>, un serveur où chaque territoire peut devenir le cœur d'une civilisation. Développe ton royaume, noue des alliances et écris ta propre histoire avec la communauté.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rejoindre">Rejoindre l'aventure <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="#univers">Découvrir le serveur <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="meta-mark">✦</i> Royaumes & territoires</span>
+          <span><i class="meta-mark">✦</i> Java & Bedrock</span>
+          <span><i class="meta-mark">✦</i> Communauté SMP</span>
+        </div>
+      </div>
+      <div class="hero-art" data-reveal>
+        <div class="art-halo"></div>
+        <div class="orbit"><span class="orbit-dot"></span></div>
+        <div class="logo-stage">
+          <img src="../1794762115420-b15dab74fe28587b.png" alt="Logo officiel ZenixOSMP">
+        </div>
+        <div class="float-tag tag-top"><b>01 /</b> CHOISIS TON ROYAUME</div>
+        <div class="float-tag tag-bottom"><b>✦</b> ÉCRIS TON HISTOIRE</div>
+        <div class="hero-watermark" aria-hidden="true">ZENIX</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Les piliers de ZenixOSMP">
+      <div class="ticker-track" aria-hidden="true">
+        <span>ROYAUMES <i>✦</i> TERRITOIRES <i>✦</i> ALLIANCES <i>✦</i> ÉCONOMIE <i>✦</i> JAVA & BEDROCK <i>✦</i></span>
+        <span>ROYAUMES <i>✦</i> TERRITOIRES <i>✦</i> ALLIANCES <i>✦</i> ÉCONOMIE <i>✦</i> JAVA & BEDROCK <i>✦</i></span>
+      </div>
+    </div>
+
+    <section id="univers">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="kicker">01 — L'univers Zenix</div>
+          <h2>Plus qu'un serveur.<br><span class="gradient">Une civilisation à construire.</span></h2>
+          <p class="section-desc">ZenixOSMP met les joueurs au centre d'un monde partagé. Chaque décision, chaque rencontre et chaque territoire contribue à faire évoluer l'histoire du serveur.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-panel" data-reveal>
+            <h3>Ta place dans le monde reste à écrire.</h3>
+            <p>Pars de rien, rassemble des joueurs autour de tes idées et donne une identité à ton groupe. Tu peux développer ton territoire, commercer, négocier et créer des relations avec les autres civilisations.</p>
+            <p>Que tu préfères bâtir tranquillement, faire prospérer ton royaume ou participer aux grandes rivalités, ton aventure se construit avec les autres.</p>
+            <div class="about-tags">
+              <span>MONDE PARTAGÉ</span><span>LIBERTÉ</span><span>PROGRESSION</span><span>COMMUNAUTÉ</span>
+            </div>
+          </article>
+          <div class="about-cards">
+            <article class="mini-card" data-reveal>
+              <div class="mini-icon" aria-hidden="true">♜</div>
+              <h3>Royaumes</h3>
+              <p>Rassemble tes alliés et donne une identité à ta civilisation.</p>
+            </article>
+            <article class="mini-card delay-1" data-reveal>
+              <div class="mini-icon" aria-hidden="true">⌖</div>
+              <h3>Territoires</h3>
+              <p>Explore le monde et développe un territoire qui te ressemble.</p>
+            </article>
+            <article class="mini-card delay-2" data-reveal>
+              <div class="mini-icon" aria-hidden="true">⇄</div>
+              <h3>Échanges</h3>
+              <p>Fais vivre le commerce et construis des relations entre groupes.</p>
+            </article>
+            <article class="mini-card delay-3" data-reveal>
+              <div class="mini-icon" aria-hidden="true">✧</div>
+              <h3>Alliances</h3>
+              <p>Négocie, coopère et fais évoluer les équilibres du serveur.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameplay">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="kicker">02 — Gameplay</div>
+          <h2>Chaque joueur peut<br><span class="gradient">laisser sa marque.</span></h2>
+          <p class="section-desc">Le gameplay s'articule autour de la survie multijoueur et de la vie des civilisations : construire, progresser, commercer et faire grandir son influence.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature" data-reveal>
+            <div class="feature-top"><span class="feature-icon" aria-hidden="true">⌂</span><span class="feature-index">01 / BUILD</span></div>
+            <h3>Construis ton royaume</h3>
+            <p>Imagine une base, développe un village ou bâtis une véritable capitale avec les membres de ton groupe.</p>
+          </article>
+          <article class="feature delay-1" data-reveal>
+            <div class="feature-top"><span class="feature-icon" aria-hidden="true">◎</span><span class="feature-index">02 / EXPLORE</span></div>
+            <h3>Explore le monde</h3>
+            <p>Pars à la découverte de nouveaux espaces et trouve les lieux qui feront grandir ton aventure.</p>
+          </article>
+          <article class="feature delay-2" data-reveal>
+            <div class="feature-top"><span class="feature-icon" aria-hidden="true">◇</span><span class="feature-index">03 / PROGRESS</span></div>
+            <h3>Fais progresser ton groupe</h3>
+            <p>Réunis des ressources, organise tes projets et donne à ta civilisation les moyens d'évoluer.</p>
+          </article>
+          <article class="feature" data-reveal>
+            <div class="feature-top"><span class="feature-icon" aria-hidden="true">⇄</span><span class="feature-index">04 / TRADE</span></div>
+            <h3>Développe le commerce</h3>
+            <p>Échange avec les autres joueurs et participe à une économie portée par la communauté.</p>
+          </article>
+          <article class="feature delay-1" data-reveal>
+            <div class="feature-top"><span class="feature-icon" aria-hidden="true">⚑</span><span class="feature-index">05 / DIPLOMACY</span></div>
+            <h3>Crée des alliances</h3>
+            <p>Choisis tes partenaires, construis des accords et fais vivre les relations entre royaumes.</p>
+          </article>
+          <article class="feature delay-2" data-reveal>
+            <div class="feature-top"><span class="feature-icon" aria-hidden="true">✦</span><span class="feature-index">06 / COMMUNITY</span></div>
+            <h3>Fais partie de l'histoire</h3>
+            <p>Rencontre d'autres joueurs, lance des projets communs et contribue à la vie de ZenixOSMP.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Les fondations de ZenixOSMP">
+      <div class="realm-band" data-reveal>
+        <div class="realm-copy">
+          <div class="kicker">Ton aventure commence ici</div>
+          <h2>Un monde vivant grâce à <span class="gradient">ses joueurs.</span></h2>
+          <p>Un royaume ne se construit pas seul. C'est l'activité de la communauté qui donne du sens aux territoires, aux échanges et aux alliances. Trouve ton rôle et participe à l'évolution du monde.</p>
+        </div>
+        <div class="realm-list">
+          <div class="realm-item"><b>Survie SMP</b><span>Un monde à explorer et développer</span></div>
+          <div class="realm-item"><b>Civilisations</b><span>Des groupes et des identités</span></div>
+          <div class="realm-item"><b>Commerce</b><span>Des échanges entre joueurs</span></div>
+          <div class="realm-item"><b>Cross-play</b><span>Java et Bedrock réunis</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="regles">
+      <div class="wrap">
+        <div class="rules-layout">
+          <div class="rules-intro" data-reveal>
+            <div class="kicker">03 — Règles du serveur</div>
+            <h2>Un monde agréable se construit <span class="gradient">ensemble.</span></h2>
+            <p>Les règles protègent les constructions, la progression et le plaisir de jeu de chacun. En rejoignant ZenixOSMP, chaque joueur s'engage à respecter la communauté.</p>
+          </div>
+          <div class="rules-list">
+            <article class="rule" data-reveal>
+              <div class="rule-number">01</div>
+              <div><h3>Respect des joueurs</h3><p>Adopte un comportement respectueux envers les autres membres. Les échanges doivent rester corrects, même en cas de désaccord.</p></div>
+            </article>
+            <article class="rule delay-1" data-reveal>
+              <div class="rule-number">02</div>
+              <div><h3>Grief interdit</h3><p>Le grief est interdit. Respecte les constructions, les bases et les ressources des autres joueurs.</p></div>
+            </article>
+            <article class="rule delay-2" data-reveal>
+              <div class="rule-number">03</div>
+              <div><h3>Triche et avantages déloyaux</h3><p>Les cheats ne sont pas autorisés. En cas d'infraction, un <strong>avertissement peut être donné avant une sanction</strong> selon la situation.</p></div>
+            </article>
+            <article class="rule delay-3" data-reveal>
+              <div class="rule-number">04</div>
+              <div><h3>Préserver l'expérience commune</h3><p>Joue de manière à ne pas gâcher l'expérience des autres et suis les consignes communiquées par l'équipe du serveur.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rejoindre">
+      <div class="wrap">
+        <div class="join-shell" data-reveal>
+          <div class="join-head">
+            <div class="kicker">04 — Rejoindre ZenixOSMP</div>
+            <h2>Prêt à entrer dans <span class="gradient">l'aventure ?</span></h2>
+            <p>Ajoute le serveur à ta liste multijoueur, connecte-toi et commence à bâtir ton histoire.</p>
+          </div>
+          <div class="join-grid">
+            <div class="ip-card">
+              <div>
+                <div class="ip-label">Adresse du serveur</div>
+                <strong class="ip-value" id="serverIp">zenixosmp.fr</strong>
+              </div>
+              <div>
+                <button class="btn btn-primary copy-btn" id="copyIp" type="button"><span aria-hidden="true">▣</span> Copier l'adresse</button>
+                <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="join-steps">
+              <div class="join-step"><span class="step-num">01</span><div><b>Ouvre Minecraft</b><span>Lance ton édition du jeu et ouvre le menu multijoueur.</span></div></div>
+              <div class="join-step"><span class="step-num">02</span><div><b>Ajoute le serveur</b><span>Entre l'adresse ci-contre dans le champ dédié.</span></div></div>
+              <div class="join-step"><span class="step-num">03</span><div><b>Rejoins ZenixOSMP</b><span>Connecte-toi, découvre le monde et commence ton aventure.</span></div></div>
+            </div>
+          </div>
+          <div class="crossplay-note"><span aria-hidden="true">✦</span><span><b>Java & Bedrock :</b> ZenixOSMP est pensé pour accueillir les joueurs des deux éditions grâce au pont de compatibilité du serveur.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="kicker">05 — Questions fréquentes</div>
+          <h2>Avant de <span class="gradient">nous rejoindre.</span></h2>
+          <p class="section-desc">Quelques repères pour commencer ton aventure sur ZenixOSMP.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq" data-reveal>
+            <summary>Le serveur accueille-t-il Java et Bedrock ?</summary>
+            <p>Oui. Le serveur utilise un système de compatibilité entre les éditions Java et Bedrock. Les paramètres de connexion peuvent différer selon l'édition utilisée.</p>
+          </details>
+          <details class="faq" data-reveal>
+            <summary>Quel est le principe de ZenixOSMP ?</summary>
+            <p>ZenixOSMP est un Civilizations SMP orienté survie, royaumes, territoires, alliances, commerce et rivalités entre groupes.</p>
+          </details>
+          <details class="faq" data-reveal>
+            <summary>Le grief est-il autorisé ?</summary>
+            <p>Non. Le grief est interdit. Les bases, constructions et ressources des joueurs doivent être respectées.</p>
+          </details>
+          <details class="faq" data-reveal>
+            <summary>Que se passe-t-il en cas de triche ?</summary>
+            <p>Les cheats sont interdits. La règle annoncée prévoit un avertissement, puis une sanction en cas d'infraction.</p>
+          </details>
+          <details class="faq" data-reveal>
+            <summary>Comment rejoindre la communauté ?</summary>
+            <p>Tu peux rejoindre le Discord officiel de ZenixOSMP pour suivre les informations de la communauté et échanger avec les autres joueurs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap closing" aria-label="Invitation à rejoindre le serveur">
+      <div class="closing-panel" data-reveal>
+        <div class="closing-copy">
+          <h2>Ton histoire commence sur ZenixOSMP.</h2>
+          <p>Un territoire, une idée, une communauté. À toi de jouer.</p>
+        </div>
+        <a class="btn btn-primary" href="https://discord.gg/vTJjEGhUUN" target="_blank" rel="noopener noreferrer">Rejoindre le Discord <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <a class="footer-brand" href="#accueil"><img src="../1794762115420-b15dab74fe28587b.png" alt=""> ZenixOSMP <span style="color:#708161;font-weight:400">· Civilizations SMP</span></a>
+      <div class="footer-links">
+        <a href="#univers">Le serveur</a>
+        <a href="#regles">Règlement</a>
+        <a href="https://discord.gg/vTJjEGhUUN" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
+      <span>© <span id="year"></span> ZenixOSMP</span>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Retour en haut">↑</button>
+
+  <script>
+    (function () {
+      "use strict";
+      const topbar = document.getElementById("topbar");
+      const progress = document.getElementById("progress");
+      const backTop = document.getElementById("backTop");
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
+      const copyBtn = document.getElementById("copyIp");
+      const copyStatus = document.getElementById("copyStatus");
+      const serverIp = document.getElementById("serverIp");
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+
+      function updateScrollUI() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+        progress.style.width = (Math.min(1, Math.max(0, ratio)) * 100) + "%";
+        topbar.classList.toggle("scrolled", window.scrollY > 24);
+        backTop.classList.toggle("show", window.scrollY > 520);
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      menuBtn.addEventListener("click", function () {
+        const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        menuBtn.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+        navLinks.classList.toggle("open", !isOpen);
+      });
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Ouvrir le menu");
+        });
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          navLinks.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Ouvrir le menu");
+        }
+      });
+      backTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      async function copyAddress() {
+        const value = serverIp.textContent.trim();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(value);
+          } else {
+            const field = document.createElement("textarea");
+            field.value = value;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand("copy");
+            field.remove();
+            if (!copied) throw new Error("Copy command unavailable");
+          }
+          copyStatus.textContent = "Adresse copiée : " + value;
+          copyBtn.innerHTML = "<span aria-hidden=\"true\">✓</span> Adresse copiée";
+        } catch (error) {
+          copyStatus.textContent = "Copie impossible. Sélectionne l'adresse manuellement.";
+        }
+      }
+      copyBtn.addEventListener("click", copyAddress);
+
+      const revealItems = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries, currentObserver) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+        revealItems.forEach(function (item) { observer.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add("visible"); });
+      }
+    })();
+  </script>
+</body>
+</html>
