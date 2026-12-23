@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1005">
-  <meta name="description" content="ZenixOSMP — un serveur Civilizations SMP Minecraft. Forme ton royaume, développe ton territoire, crée des alliances et rejoins l'aventure sur Java et Bedrock.">
+  <meta name="description" content="ZenixOSMP — serveur Minecraft de survie économique PvP, inspiré des serveurs de type DonutSMP. Farm, vends avec /sell et échange avec /ah, sur Java et Bedrock.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ZenixOSMP — Bâtis ton empire">
-  <meta property="og:description" content="Civilizations SMP · Royaumes · Territoires · Alliances · Java & Bedrock">
+  <meta property="og:title" content="ZenixOSMP — Farm. Trade. PvP.">
+  <meta property="og:description" content="Survie économique · Farm · PvP · /sell · /ah · Java & Bedrock">
   <meta property="og:image" content="https://codefr8226545.github.io/dashboard/1794762115420-b15dab74fe28587b.png">
-  <title>ZenixOSMP — Bâtis ton empire</title>
+  <title>ZenixOSMP — Survie économique PvP</title>
   <link rel="icon" type="image/png" href="../1794762115420-b15dab74fe28587b.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,6 +291,25 @@
     .staff-open { border-style:dashed; background:rgba(17,27,11,.48); }
     .staff-footnote { margin:14px 0 0; color:var(--muted-2); font:10px "DM Mono",monospace; }
 
+
+    .rules-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+    .rule-card { position:relative; overflow:hidden; padding:22px; border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(20,31,12,.9),rgba(10,16,7,.95)); transition:transform .22s,border-color .22s,box-shadow .22s; }
+    .rule-card:hover { transform:translateY(-3px); border-color:var(--line-strong); box-shadow:0 18px 38px rgba(0,0,0,.2); }
+    .rule-card::after { content:""; position:absolute; top:-90px; right:-70px; width:175px; height:175px; border-radius:50%; background:rgba(166,245,66,.075); filter:blur(35px); pointer-events:none; }
+    .rule-card-head { position:relative; z-index:1; display:flex; align-items:center; gap:11px; margin-bottom:16px; }
+    .rule-card-head .rule-number { flex:0 0 38px; width:38px; height:38px; }
+    .rule-symbol { color:var(--lime); font-size:17px; }
+    .rule-category { margin-left:auto; color:#839578; font:9px "DM Mono",monospace; letter-spacing:.12em; text-align:right; }
+    .rule-card h3 { position:relative; z-index:1; margin:0 0 7px; color:#edf5e6; font-size:18px; letter-spacing:-.4px; }
+    .rule-card p { position:relative; z-index:1; margin:8px 0 0; color:var(--muted); font-size:11px; line-height:1.8; }
+    .rule-card p.rule-intro { margin:0 0 11px; color:#c5d5b6; font-size:12px; }
+    .rule-card ul { position:relative; z-index:1; display:grid; gap:8px; margin:0; padding:0 0 0 17px; color:var(--muted); font-size:11px; line-height:1.75; }
+    .rule-card li::marker { color:var(--lime); }
+    .rule-card .rule-note { margin-top:13px; padding:12px 13px; border-left:2px solid var(--lime); border-radius:0 9px 9px 0; color:#d5e7c7; background:rgba(166,245,66,.055); }
+    .sanction-list { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 5px; }
+    .sanction-list span { padding:6px 8px; border:1px solid rgba(166,245,66,.17); border-radius:7px; color:#cfe7bc; background:rgba(166,245,66,.05); font:9px "DM Mono",monospace; }
+    .rule-card-final { grid-column:1/-1; border-color:rgba(166,245,66,.3); background:linear-gradient(110deg,rgba(28,46,16,.91),rgba(10,16,7,.96)); }
+
     @media (max-width: 950px) {
       .hero { grid-template-columns: 1fr; gap: 10px; min-height: auto; padding-top: 140px; }
       .hero-art { min-height: 430px; }
@@ -303,6 +322,7 @@
       .economy-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .economy-featured { grid-column:1/-1; }
     }
+    @media (max-width: 950px) { .rules-grid { grid-template-columns:1fr; } .rule-card-final { grid-column:auto; } }
     @media (max-width: 760px) {
       .wrap { width: min(var(--max), calc(100% - 34px)); }
       .topbar { height: 70px; }
@@ -355,7 +375,7 @@
     <div class="wrap nav">
       <a class="brand" href="#accueil" aria-label="ZenixOSMP, accueil">
         <span class="brand-logo"><img src="../1794762115420-b15dab74fe28587b.png" alt=""></span>
-        <span class="brand-word"><strong>ZenixOSMP</strong><small>Civilizations SMP</small></span>
+        <span class="brand-word"><strong>ZenixOSMP</strong><small>Survie économique PvP</small></span>
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span>
@@ -375,15 +395,15 @@
   <main>
     <section class="wrap hero" id="accueil">
       <div class="hero-copy" data-reveal>
-        <div class="eyebrow"><span class="pulse"></span> Minecraft · Civilizations SMP</div>
-        <h1>Un monde à bâtir.<br>Un empire à <span class="gradient">forger.</span></h1>
-        <p>Bienvenue sur <strong>ZenixOSMP</strong>, un serveur où chaque territoire peut devenir le cœur d'une civilisation. Développe ton royaume, noue des alliances et écris ta propre histoire avec la communauté.</p>
+        <div class="eyebrow"><span class="pulse"></span> Minecraft · Survie économique PvP</div>
+        <h1>Farm. Échange.<br><span class="gradient">Fais ta place.</span></h1>
+        <p>Bienvenue sur <strong>ZenixOSMP</strong>, un serveur Minecraft inspiré de l'expérience des serveurs de type DonutSMP. Récolte tes ressources, développe ton équipement, fais du commerce avec <strong>/ah</strong> et <strong>/sell</strong>, puis viens vivre l'aventure avec la communauté.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#rejoindre">Rejoindre l'aventure <span aria-hidden="true">↗</span></a>
           <a class="btn btn-ghost" href="#univers">Découvrir le serveur <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta">
-          <span><i class="meta-mark">✦</i> Royaumes & territoires</span>
+          <span><i class="meta-mark">✦</i> bases & territoires</span>
           <span><i class="meta-mark">✦</i> Java & Bedrock</span>
           <span><i class="meta-mark">✦</i> Communauté SMP</span>
         </div>
@@ -394,7 +414,7 @@
         <div class="logo-stage">
           <img src="../1794762115420-b15dab74fe28587b.png" alt="Logo officiel ZenixOSMP">
         </div>
-        <div class="float-tag tag-top"><b>01 /</b> CHOISIS TON ROYAUME</div>
+        <div class="float-tag tag-top"><b>01 /</b> CHOISIS TON base</div>
         <div class="float-tag tag-bottom"><b>✦</b> ÉCRIS TON HISTOIRE</div>
         <div class="hero-watermark" aria-hidden="true">ZENIX</div>
       </div>
@@ -402,32 +422,32 @@
 
     <div class="ticker" aria-label="Les piliers de ZenixOSMP">
       <div class="ticker-track" aria-hidden="true">
-        <span>ROYAUMES <i>✦</i> TERRITOIRES <i>✦</i> ALLIANCES <i>✦</i> ÉCONOMIE <i>✦</i> JAVA & BEDROCK <i>✦</i></span>
-        <span>ROYAUMES <i>✦</i> TERRITOIRES <i>✦</i> ALLIANCES <i>✦</i> ÉCONOMIE <i>✦</i> JAVA & BEDROCK <i>✦</i></span>
+        <span>SURVIE <i>✦</i> FARM <i>✦</i> PVP FAIR-PLAY <i>✦</i> /SELL <i>✦</i> /AH <i>✦</i> JAVA & BEDROCK <i>✦</i></span>
+        <span>SURVIE <i>✦</i> FARM <i>✦</i> PVP FAIR-PLAY <i>✦</i> /SELL <i>✦</i> /AH <i>✦</i> JAVA & BEDROCK <i>✦</i></span>
       </div>
     </div>
 
     <section id="univers">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <div class="kicker">01 — L'univers Zenix</div>
-          <h2>Plus qu'un serveur.<br><span class="gradient">Une civilisation à construire.</span></h2>
-          <p class="section-desc">ZenixOSMP met les joueurs au centre d'un monde partagé. Chaque décision, chaque rencontre et chaque territoire contribue à faire évoluer l'histoire du serveur.</p>
+          <div class="kicker">01 — L'expérience Zenix</div>
+          <h2>Une survie où<br><span class="gradient">chaque ressource compte.</span></h2>
+          <p class="section-desc">ZenixOSMP reprend les codes des serveurs de survie économique de type DonutSMP : récolte, progression, échanges entre joueurs et PvP encadré par des règles claires.</p>
         </div>
         <div class="about-grid">
           <article class="about-panel" data-reveal>
-            <h3>Ta place dans le monde reste à écrire.</h3>
-            <p>Pars de rien, rassemble des joueurs autour de tes idées et donne une identité à ton groupe. Tu peux développer ton territoire, commercer, négocier et créer des relations avec les autres civilisations.</p>
-            <p>Que tu préfères bâtir tranquillement, faire prospérer ton royaume ou participer aux grandes rivalités, ton aventure se construit avec les autres.</p>
+            <h3>Pars de zéro et fais progresser ton aventure.</h3>
+            <p>Récolte les ressources dont tu as besoin, améliore ton équipement et développe ta base. Chaque objet peut avoir de la valeur : garde-le, vends-le avec <strong>/sell</strong> ou propose-le aux autres joueurs sur l'hôtel des ventes avec <strong>/ah</strong>.</p>
+            <p>Il n'y a pas de <strong>/shop</strong> pour acheter directement les ressources : l'économie se construit grâce au farm et aux échanges de la communauté.</p>
             <div class="about-tags">
-              <span>MONDE PARTAGÉ</span><span>LIBERTÉ</span><span>PROGRESSION</span><span>COMMUNAUTÉ</span>
+              <span>SURVIE</span><span>FARM</span><span>ÉCONOMIE JOUEURS</span><span>PVP FAIR-PLAY</span>
             </div>
           </article>
           <div class="about-cards">
             <article class="mini-card" data-reveal>
               <div class="mini-icon" aria-hidden="true">♜</div>
-              <h3>Royaumes</h3>
-              <p>Rassemble tes alliés et donne une identité à ta civilisation.</p>
+              <h3>bases</h3>
+              <p>Rassemble tes alliés et donne une identité à ta survie.</p>
             </article>
             <article class="mini-card delay-1" data-reveal>
               <div class="mini-icon" aria-hidden="true">⌖</div>
@@ -453,40 +473,16 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div class="kicker">02 — Gameplay</div>
-          <h2>Chaque joueur peut<br><span class="gradient">laisser sa marque.</span></h2>
-          <p class="section-desc">Le gameplay s'articule autour de la survie multijoueur et de la vie des civilisations : construire, progresser, commercer et faire grandir son influence.</p>
+          <h2>Farme, progresse<br><span class="gradient">et prends part au PvP.</span></h2>
+          <p class="section-desc">L'aventure repose sur une boucle simple : obtenir ses ressources en jeu, faire évoluer son équipement, commercer avec les autres et choisir comment avancer dans le monde.</p>
         </div>
         <div class="features-grid">
-          <article class="feature" data-reveal>
-            <div class="feature-top"><span class="feature-icon" aria-hidden="true">⌂</span><span class="feature-index">01 / BUILD</span></div>
-            <h3>Construis ton royaume</h3>
-            <p>Imagine une base, développe un village ou bâtis une véritable capitale avec les membres de ton groupe.</p>
-          </article>
-          <article class="feature delay-1" data-reveal>
-            <div class="feature-top"><span class="feature-icon" aria-hidden="true">◎</span><span class="feature-index">02 / EXPLORE</span></div>
-            <h3>Explore le monde</h3>
-            <p>Pars à la découverte de nouveaux espaces et trouve les lieux qui feront grandir ton aventure.</p>
-          </article>
-          <article class="feature delay-2" data-reveal>
-            <div class="feature-top"><span class="feature-icon" aria-hidden="true">◇</span><span class="feature-index">03 / PROGRESS</span></div>
-            <h3>Fais progresser ton groupe</h3>
-            <p>Réunis des ressources, organise tes projets et donne à ta civilisation les moyens d'évoluer.</p>
-          </article>
-          <article class="feature" data-reveal>
-            <div class="feature-top"><span class="feature-icon" aria-hidden="true">⇄</span><span class="feature-index">04 / TRADE</span></div>
-            <h3>Développe le commerce</h3>
-            <p>Échange avec les autres joueurs et participe à une économie portée par la communauté.</p>
-          </article>
-          <article class="feature delay-1" data-reveal>
-            <div class="feature-top"><span class="feature-icon" aria-hidden="true">⚑</span><span class="feature-index">05 / DIPLOMACY</span></div>
-            <h3>Crée des alliances</h3>
-            <p>Choisis tes partenaires, construis des accords et fais vivre les relations entre royaumes.</p>
-          </article>
-          <article class="feature delay-2" data-reveal>
-            <div class="feature-top"><span class="feature-icon" aria-hidden="true">✦</span><span class="feature-index">06 / COMMUNITY</span></div>
-            <h3>Fais partie de l'histoire</h3>
-            <p>Rencontre d'autres joueurs, lance des projets communs et contribue à la vie de ZenixOSMP.</p>
-          </article>
+          <article class="feature" data-reveal><div class="feature-top"><span class="feature-icon" aria-hidden="true">⛏</span><span class="feature-index">01 / FARM</span></div><h3>Farme tes ressources</h3><p>Mine, récolte et récupère toi-même les matériaux nécessaires à ta progression. Les ressources ont une vraie valeur.</p></article>
+          <article class="feature delay-1" data-reveal><div class="feature-top"><span class="feature-icon" aria-hidden="true">⌂</span><span class="feature-index">02 / BUILD</span></div><h3>Développe ta base</h3><p>Organise ton espace, construis tes installations et crée un endroit adapté à tes objectifs de survie.</p></article>
+          <article class="feature delay-2" data-reveal><div class="feature-top"><span class="feature-icon" aria-hidden="true">▤</span><span class="feature-index">03 / SELL</span></div><h3>Vends avec /sell</h3><p>Transforme les ressources acceptées par la commande en monnaie et fais évoluer ton budget en jouant.</p></article>
+          <article class="feature" data-reveal><div class="feature-top"><span class="feature-icon" aria-hidden="true">⇄</span><span class="feature-index">04 / AUCTION HOUSE</span></div><h3>Échange avec /ah</h3><p>Propose tes objets à la communauté ou cherche les offres des autres joueurs sur l'hôtel des ventes.</p></article>
+          <article class="feature delay-1" data-reveal><div class="feature-top"><span class="feature-icon" aria-hidden="true">⚔</span><span class="feature-index">05 / PVP</span></div><h3>Participe aux combats</h3><p>Le PvP fait partie de l'expérience, dans le respect des règles : pas de harcèlement, de TP-kill ni de pièges par téléportation.</p></article>
+          <article class="feature delay-2" data-reveal><div class="feature-top"><span class="feature-icon" aria-hidden="true">✦</span><span class="feature-index">06 / COMMUNITY</span></div><h3>Joue avec la communauté</h3><p>Rencontre d'autres joueurs, échange des conseils et participe à la vie du serveur sur Minecraft et Discord.</p></article>
         </div>
       </div>
     </section>
@@ -528,48 +524,81 @@
       </div>
     </section>
 
-    <section class="wrap" aria-label="Les fondations de ZenixOSMP">
+    <section class="wrap" aria-label="Le style de jeu ZenixOSMP">
       <div class="realm-band" data-reveal>
-        <div class="realm-copy">
-          <div class="kicker">Ton aventure commence ici</div>
-          <h2>Un monde vivant grâce à <span class="gradient">ses joueurs.</span></h2>
-          <p>Un royaume ne se construit pas seul. C'est l'activité de la communauté qui donne du sens aux territoires, aux échanges et aux alliances. Trouve ton rôle et participe à l'évolution du monde.</p>
-        </div>
+        <div class="realm-copy"><div class="kicker">L'esprit ZenixOSMP</div><h2>Une économie construite <span class="gradient">par les joueurs.</span></h2><p>Pas de boutique serveur pour acheter les ressources. La progression passe par le farm, la vente et les échanges : ce que tu obtiens en jeu devient le moteur de ton économie.</p></div>
         <div class="realm-list">
-          <div class="realm-item"><b>Survie SMP</b><span>Un monde à explorer et développer</span></div>
-          <div class="realm-item"><b>Civilisations</b><span>Des groupes et des identités</span></div>
-          <div class="realm-item"><b>Commerce</b><span>Des échanges entre joueurs</span></div>
-          <div class="realm-item"><b>Cross-play</b><span>Java et Bedrock réunis</span></div>
+          <div class="realm-item"><b>Survie</b><span>Récolte et progression en jeu</span></div>
+          <div class="realm-item"><b>PvP</b><span>Combats dans le respect des règles</span></div>
+          <div class="realm-item"><b>/sell & /ah</b><span>Vente et échanges entre joueurs</span></div>
+          <div class="realm-item"><b>Java & Bedrock</b><span>Une communauté cross-play</span></div>
         </div>
       </div>
     </section>
 
     <section id="regles">
       <div class="wrap">
-        <div class="rules-layout">
-          <div class="rules-intro" data-reveal>
-            <div class="kicker">04 — Règles du serveur</div>
-            <h2>Un monde agréable se construit <span class="gradient">ensemble.</span></h2>
-            <p>Les règles protègent les constructions, la progression et le plaisir de jeu de chacun. En rejoignant ZenixOSMP, chaque joueur s'engage à respecter la communauté.</p>
-          </div>
-          <div class="rules-list">
-            <article class="rule" data-reveal>
-              <div class="rule-number">01</div>
-              <div><h3>Respect des joueurs</h3><p>Adopte un comportement respectueux envers les autres membres. Les échanges doivent rester corrects, même en cas de désaccord.</p></div>
-            </article>
-            <article class="rule delay-1" data-reveal>
-              <div class="rule-number">02</div>
-              <div><h3>Grief interdit</h3><p>Le grief est interdit. Respecte les constructions, les bases et les ressources des autres joueurs.</p></div>
-            </article>
-            <article class="rule delay-2" data-reveal>
-              <div class="rule-number">03</div>
-              <div><h3>Triche et avantages déloyaux</h3><p>Les cheats ne sont pas autorisés. En cas d'infraction, un <strong>avertissement peut être donné avant une sanction</strong> selon la situation.</p></div>
-            </article>
-            <article class="rule delay-3" data-reveal>
-              <div class="rule-number">04</div>
-              <div><h3>Préserver l'expérience commune</h3><p>Joue de manière à ne pas gâcher l'expérience des autres et suis les consignes communiquées par l'équipe du serveur.</p></div>
-            </article>
-          </div>
+        <div class="section-head" data-reveal>
+          <div class="kicker">04 — Règlement officiel</div>
+          <h2>Les règles de <span class="gradient">ZenixOSMP.</span></h2>
+          <p class="section-desc">Le règlement s'applique sur Minecraft, sur le Discord officiel et dans les espaces liés à la communauté. En rejoignant le serveur, chaque membre s'engage à le respecter.</p>
+        </div>
+        <div class="rules-grid">
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">01</span><span class="rule-symbol">⚔</span><span class="rule-category">COMBATS</span></div>
+            <h3>PvP et combats</h3><p class="rule-intro">Le PvP doit rester fair-play.</p>
+            <ul><li>Interdiction de tuer un joueur de manière abusive ou répétée pour le harceler.</li><li>Interdiction de TP-kill : utiliser une téléportation pour tuer un joueur sans lui laisser la possibilité de se défendre.</li><li>Interdiction de piéger les joueurs avec des téléportations malveillantes.</li><li>Interdiction de profiter d'un bug pour gagner un combat.</li><li>Respect obligatoire des zones où le PvP est interdit.</li></ul>
+          </article>
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">02</span><span class="rule-symbol">▧</span><span class="rule-category">BASES & PROPRIÉTÉ</span></div>
+            <h3>Grief, vol et respect des bases</h3><p class="rule-intro">Les constructions et les installations des joueurs doivent être respectées.</p>
+            <ul><li>Le grief est interdit : ne détruisez, ne détériorez et ne modifiez pas volontairement les constructions d'autrui.</li><li>Interdiction de voler ou de récupérer les biens d'un joueur en dehors des règles prévues par le serveur.</li><li>Interdiction de bloquer les accès ou de gêner volontairement les installations des autres.</li><li>Le grief important et le vol organisé peuvent entraîner un bannissement immédiat.</li></ul>
+          </article>
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">03</span><span class="rule-symbol">⛨</span><span class="rule-category">SÉCURITÉ</span></div>
+            <h3>Cheats, hacks et exploits</h3><p class="rule-intro">Tout avantage obtenu de manière déloyale est interdit.</p>
+            <ul><li>Interdiction d'utiliser des cheats, hacks ou logiciels donnant un avantage injuste.</li><li>Interdiction d'utiliser X-Ray, KillAura, AimBot ou toute assistance de combat interdite.</li><li>Interdiction d'exploiter des bugs ou glitches pour obtenir de l'argent, des objets ou un avantage.</li><li>Interdiction de dupliquer volontairement des objets grâce à des bugs.</li><li>Interdiction de contourner les systèmes de sécurité du serveur.</li><li>Tout bug doit être signalé au staff au lieu d'être exploité.</li></ul>
+          </article>
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">04</span><span class="rule-symbol">⚠</span><span class="rule-category">COMPORTEMENT</span></div>
+            <h3>Insultes, harcèlement et menaces</h3><p class="rule-intro">Aucune forme de harcèlement ou de menace ne sera tolérée.</p>
+            <ul><li>Interdiction d'insulter les joueurs ou les membres du staff.</li><li>Interdiction de harceler, provoquer ou cibler constamment un joueur.</li><li>Interdiction de menacer quelqu'un, même pour plaisanter.</li><li>Interdiction de menacer de dox ou de divulguer des informations personnelles.</li><li>Interdiction de menacer les familles, proches ou amis d'un membre.</li><li>Interdiction de diffuser des informations personnelles, photos, coordonnées ou données privées sans autorisation.</li><li>Interdiction des propos discriminatoires ou haineux.</li><li>Interdiction de poursuivre un conflit en jeu sur Discord ou en messages privés dans le but de harceler.</li></ul>
+            <p class="rule-note">Les menaces visant la vie réelle et le dox sont considérés comme extrêmement graves et peuvent entraîner une exclusion immédiate et définitive.</p>
+          </article>
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">05</span><span class="rule-symbol">▤</span><span class="rule-category">COMMUNICATION</span></div>
+            <h3>Chat et Discord</h3><p class="rule-intro">Le respect est obligatoire sur tous les espaces de la communauté.</p>
+            <ul><li>Interdiction de spam ou de flood.</li><li>Interdiction de publicité sans autorisation.</li><li>Interdiction de publier des contenus inappropriés.</li><li>Interdiction de provoquer volontairement des conflits dans les salons.</li><li>Respect obligatoire des consignes du staff.</li><li>Interdiction de contourner une sanction en utilisant un autre compte.</li></ul>
+            <p class="rule-note">Ce règlement s'applique sur Minecraft, sur le Discord officiel et dans les espaces liés à ZenixOSMP.</p>
+          </article>
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">06</span><span class="rule-symbol">¤</span><span class="rule-category">ÉCONOMIE</span></div>
+            <h3>Économie et échanges</h3><p class="rule-intro">Les échanges doivent être réalisés de manière honnête.</p>
+            <ul><li>Interdiction d'arnaquer volontairement les joueurs.</li><li>Interdiction d'utiliser des bugs pour générer de l'argent ou des objets.</li><li>Interdiction de manipuler abusivement l'économie grâce à des exploits.</li><li>Les transactions doivent respecter les règles et fonctionnalités du serveur.</li><li>En cas de litige, contactez le staff avec des preuves.</li></ul>
+          </article>
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">07</span><span class="rule-symbol">▦</span><span class="rule-category">CONSTRUCTIONS</span></div>
+            <h3>Constructions et environnement</h3><p class="rule-intro">Préservez le monde et les conditions de jeu de chacun.</p>
+            <ul><li>Respectez les constructions des autres joueurs.</li><li>Interdiction de construire volontairement à proximité d'une base dans le but de nuire à son propriétaire.</li><li>Interdiction de bloquer les accès ou de gêner volontairement les installations des autres.</li><li>Évitez les constructions abusives, les machines inutiles et les lag machines.</li><li>Interdiction de provoquer volontairement des lags ou des crashs du serveur.</li><li>Respectez les zones communautaires et les éventuelles zones protégées.</li></ul>
+          </article>
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">08</span><span class="rule-symbol">♜</span><span class="rule-category">ÉQUIPE</span></div>
+            <h3>Staff et sanctions</h3><p class="rule-intro">Le staff veille au respect du règlement et au bon fonctionnement de ZenixOSMP.</p>
+            <div class="sanction-list"><span>Avertissement</span><span>Mute temporaire</span><span>Kick</span><span>Bannissement temporaire</span><span>Bannissement définitif</span><span>Bannissement IP si justifié</span></div>
+            <p>La gravité de la sanction dépend des faits, de leur répétition et de leur impact sur la communauté.</p>
+            <p class="rule-note">Les menaces, le dox, les cheats, le grief important, le vol organisé et les attaques contre le serveur peuvent entraîner un bannissement immédiat, sans avertissement. Le staff peut intervenir face à tout comportement nuisible, même s'il n'est pas explicitement cité ici.</p>
+          </article>
+          <article class="rule-card" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">09</span><span class="rule-symbol">✉</span><span class="rule-category">ASSISTANCE</span></div>
+            <h3>Signalements</h3><p class="rule-intro">Si vous êtes victime ou témoin d'un problème :</p>
+            <ul><li>Ne répondez pas par des insultes ou des menaces.</li><li>Prenez des captures d'écran ou conservez les preuves.</li><li>Contactez le staff via un ticket Discord.</li><li>Ne tentez pas de régler le problème par la vengeance.</li><li>Les faux signalements et les accusations volontairement mensongères peuvent être sanctionnés.</li></ul>
+          </article>
+          <article class="rule-card rule-card-final" data-reveal>
+            <div class="rule-card-head"><span class="rule-number">10</span><span class="rule-symbol">⚖</span><span class="rule-category">ENGAGEMENT</span></div>
+            <h3>Règle finale</h3><p>Le respect est obligatoire pour tous. ZenixOSMP doit rester un espace où chacun peut jouer, construire, progresser, commercer et s'amuser sans subir de grief, de vol, de harcèlement ou de menaces.</p>
+            <p>Le grief, les cheats, le harcèlement, les menaces de dox et les menaces envers les proches ne seront pas tolérés. Toute personne qui ne respecte pas le règlement s'expose à des sanctions pouvant aller jusqu'à l'exclusion définitive de Minecraft et de Discord.</p>
+            <p class="rule-note">En rejoignant ZenixOSMP, vous acceptez ce règlement.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -709,7 +738,7 @@
           </details>
           <details class="faq" data-reveal>
             <summary>Quel est le principe de ZenixOSMP ?</summary>
-            <p>ZenixOSMP est un Civilizations SMP orienté survie, royaumes, territoires, alliances, commerce et rivalités entre groupes.</p>
+            <p>ZenixOSMP est un serveur Minecraft de survie économique PvP, inspiré des serveurs de type DonutSMP : farm, progression, hôtel des ventes et échanges entre joueurs.</p>
           </details>
           <details class="faq" data-reveal>
             <summary>Le grief est-il autorisé ?</summary>
@@ -744,7 +773,7 @@
 
   <footer>
     <div class="wrap footer-row">
-      <a class="footer-brand" href="#accueil"><img src="../1794762115420-b15dab74fe28587b.png" alt=""> ZenixOSMP <span style="color:#708161;font-weight:400">· Civilizations SMP</span></a>
+      <a class="footer-brand" href="#accueil"><img src="../1794762115420-b15dab74fe28587b.png" alt=""> ZenixOSMP <span style="color:#708161;font-weight:400">· Survie économique PvP</span></a>
       <div class="footer-links">
         <a href="#univers">Le serveur</a>
         <a href="#economie">Économie</a>
