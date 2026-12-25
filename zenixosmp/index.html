@@ -572,7 +572,7 @@
         <div class="section-head" data-reveal>
           <div class="kicker">04 — Boutique officielle</div>
           <h2>Choisis ta formule <span class="gradient">Zenix.</span></h2>
-          <p class="section-desc">Retrouve les trois formules Zenix Plus. Les avantages et les tarifs seront précisés avant l’ouverture des paiements ; chaque formule disposera de son propre lien PayPal.</p>
+          <p class="section-desc">Découvre les trois formules Zenix Plus et leurs tarifs. La boutique est actuellement présentée à titre informatif ; aucun paiement n’est activé.</p>
         </div>
         <div class="shop-grid">
           <article class="shop-card" data-reveal>
@@ -582,8 +582,8 @@
             <div class="shop-divider"></div>
             <div class="shop-card-note"><span aria-hidden="true">✓</span><span>Les avantages précis de cette formule seront indiqués ici avant son activation.</span></div>
             <div class="shop-card-bottom">
-              <div><div class="shop-price-label">TARIF</div><div class="shop-price">À définir</div></div>
-              <a class="shop-buy is-disabled" href="#boutique" data-paypal-key="plus" aria-disabled="true">Paiement bientôt disponible</a>
+              <div><div class="shop-price-label">TARIF</div><div class="shop-price">2,99 €</div></div>
+              <span class="shop-buy is-disabled" aria-disabled="true">Paiement désactivé</span>
             </div>
           </article>
 
@@ -594,8 +594,8 @@
             <div class="shop-divider"></div>
             <div class="shop-card-note"><span aria-hidden="true">✓</span><span>Les avantages précis de cette formule seront indiqués ici avant son activation.</span></div>
             <div class="shop-card-bottom">
-              <div><div class="shop-price-label">TARIF</div><div class="shop-price">À définir</div></div>
-              <a class="shop-buy is-disabled" href="#boutique" data-paypal-key="plusPlus" aria-disabled="true">Paiement bientôt disponible</a>
+              <div><div class="shop-price-label">TARIF</div><div class="shop-price">4,99 €</div></div>
+              <span class="shop-buy is-disabled" aria-disabled="true">Paiement désactivé</span>
             </div>
           </article>
 
@@ -606,12 +606,12 @@
             <div class="shop-divider"></div>
             <div class="shop-card-note"><span aria-hidden="true">✓</span><span>Les avantages précis de cette formule seront indiqués ici avant son activation.</span></div>
             <div class="shop-card-bottom">
-              <div><div class="shop-price-label">TARIF</div><div class="shop-price">À définir</div></div>
-              <a class="shop-buy is-disabled" href="#boutique" data-paypal-key="plusPlusPlus" aria-disabled="true">Paiement bientôt disponible</a>
+              <div><div class="shop-price-label">TARIF</div><div class="shop-price">9,99 €</div></div>
+              <span class="shop-buy is-disabled" aria-disabled="true">Paiement désactivé</span>
             </div>
           </article>
         </div>
-        <p class="shop-status" id="shopStatus" role="status" aria-live="polite">Les paiements PayPal ne sont pas encore activés : les liens officiels doivent être configurés pour chaque formule.</p>
+        <p class="shop-status" id="shopStatus" role="status" aria-live="polite">Boutique informative uniquement : aucun paiement n’est activé sur cette page.</p>
         <div class="shop-notice" data-reveal><span class="shop-notice-icon" aria-hidden="true">ⓘ</span><div><strong>Boutique du site, économie du jeu séparée.</strong> Ces formules ne vendent pas de ressources Minecraft. En jeu, la progression économique reste basée sur le farm, <code>/sell</code> et <code>/ah</code>.</div></div>
       </div>
     </section>
@@ -858,7 +858,7 @@
           </details>
           <details class="faq" data-reveal>
             <summary>Comment fonctionne la boutique Zenix Plus ?</summary>
-            <p>La boutique du site propose trois formules de soutien. Les tarifs, les avantages et les liens PayPal seront affichés avant l’activation des paiements. La boutique ne vend pas de ressources en jeu.</p>
+            <p>La boutique du site présente trois formules de soutien aux tarifs de 2,99 €, 4,99 € et 9,99 €. Les paiements ne sont pas activés. La boutique ne vend pas de ressources en jeu.</p>
           </details>
         </div>
       </div>
@@ -884,7 +884,6 @@
 
   <button class="back-top" id="backTop" type="button" aria-label="Retour en haut">↑</button>
 
-  <script src="shop-config.js"></script>
   <script>
     (function () {
       "use strict";
@@ -896,46 +895,6 @@
       const copyBtn = document.getElementById("copyIp");
       const copyStatus = document.getElementById("copyStatus");
       const serverIp = document.getElementById("serverIp");
-      const shopStatus = document.getElementById("shopStatus");
-
-      function isAllowedPayPalUrl(value) {
-        try {
-          const parsed = new URL(value);
-          return parsed.protocol === "https:" &&
-            (parsed.hostname === "paypal.com" ||
-             parsed.hostname.endsWith(".paypal.com") ||
-             parsed.hostname === "paypal.me");
-        } catch (error) {
-          return false;
-        }
-      }
-
-      const paypalLinks = window.ZENIX_PAYPAL_LINKS || {};
-      let activePayPalLinks = 0;
-      document.querySelectorAll("[data-paypal-key]").forEach(function (link) {
-        const key = link.getAttribute("data-paypal-key");
-        const paymentUrl = paypalLinks[key];
-        if (typeof paymentUrl === "string" && isAllowedPayPalUrl(paymentUrl.trim())) {
-          link.href = paymentUrl.trim();
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.classList.remove("is-disabled");
-          link.setAttribute("aria-disabled", "false");
-          link.textContent = "Payer avec PayPal ↗";
-          activePayPalLinks += 1;
-        } else {
-          link.addEventListener("click", function (event) {
-            event.preventDefault();
-            shopStatus.textContent = "Le lien PayPal de cette formule n’est pas encore configuré. Aucun paiement n’a été lancé.";
-          });
-        }
-      });
-      if (activePayPalLinks === 3) {
-        shopStatus.textContent = "Les trois liens PayPal sont configurés. Chaque bouton ouvre le paiement de la formule correspondante.";
-      } else if (activePayPalLinks > 0) {
-        shopStatus.textContent = activePayPalLinks + " lien(s) PayPal configuré(s) sur 3. Les autres paiements restent désactivés.";
-      }
-
       document.getElementById("year").textContent = String(new Date().getFullYear());
 
       function updateScrollUI() {
