@@ -315,6 +315,10 @@
     .box-newyear-copy { max-width:700px; margin:0; color:#c8c3a9; font-size:12px; line-height:1.85; }
     .box-newyear-items { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; }
     .box-newyear-items span { padding:7px 10px; border:1px solid rgba(255,222,145,.22); border-radius:8px; color:#f6e8bf; background:rgba(255,220,130,.055); font:9px "DM Mono",monospace; letter-spacing:.035em; }
+    .box-newyear-offer { display:flex; flex-wrap:wrap; gap:11px; margin-top:19px; }
+    .box-newyear-offer > div { display:grid; gap:4px; min-width:128px; padding:10px 13px; border:1px solid rgba(255,222,145,.26); border-radius:10px; background:rgba(255,220,130,.075); }
+    .box-newyear-offer small { color:#c0b58f; font:8px "DM Mono",monospace; letter-spacing:.13em; }
+    .box-newyear-offer strong { color:#fff0c8; font-size:17px; line-height:1.2; }
     .box-newyear-stamp { display:grid; place-items:center; align-content:center; min-height:150px; padding:18px; border:1px solid rgba(255,220,130,.28); border-radius:16px; background:radial-gradient(circle,rgba(255,219,129,.16),rgba(255,219,129,.025) 70%); text-align:center; }
     .box-newyear-stamp .stamp-icon { color:#ffe3a0; font-size:42px; line-height:1; text-shadow:0 0 26px rgba(255,219,129,.48); animation:newyear-float 3s ease-in-out infinite; }
     .box-newyear-stamp strong { margin-top:12px; color:#ffedc2; font:10px "DM Mono",monospace; letter-spacing:.16em; }
@@ -688,6 +692,10 @@
                   <span>Masses enchantées</span>
                   <span>Édition collector</span>
                 </div>
+                <div class="box-newyear-offer" aria-label="Prix et stock de la box">
+                  <div><small>PRIX</small><strong>7,00 €</strong></div>
+                  <div><small>QUANTITÉ LIMITÉE</small><strong>15 exemplaires</strong></div>
+                </div>
               </div>
               <div class="box-newyear-stamp" aria-label="Édition collector spéciale 2027">
                 <span class="stamp-icon" aria-hidden="true">✦</span>
@@ -716,7 +724,7 @@
               <span class="box-card-state">DÉTAILS À VENIR</span>
             </article>
           </div>
-          <div class="box-note" data-reveal><span class="box-note-icon" aria-hidden="true">ⓘ</span><div><strong>Contenu transparent.</strong> La Box du Nouvel An est présentée comme une édition collector. Son prix, sa disponibilité et ses conditions seront précisés séparément avant toute mise en vente.</div></div>
+          <div class="box-note" data-reveal><span class="box-note-icon" aria-hidden="true">ⓘ</span><div><strong>Contenu transparent.</strong> La Box du Nouvel An est une édition collector proposée à 7,00 €, limitée à 15 exemplaires. Les conditions de distribution sont à consulter auprès du staff.</div></div>
         </div>
         <p class="shop-status" id="shopStatus" role="status" aria-live="polite">Boutique informative uniquement : aucun paiement n’est activé sur cette page.</p>
         <div class="shop-notice" data-reveal><span class="shop-notice-icon" aria-hidden="true">ⓘ</span><div><strong>Boutique du site, économie du jeu séparée.</strong> Ces formules ne vendent pas de ressources Minecraft. En jeu, la progression économique reste basée sur le farm, <code>/sell</code> et <code>/ah</code>.</div></div>
